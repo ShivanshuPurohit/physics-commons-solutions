@@ -1,0 +1,94 @@
+$ osc 11 1 1 64 100 600000 2 0 0
+GK d=1 L=64 N=2 b=0: mean square of current over 100 turns 0.1667+-0.0003 exact 0.1665, limit D=0.1667
+   correlations by slot distance: 0.2500(0.2500) 0.0625(0.0625) -0.0312(-0.0312) 0.0156(0.0156) -0.0078(-0.0078) 0.0039(0.0039) -0.0019(-0.0020)
+$ osc 12 1 1 64 100 600000 3 0.7 0
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.2485+-0.0005 exact 0.2497, limit D=0.2500
+   correlations by slot distance: 0.3333(0.3333) 0.1111(0.1111) -0.0371(-0.0370) 0.0124(0.0123) -0.0041(-0.0041) 0.0014(0.0014) -0.0005(-0.0005)
+$ osc 13 1 2 16 50 300000 2 0.7 0
+GK d=2 L=16 N=2 b=0.7: mean square of current over 50 turns 0.0831+-0.0002 exact 0.0832, limit D=0.0833
+   one-sided tensor: 0.0833 0.0001 0.0001 0.0833
+$ osc 14 1 3 8 30 150000 3 0 1
+GK d=3 L=8 N=3 b=0: mean square of current over 30 turns 0.0829+-0.0002 exact 0.0830, limit D=0.0833
+   one-sided tensor: 0.0828 0.0000 -0.0004 0.0003 0.0833 0.0004 0.0002 0.0002 0.0833
+$ osc 15 3 1 64 512 200000 2 0 0
+LE d=1 L=64 N=2 b=0 slots 1024: amplitude 0.0969+-0.0004 exact 0.0966 heat equation 0.0965 | E h 1.0005 E h^2/2 1.0035 neighbours 1.0035 | L*E(e-T G)^2 = 0.312
+$ osc 16 3 1 64 512 200000 3 0.7 0
+LE d=1 L=64 N=3 b=0.7 slots 1024: amplitude 0.0424+-0.0004 exact 0.0424 heat equation 0.0424 | E h 0.9997 E h^2/2 1.0009 neighbours 1.0013 | L*E(e-T G)^2 = 0.264
+$ osc 17 3 2 32 64 50000 2 0 0
+LE d=2 L=32 N=2 b=0 slots 256: amplitude 0.2204+-0.0002 exact 0.2203 heat equation 0.2197 | E h 0.9999 E h^2/2 1.0007 neighbours 1.0002 | L*E(e-T G)^2 = 0.042
+$ osc 18 3 3 16 16 32000 3 0 1
+LE d=3 L=16 N=3 b=0 slots 96: amplitude 0.1477+-0.0001 exact 0.1476 heat equation 0.1456 | E h 0.9997 E h^2/2 0.9999 neighbours 0.9993 | L*E(e-T G)^2 = 0.012
+$ osc 19 4 1 5 3000 3000 2 0 0 1.5 0.5
+NESS L=5 N=2 b=0 T=1.5,0.5: energy per turn 0.07697+-0.00017 exact 0.07692 | profile 1.462(1.462) 1.231(1.231) 1.001(1.000) 0.770(0.769) 0.538(0.538)
+$ osc 20 4 1 10 3000 3000 3 0 1 1.5 0.5
+NESS L=10 N=3 b=0 T=1.5,0.5: energy per turn 0.05247+-0.00014 exact 0.05263 | profile 1.474(1.474) 1.368(1.368) 1.262(1.263) 1.158(1.158) 1.053(1.053) 0.947(0.947) 0.841(0.842) 0.736(0.737) 0.631(0.632) 0.526(0.526)
+$ osc 21 4 1 40 3000 3000 2 0.7 0 1.5 0.5
+NESS L=40 N=2 b=0.7 T=1.5,0.5: energy per turn 0.00844+-0.00006 exact 0.00847 | profile 1.495(1.496) 1.291(1.292) 1.091(1.089) 0.885(0.886) 0.681(0.682)
+$ local_clocks 22 1 64 100 400000 2 0
+GK local clocks L=64 N=2 b=0, 100 periods: 0.1662+-0.0004 exact 0.1665, limit lambda=0.1667, mean |h*|=1.8
+$ local_clocks 23 1 63 100 400000 3 0
+GK local clocks L=63 N=3 b=0, 100 periods: 0.2502+-0.0006 exact 0.2497, limit lambda=0.2500, mean |h*|=1.8
+$ local_clocks 24 3 64 512 150000 2 0
+LE local clocks L=64 N=2 b=0 512 periods: amplitude 0.0967+-0.0005 exact 0.0966 heat equation 0.0965 | E h^2/2 1.0017 neighbours 1.0015 | L*E(e-T g)^2 0.312
+$ local_clocks 25 3 65 528 150000 2 0.7
+LE local clocks L=65 N=2 b=0.7 528 periods: amplitude 0.0962+-0.0005 exact 0.0967 heat equation 0.0966 | E h^2/2 1.0023 neighbours 1.0027 | L*E(e-T g)^2 0.313
+$ local_clocks 26 3 64 512 100000 2 0 1
+LE local clocks (sorted) L=64 N=2 b=0 512 periods: amplitude 0.0967+-0.0006 exact 0.0967 heat equation 0.0965 | E h^2/2 1.0014 neighbours 1.0020 | L*E(e-T g)^2 0.313
+$ local_clocks 27 4 5 3000 250000 2 0
+NESS local clocks L=5 N=2 b=0: energy per period 0.07694+-0.00002 (at the left end 0.07695) exact 0.07692
+$ local_clocks 28 4 10 3000 200000 3 0 0 1
+NESS local clocks (three arcs) L=10 N=3 b=0: energy per period 0.05261+-0.00002 (at the left end 0.05262) exact 0.05263
+$ local_clocks 29 4 20 3000 120000 2 0.7
+NESS local clocks L=20 N=2 b=0.7: energy per period 0.01724+-0.00001 (at the left end 0.01724) exact 0.01724
+$ perturb 31 64 300 40000 0 0
+d1=+0.00 d2=+0.00 L=64: D from current over n slots: 100:0.1674(12) 200:0.1663(12) 300:0.1660(12) 400:0.1659(12) 500:0.1662(12) 600:0.1660(12)
+$ perturb 32 64 300 40000 0.05 0
+d1=+0.05 d2=+0.00 L=64: D from current over n slots: 100:0.1546(11) 200:0.1542(11) 300:0.1549(11) 400:0.1542(11) 500:0.1553(12) 600:0.1548(12)
+$ perturb 33 64 300 40000 0 0.05
+d1=+0.00 d2=+0.05 L=64: D from current over n slots: 100:0.1585(12) 200:0.1596(12) 300:0.1588(12) 400:0.1578(12) 500:0.1570(12) 600:0.1569(12)
+$ perturb 34 64 300 40000 0.05 0.05
+d1=+0.05 d2=+0.05 L=64: D from current over n slots: 100:0.1555(12) 200:0.1565(12) 300:0.1559(12) 400:0.1563(12) 500:0.1571(12) 600:0.1577(12)
+$ perturb 35 64 300 40000 -0.05 0
+d1=-0.05 d2=+0.00 L=64: D from current over n slots: 100:0.1796(13) 200:0.1787(13) 300:0.1793(13) 400:0.1776(13) 500:0.1789(13) 600:0.1789(13)
+$ perturb 36 64 300 40000 -0.05 -0.05
+d1=-0.05 d2=-0.05 L=64: D from current over n slots: 100:0.2118(16) 200:0.2136(16) 300:0.2156(16) 400:0.2161(16) 500:0.2161(16) 600:0.2151(16)
+$ perturb 101 64 300 40000 0.05 0.05
+d1=+0.05 d2=+0.05 L=64: D from current over n slots: 100:0.1560(12) 200:0.1526(11) 300:0.1539(11) 400:0.1533(11) 500:0.1537(11) 600:0.1549(11)
+$ perturb 102 64 300 40000 0.05 0.05
+d1=+0.05 d2=+0.05 L=64: D from current over n slots: 100:0.1577(12) 200:0.1570(12) 300:0.1557(11) 400:0.1560(12) 500:0.1565(12) 600:0.1562(12)
+$ perturb 103 64 300 40000 0.05 0.05
+d1=+0.05 d2=+0.05 L=64: D from current over n slots: 100:0.1558(11) 200:0.1542(11) 300:0.1551(11) 400:0.1545(12) 500:0.1550(12) 600:0.1537(11)
+$ perturb 104 64 300 40000 0.05 0.05
+d1=+0.05 d2=+0.05 L=64: D from current over n slots: 100:0.1560(12) 200:0.1544(11) 300:0.1548(11) 400:0.1560(12) 500:0.1555(12) 600:0.1558(12)
+$ perturb 105 64 300 40000 0.05 0.05
+d1=+0.05 d2=+0.05 L=64: D from current over n slots: 100:0.1565(12) 200:0.1546(11) 300:0.1549(11) 400:0.1554(11) 500:0.1563(12) 600:0.1561(12)
+$ perturb 106 64 300 40000 0.05 0.05
+d1=+0.05 d2=+0.05 L=64: D from current over n slots: 100:0.1543(11) 200:0.1542(11) 300:0.1546(11) 400:0.1554(12) 500:0.1563(12) 600:0.1567(12)
+$ perturb 101 64 300 40000 -0.05 -0.05
+d1=-0.05 d2=-0.05 L=64: D from current over n slots: 100:0.2130(16) 200:0.2155(16) 300:0.2159(16) 400:0.2155(16) 500:0.2147(16) 600:0.2151(16)
+$ perturb 102 64 300 40000 -0.05 -0.05
+d1=-0.05 d2=-0.05 L=64: D from current over n slots: 100:0.2155(16) 200:0.2160(16) 300:0.2180(16) 400:0.2178(16) 500:0.2185(16) 600:0.2187(16)
+$ perturb 103 64 300 40000 -0.05 -0.05
+d1=-0.05 d2=-0.05 L=64: D from current over n slots: 100:0.2150(16) 200:0.2161(16) 300:0.2183(16) 400:0.2178(16) 500:0.2167(16) 600:0.2166(16)
+$ perturb 104 64 300 40000 -0.05 -0.05
+d1=-0.05 d2=-0.05 L=64: D from current over n slots: 100:0.2139(16) 200:0.2174(16) 300:0.2188(16) 400:0.2175(16) 500:0.2182(16) 600:0.2180(16)
+$ perturb 105 64 300 40000 -0.05 -0.05
+d1=-0.05 d2=-0.05 L=64: D from current over n slots: 100:0.2150(16) 200:0.2170(16) 300:0.2173(16) 400:0.2146(16) 500:0.2126(16) 600:0.2132(16)
+$ perturb 106 64 300 40000 -0.05 -0.05
+d1=-0.05 d2=-0.05 L=64: D from current over n slots: 100:0.2157(16) 200:0.2153(16) 300:0.2164(16) 400:0.2170(16) 500:0.2149(16) 600:0.2156(16)
+$ python3 flow.py
+2 plain mismatches 0 jumps of phi_y at r=c/N: ['1/2', '0']
+3 plain mismatches 0 jumps of phi_y at r=c/N: ['1/3', '2/3', '0']
+3 covering mismatches 0 jumps of phi_y at r=c/N: ['0', '0', '0']
+4 plain mismatches 0 jumps of phi_y at r=c/N: ['1/4', '1/2', '3/4', '0']
+5 plain mismatches 0 jumps of phi_y at r=c/N: ['1/5', '2/5', '3/5', '4/5', '0']
+5 covering mismatches 0 jumps of phi_y at r=c/N: ['0', '0', '0', '0', '0']
+7 plain mismatches 0 jumps of phi_y at r=c/N: ['1/7', '2/7', '3/7', '4/7', '5/7', '6/7', '0']
+7 covering mismatches 0 jumps of phi_y at r=c/N: ['0', '0', '0', '0', '0', '0', '0']
+N 2 sigma 1/4 lambda 1/6 gain same 1/3 opposite 0
+N 3 sigma 1/3 lambda 1/4 gain same 4/9 opposite 1/9
+N 4 sigma 3/8 lambda 3/10 gain same 1/2 opposite 1/5
+N 5 sigma 2/5 lambda 1/3 gain same 8/15 opposite 4/15
+N 6 sigma 5/12 lambda 5/14 gain same 5/9 opposite 20/63
+N 7 sigma 3/7 lambda 3/8 gain same 4/7 opposite 5/14
+N 8 sigma 7/16 lambda 7/18 gain same 7/12 opposite 7/18

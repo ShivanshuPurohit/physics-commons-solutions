@@ -1,0 +1,15 @@
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.249848+-0.000239 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.249677+-0.000239 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.249629+-0.000239 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.249526+-0.000238 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.249446+-0.000238 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.250125+-0.000239 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.249942+-0.000239 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.249520+-0.000239 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.250311+-0.000239 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.249853+-0.000239 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.249612+-0.000238 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.249879+-0.000239 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.249579+-0.000239 exact 0.249687, limit D=0.250000
+GK d=1 L=64 N=3 b=0.7: mean square of current over 100 turns 0.250199+-0.000239 exact 0.249687, limit D=0.250000
+mean of 14 runs 0.249796+-0.000064

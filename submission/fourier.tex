@@ -1,0 +1,680 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,tikz}
+\usetikzlibrary{calc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Pairs}{\mathcal P}
+\newcommand{\Hist}{\mathcal H}
+\newcommand{\Pair}{\mathcal B}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Turn}{\mathsf T}
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\p}{\varphi}
+\newcommand{\ro}{\varrho}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fr}[1]{\{#1\}}
+\title{Fourier's law for an exactly solvable Hamiltonian crystal}
+\author{Shivanshu Purohit\\[2pt]{\small Independent researcher}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Fourier's law for a crystal with an explicit autonomous Hamiltonian. The atoms are harmonic oscillators of equal frequency on the sites of a lattice. Neighbours interact one after the other, at times that are set by a further oscillator, the clock. When two neighbours meet, the one whose vibration is ahead doubles its lead and gives half of its energy to the other one. This rule is the effect of a continuous pair energy that is not quadratic. Only the initial state is random, and no parameter is scaled with the size of the crystal. The energy density follows the heat equation, the crystal stays in local equilibrium, and its conductivity is the one given by the Green--Kubo formula. In dimension $d$ the value is $\kB/(6d\,a^{d-2}\tau)$, where $a$ is the lattice constant and $\tau$ the time from one meeting of an atom to the next. In one dimension every bond can have a clock of its own, which keeps its own energy for ever. Then all interactions have finite range, the clocks need not strike together, and the conductivity is the same. Between two infinite chains with quadratic pair energies, which start at the temperatures $T_+$ and $T_-$, such a chain of $L$ atoms has a stationary state, in which the mean energy $\kB(T_+-T_-)/(3L-2)$ passes in every period of the clocks. In a variant a third of a turn plays the role of a half. Then the motion of the atoms over one period is mixing on the surfaces of constant energy, and the chain between the reservoirs reaches its stationary state from every initial density that is independent of them. Large parts of the one-dimensional results have also been checked in the proof assistant Lean, from Hamilton's equations to the heat equation and the conductivity. The interaction is made to measure. It turns the phases of the atoms into the random numbers of a solvable stochastic model.
+\end{abstract}
+
+\section{Results}
+
+\subsection{The crystal}
+
+Let $L$ be even. On every site $x$ of the lattice $\Lambda=(\Z/L)^d$ sits one atom, which vibrates in a harmonic trap of frequency $\omega$. Neighbouring sites have the distance $a$. We describe a vibration by its action $J_x>0$ and by its phase $\p_x\in\T=\R/\Z$, which we measure in turns. The atom has the energy $e_x=\omega J_x$. An atom at rest has no phase, and we leave out the states in which an atom is at rest.
+
+Time is divided into slots of length $\tau$, and $2d$ slots form a round. In slot $2i-1$ of every round each atom $x$ with even $x_i$ meets the atom $x+e_i$. In slot $2i$ each atom with odd $x_i$ meets $x+e_i$. So every atom meets one neighbour in each slot and all its neighbours in the course of a round. Here $x_i$ is the $i$th coordinate of $x$ and $e_i$ the $i$th unit vector. With a site as its index, $e_x$ is always an energy. Suppose that $x$ and $y$ meet and that $x$ is ahead of $y$ by less than half a turn. Then
+\begin{equation}\label{rule}
+\p_x\to\p_x+(\p_x-\p_y),\qquad \p_y\to\p_y,\qquad e_x\to\tfrac12\,e_x,\qquad e_y\to e_y+\tfrac12\,e_x ,
+\end{equation}
+apart from the common rotation of all phases with the frequency $\omega$. In words, the atom that is ahead doubles its lead and gives half of its energy to the other one. Figure~\ref{fig} shows this.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=stealth]
+\newcommand{\dial}[4]{\draw[line width=.7pt] (#1) circle (#2); \draw[line width=1pt,->] (#1)--++(#3:#2); \node[below] at ($(#1)+(0,-.95)$) {\small #4};}
+\dial{0,0}{.8}{95}{$x$}
+\dial{2.1,0}{.62}{45}{$y$}
+\draw[densely dotted] (0,0)--(45:.8); \draw (45:.35) arc (45:95:.35);
+\draw[->,line width=.8pt] (3.05,0)--(3.65,0);
+\dial{4.6,0}{.566}{145}{$x$}
+\dial{6.4,0}{.84}{45}{$y$}
+\draw[densely dotted] (4.6,0)--++(45:.566); \draw ($(4.6,0)+(45:.3)$) arc (45:145:.3);
+\begin{scope}[shift={(8.1,-.9)},scale=1.75]
+\foreach \c/\g in {0/8,1/45}{\fill[black!\g] (\c*.5,0) rectangle (\c*.5+.5,.5);}
+\foreach \c/\g in {0/22,1/70}{\fill[black!\g] (\c*.5,.5) rectangle (\c*.5+.5,1);}
+\draw (0,0) rectangle (1,1); \draw (.5,0)--(.5,1);
+\node[below] at (.5,-.02) {\small $r$}; \node[left] at (0,.5) {\small $u$};
+\draw[->,line width=.6pt] (1.05,.5)--(1.25,.5);
+\end{scope}
+\begin{scope}[shift={(10.4,-.9)},scale=1.75]
+\foreach \c/\g in {0/8,1/22,2/45,3/70}{\fill[black!\g] (\c*.25,0) rectangle (\c*.25+.25,1);}
+\draw (0,0) rectangle (1,1); \draw (.5,0)--(.5,1);
+\draw[->,line width=.6pt] (1.05,.5)--(1.25,.5);
+\end{scope}
+\begin{scope}[shift={(12.7,-.9)},scale=1.75]
+\foreach \c/\g in {0/8,1/22,2/45,3/70}{\fill[black!\g] (0,\c*.25) rectangle (1,\c*.25+.25);}
+\draw (0,0) rectangle (1,1); \draw (0,.5)--(1,.5);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: two neighbours meet. The hands show their phases and the areas of the dials their energies. Right: the same in the plane of the lead $r$ of $x$ and its share $u$ of the energy. A first pulse of the pair energy turns each half of the square by a quarter turn clockwise, and a second one turns the whole square back.}\label{fig}
+\end{figure}
+
+This is the simplest member of a family. For a pair $(x,y)$ let $r\in[0,1)$ be $\p_x-\p_y$ modulo one, and for $n\ge1$ let
+\begin{equation}\label{V}
+V_n(x,y)=\min\Bigl\{\frac{J_xJ_y}{J_x+J_y}\,,\;(J_x+J_y)\,\fr{nr}\bigl(1-\fr{nr}\bigr)\Bigr\},
+\end{equation}
+where $\fr{\cdot}$ is the fractional part. This is a function of the positions and of the momenta of the two atoms. The clock is a harmonic oscillator with the angle $\theta\in\R/2\pi\Z$, the action $I$ and the frequency $\Omega=\pi/(d\tau)$, so its period is one round. The canonical form is $2\pi\sum_xd\p_x\wedge dJ_x+d\theta\wedge dI$, and the Hamiltonian is
+\begin{equation}\label{H}
+H=\Omega I+\omega\sum_{x\in\Lambda}J_x-\sum_{k=1}^{2d}\sum_{(x,y)\in\Pairs_k}\Bigl[\frac{2\pi}N\,m\,\gamma_k(\theta)V_N(x,y)+6\pi\,\gamma'_k(\theta)V_1(x,y)+\pi b\,\gamma''_k(\theta)(J_x+J_y)^2\Bigr].
+\end{equation}
+Here $\Pairs_k$ is the set of the pairs $(x,x+e_i)$ that meet in slot $k$, and $N\ge2$ is an integer. The three functions $\gamma_k,\gamma'_k,\gamma''_k\ge0$ are smooth and are switched on one after the other while $\theta$ runs through the $k$th of $2d$ equal arcs of the circle. (The primes do not stand for derivatives.) The integral of each of them over time is one. The factor $m=m_c$ is a number from $\{1,5,9,\dots\}$, which may depend on the arc $c=\lfloor Nr\rfloor$ in which $r$ lies, with $m_c=m_{N-1-c}$, and $b\ge0$ is a constant. The reader may think of $N=2$, $m=1$ and $b=0$. The other cases need no other proofs, and we shall use $N=3$ with $(m_0,m_1,m_2)=(1,5,1)$ in Theorem~\ref{thm:erg}. In Section~\ref{sec:model} we show that during a slot a pair moves by the \emph{contact rule}
+\begin{equation}\label{contact}
+\begin{aligned}
+J_x&\to J'_x=\frac{J_x+c\,(J_x+J_y)}N, &\qquad J_y&\to J_x+J_y-J'_x,\\
+\p_y&\to\p'_y=\p_y-cr+\alpha_c-b\,(J_x+J_y), &\qquad \p_x&\to\p'_y+Nr,
+\end{aligned}
+\qquad c=\lfloor Nr\rfloor ,
+\end{equation}
+with the constants $\alpha_c=\bigl((2c+1)^2-m_c\bigr)/4N$. We call $c$ the \emph{digit} of the contact. For $N=2$, $m=1$ and $b=0$ this is \eqref{rule}. The digit is $0$ if $x$ is ahead and $1$ if $y$ is.
+
+The Hamiltonian is continuous. It contains no walls and no rule by which pieces of phase space are glued together. Its gradient jumps where the two terms in \eqref{V} are equal, and the orbits cross these surfaces. While the first pulse is on, it also jumps where $Nr$ is an integer, and while the second one is on, where $r=0$. Only a null set of orbits is there at these times, but the motion is discontinuous at these surfaces, because orbits that start on different sides are torn apart. For almost every initial state there is exactly one continuous curve that satisfies Hamilton's equations except at countably many times, and it exists for all times.
+
+The clock turns with constant speed whatever the atoms do. If one looks at the atoms alone, their Hamiltonian is therefore periodic in time. Every periodic drive can be written in this form with an angle and its action, and each of our theorems can also be read as a theorem on a driven system. But over a complete contact this drive does no net work, and the clock is a part of the system. Its action $I$ keeps account of the pair energies. The energy of a pair that meets is negative, the clock takes up the same amount, and it has returned everything when the slot is over. The energy $\sum_xe_x$ of the atoms is conserved at every moment, because the pair energies depend only on differences of phases. So $H-\sum_xe_x$ is conserved too. It is the energy $\Omega I$ that the clock has between the contacts, and we take it positive. Then $I>0$ at all times, so the clock is an ordinary oscillator, and $H$ is positive. For $b=0$ the pair energies are of the order $(e_x+e_y)/\omega\tau$. They are as small as one likes if the atoms vibrate many times during a slot, while the rule \eqref{contact} and the conductivity do not depend on $\omega$.
+
+\subsection{Local clocks}
+
+One clock for the whole crystal touches all atoms. In one dimension this can be avoided. Let $d=1$, let $L\ge3$ be even or odd, and let every bond $(x,x+1)$ have a clock of its own with the angle $\theta_x$, the action $I_x$ and the frequency $\Omega=\pi/\tau$. Put
+\begin{equation}\label{window}
+\ell_x=\frac12\Bigl\{\frac{\theta_x-\theta_{x-1}}{2\pi}\Bigr\}\Bigl\{\frac{\theta_x-\theta_{x+1}}{2\pi}\Bigr\},\qquad
+\zeta_x=\frac1{\ell_x}\Bigl\{\frac{\theta_x}{2\pi}\Bigr\},
+\end{equation}
+and let the Hamiltonian be
+\begin{equation}\label{Hloc}
+\begin{aligned}
+H=\sum_x\bigl(\Omega I_x+\omega J_x\bigr)-\sum_x\frac{\Omega}{2\pi\ell_x}\Bigl[\frac{2\pi}N\,m\,\gamma(\zeta_x)V_N(x,x+1)&+6\pi\,\gamma'(\zeta_x)V_1(x,x+1)\\
+&+\pi b\,\gamma''(\zeta_x)(J_x+J_{x+1})^2\Bigr].
+\end{aligned}
+\end{equation}
+Here $\gamma,\gamma',\gamma''\ge0$ are three smooth functions on $\R$ with integral one, again no derivatives, whose supports are the first, the second and the last third of $[0,1]$. In a chain with ends, the factor in $\ell_x$ that belongs to a missing neighbour is replaced by one. All interactions have finite range, and there is nothing in \eqref{Hloc} that belongs to the crystal as a whole. The clock of a bond \emph{strikes} when its angle passes zero. Then the contact of the bond begins. It ends before the next strike of a neighbouring bond, whatever the angles are, because the factor $\ell_x$ adapts its duration. So the contacts of neighbouring bonds never overlap, and in every period $2\tau$ each atom meets both neighbours once. The clocks rotate with constant speed, so the differences of their angles are conserved. We always assume that no two neighbouring clocks have the same angle, because $\ell_x$ would then vanish. One can also restrict the phase space to angles whose differences keep all $\ell_x$ above a given number. On a ring the clock of the bond $(x,x+1)$ may be regarded as a second vibration of the atom $x$.
+
+\subsection{Theorems}
+
+Let
+\begin{equation}\label{kappa}
+\lambda=\frac{N-1}{2(N+1)},\qquad D=\frac\lambda d,\qquad c_v=\frac{\kB}{a^d},\qquad \kappa=\frac{\kB\,\lambda}{d\,a^{d-2}\,\tau}.
+\end{equation}
+Here $c_v$ is the heat capacity of the atoms per unit volume. For the rule \eqref{rule} we have $\lambda=\frac16$. In the \emph{local Gibbs state} with the profile $T_0:\T^d\to(0,\infty)$ all phases and energies are independent, the phases are uniform, and $e_x$ has the exponential distribution with mean $\kB T_0(x/L)$. When $T_0$ is constant, this is the Gibbs state of the crystal, and it is invariant. We let $T$ be the solution of the heat equation
+\begin{equation}\label{heat}
+\partial_sT=D\,\Delta T\quad\text{on }\T^d,\qquad T(0,\cdot)=T_0 .
+\end{equation}
+Here $s=k/L^2$ after $k$ slots. With the time $t=k\tau$ and the position $aL\xi$ in the place of $\xi\in\T^d$ this is $c_v\,\partial_tT=\nabla\cdot(\kappa\nabla T)$. The clock starts at $\theta=0$. We write $e_x(k)$ and $\p_x(k)$ for the state after $k$ slots, and $C$ for constants that do not depend on $L$, $k$ and $x$.
+
+\begin{theorem}[heat equation]\label{thm:heat}
+Let $T_0>0$ and $f$ be of class $C^4$ on $\T^d$, and let the crystal start in the local Gibbs state with the profile $T_0$. For every $s_*<\infty$ there is a $C$ such that for all even $L$ and all $k\le s_*L^2$
+\[
+\E\Bigl|\,L^{-d}\sum_{x\in\Lambda}f(x/L)\,e_x(k)-\kB\int_{\T^d}f(\xi)\,T(k/L^2,\xi)\,d\xi\,\Bigr|^2\le C\bigl(L^{-d}+L^{-2}\bigr).
+\]
+\end{theorem}
+
+\begin{theorem}[local equilibrium]\label{thm:loc}
+Under the same assumptions, for every $k\le s_*L^2$ there are independent random variables $g_x$, $x\in\Lambda$, with the exponential distribution of mean one, such that
+\[
+\E\bigl|e_x(k)-\kB T(k/L^2,x/L)\,g_x\bigr|^2\le C/L\qquad\text{for all }x\in\Lambda .
+\]
+The phases $\p_x(k)$ are independent and uniform, and they are independent of all $e_x(k)$ and $g_x$.
+\end{theorem}
+
+So any finite number of atoms near a macroscopic point are, up to an error that vanishes as $L\to\infty$, in the Gibbs state of the local temperature.
+
+The heat current of the crystal is the vector $\J(t)=a\sum_{(x,x+e_i)}j_{x,x+e_i}(t)\,e_i$, where $j_{x,x+e_i}$ is the rate at which $x$ passes energy to $x+e_i$.
+
+\begin{theorem}[Green--Kubo]\label{thm:gk}
+Let the crystal be in the Gibbs state at temperature $T>0$, with the clock at a uniform random angle, and let $V=(aL)^d$. For every even $L$ and all $1\le i,i'\le d$
+\[
+\lim_{\ro\downarrow0}\frac1{\kB T^2V}\int_0^\infty e^{-\ro t}\,\E\bigl[\J_i(0)\,\J_{i'}(t)\bigr]\,dt=\kappa\,\delta_{ii'},\qquad
+\lim_{t\to\infty}\frac1{2\kB T^2Vt}\,\E\Bigl(\int_0^t\J_i\Bigr)^2=\kappa .
+\]
+Both limits are uniform in $L$. So one may also let $L\to\infty$ first.
+\end{theorem}
+
+In Section~\ref{sec:gk} we compute the covariance of the energies that pass in any two slots. For two slots of the same direction it decays like $(-1/N)^n$, where $n$ is the number of slots of this direction between them. Otherwise it is zero.
+
+\begin{theorem}[local clocks]\label{thm:local}
+Let $d=1$, let $L\ge3$ be even or odd, and let every bond have its own clock. Then Theorems~\ref{thm:heat}, \ref{thm:loc} and~\ref{thm:gk} hold for all initial angles of the clocks, with the same $D$ and $\kappa$ and with constants $C$ that do not depend on the angles. Here $k/L^2$ is replaced by $t/\tau L^2$ at any time $t$, and the state of an atom is, also at the time zero, the one after its last complete contact. In Theorem~\ref{thm:gk} the differences of the angles have arbitrary fixed values, and the angle of one clock is random and uniform. Both limits are then uniform in $L$ and in the differences of the angles. If $L\to\infty$ comes first and the angles change irregularly with $L$, the inner limit need not exist, but the upper and the lower limit over $L$ both tend to $\kappa$.
+\end{theorem}
+
+In this crystal the energy of each clock is conserved, apart from what it takes up during a contact and returns at the end. So the clocks take no part in the conduction of heat and never come to equilibrium with the atoms, and $c_v$ is half of the heat capacity of the whole crystal per unit volume. With a single clock the atoms have the entire heat capacity, up to one $\kB$, but this clock is coupled to all of them.
+
+For the next theorem let every bond of an infinite chain of atoms $x\in\Z$ have its own clock. The atoms $1,\dots,L$ are the conductor, $L\ge2$, and the bonds between them have the pair energy in \eqref{Hloc}. All other bonds $(x,x+1)$ have the quadratic energy $-\frac{\Omega}{4\ell_x}\,\gamma(\zeta_x)\,|z_x-z_{x+1}|^2$ with $z_x=\sqrt{J_x}\,e^{2\pi i\p_x}$. Its flow over a contact exchanges the states of the two atoms. So the outer parts are harmonic chains, and they serve as reservoirs. The atoms $x\le0$ start in the Gibbs state at temperature $T_+$ and the atoms $x>L$ in the Gibbs state at temperature $T_-$. The conductor starts with arbitrary energies and with independent uniform phases that do not depend on them, and it is independent of the outer parts. If a contact is in progress, the state of an atom is here always the one after its last complete contact, also at the time zero. The state during a contact follows from it by the flow of this contact. The angles of the clocks may be arbitrary outside a set that has the probability zero for independent uniform angles. It contains the cases in which a state could come in from infinity within a finite time.
+
+\begin{theorem}[two reservoirs]\label{thm:res}
+(a) For almost all angles $\theta$ of the clocks there is a probability measure $\nu_\theta$ on the states of the conductor such that the law of the conductor at the time $t$, given that the clocks have the angles $\theta$ at this time, converges weakly to $\nu_\theta$ as $t\to\infty$. It does not depend on the initial energies. The motion carries $\nu_{\theta(0)}$ to $\nu_{\theta(t)}$, so $\nu_\theta$ is stationary for the motion over one period of the clocks. If the angles are independent and uniform, the joint law of angles and conductor converges to a law that is stationary for all times.\\
+(b) In the stationary state the mean energy that passes a bond per unit time is, for every $L\ge2$ and almost all $\theta$,
+\[
+J_L=\frac{\kB(T_+-T_-)}{2\tau}\cdot\frac{N-1}{(N+1)L-2},\qquad\text{so for }T_+\ne T_-\qquad \lim_{L\to\infty}\frac{aL\,J_L}{T_+-T_-}=\kappa .
+\]
+(c) In the stationary state the phases are independent, uniform, and independent of the energies. With $T_L(x)=T_++(T_--T_+)\,x/L$ there are independent exponential variables $g_x$ of mean one such that $\E|e_x-\kB T_L(x)g_x|^2\le C\kB^2(T_+-T_-)^2/L$, where $C$ depends only on $N$.
+\end{theorem}
+
+Here $J_L$ is a current and not the action of an atom. The mean energy that passes in one period is $\kB(T_+-T_-)/(3L-2)$ for $N=2$ and $\kB(T_+-T_-)/(2L-1)$ for $N=3$. If $T_+=T_-$, the Gibbs state is stationary and carries no current. Part (c) also separates this conductor from models whose contacts only hand on the energies as a whole. There every atom would have an energy that has come unchanged from one of the two reservoirs. If its way does not depend on its amount, its law is a mixture of the exponential laws with the means $\kB T_+$ and $\kB T_-$. Such a mixture with the mean $\kB T_L(x)$ is not close to an exponential law in the middle of the conductor if $T_+\ne T_-$.
+
+The last theorem concerns conserved quantities. We begin with the crystal with one clock. Let $\Turn$ be the map of one round on the set $\mathcal S_E$ of all states with $\sum_xe_x=E$. It preserves the uniform probability measure on $\mathcal S_E$. We say that the crystal has \emph{three arcs} if $N=3$, $(m_0,m_1,m_2)=(1,5,1)$ and $b=0$. Then an atom that is ahead by less than a third of a turn triples its lead and gives two thirds of its energy to the other one, and if neither is ahead by less than a third, each gives a third of its energy to the other.
+
+\begin{theorem}[conserved quantities]\label{thm:erg}
+(a) If $f\in L^2(\mathcal S_E)$ satisfies $f\circ\Turn=f$, then the conditional expectation of $f$, given the energies at time zero and the digits of all slots $k\ge1$, is constant. Hence every bounded observable that is a function of the energies after finitely many slots has, for almost every initial state, a time average equal to its mean over $\mathcal S_E$.\\
+(b) If the crystal has three arcs, $\Turn$ is mixing. Every measurable function of the state of crystal and clock that is constant in time is then, outside a null set, a function of $\sum_xe_x$ and $H$.\\
+(c) Both statements also hold for a chain of $L\ge2$ atoms with ends. In one dimension they also hold with local clocks, for rings of $L\ge3$ atoms and for chains with ends. Then $\Turn$ is the map of one period for given angles of the clocks, and the function in (b) may also depend on the energies of the clocks and on the differences of their angles, which are conserved.\\
+(d) If the conductor of Theorem~\ref{thm:res} has three arcs, part (a) of that theorem holds for every initial state of the conductor that has a density and is independent of the outer parts.
+\end{theorem}
+
+A canonical transformation cannot turn the crystal with three arcs into independent normal modes. With $n$ atoms and one clock there would be $n+1\ge3$ of them, each with a conserved energy of its own. By (b) these energies would be constant on the surfaces on which $\sum_xe_x$ and $H$ are constant, so at most two of them could be independent. If the isolated conductor with local clocks fell into independent parts, the energy of each part would be conserved, and by (c) it would depend on the atoms only through $\sum_xe_x$. So the heat of the atoms cannot be divided among independent carriers.
+
+One example has all these properties at once. It is the chain with local clocks and three arcs. All interactions have finite range and do not depend on $L$. The atoms of a ring obey the heat equation with $\kappa=\kB a/4\tau$, stay in local equilibrium, and satisfy the Green--Kubo formula. The isolated chain has no conserved quantities besides the energy of the atoms, the energies of the clocks and the differences of their angles. Between the reservoirs it reaches, for almost all angles of the clocks and from every initial density that is independent of the outer parts, a state that repeats itself after each period and in which the mean energy $\kB(T_+-T_-)/(2L-1)$ passes per period.
+
+\subsection{Earlier work}
+
+To derive Fourier's law from the equations of motion of a Hamiltonian system is an old problem \cite{BLR}. Mechanical models and their simulations are reviewed in \cite{LLP,Dhar}. The heat of a harmonic crystal is carried by normal modes that never exchange energy, so the ordered chain violates the law \cite{RLL}. With frozen disorder one obtains a finite conductivity \cite{PC628,PC669} although every mode keeps its energy. When the parts do exchange energy, proofs exist for motions that are random \cite{KMP,BO05,BO11,Simon} or driven from outside by a chaotic field or by noise \cite{CLO,PC833,PC834}, and for a deterministic chain in which the fluctuations of the kinetic energy at the nodes are removed \cite{Ruelle}. Systems with a Hamiltonian bulk have been treated in limits in which the density \cite{BGSR,DHM}, the coupling \cite{DL,Lu} or the frequency of collisions \cite{GG,PDZ} goes to zero. In a Hamiltonian row of colliding points \cite{PC5525} a collision exchanges the complete states of two points, and after a relabelling the heat is carried by independent particles. For weakly coupled maps with a conserved energy the diffusion equation has been proved \cite{BK}. A conductor whose carriers glide through a frozen environment was studied in \cite{Lefevere}, and the diffusion constant of a deterministic gas of charged particles on a lattice was calculated in \cite{MKP}. While this paper was being finished, a derivation for a chain of oscillators with fixed parameters was posted \cite{PC10788}. There every bond has a clock and a further pair of canonical variables, and at each strike of the clock a baker's map of this pair glues the phase space together and supplies a random digit.
+
+The energies of our atoms form a Markov chain of the kind introduced by Kipnis, Marchioro and Presutti \cite{KMP}, see also \cite{BGL}, and for $N\to\infty$ a contact divides the energy of a pair uniformly, as in their model. We use the duality that makes such models solvable \cite{KMP,GKR}. What is new is a continuous pair energy under which the atoms exchange energy in this way although no random number enters after the time zero. The random numbers are the leading digits of the phase differences, and the phases are the variables conjugate to the energies that are being moved. Baker's maps have been used before as deterministic versions of Markov chains \cite{EK,AV,GK}, and a multibaker map with an energy gives Fourier's law in a scaling limit \cite{TG}, see also \cite{MTV}. It is also known that a baker's map can be the flow of a Hamiltonian that depends on time. The map has an optical realization \cite{HKO}, and in the theory of mixing by incompressible flows its folded version is obtained by turning the two halves of a square and then the whole square \cite{EZ}. The flow that turns a square along smaller squares is Depauw's vector field \cite{Depauw,Pitcho}. We use such flows for the lead and the share of the energy of two atoms, which are conjugate variables.
+
+\section{From the Hamiltonian to the contact rule}\label{sec:model}
+
+Hamilton's equations for the form $2\pi\sum d\p_x\wedge dJ_x$ are $2\pi\dot\p_x=\partial H/\partial J_x$ and $2\pi\dot J_x=-\partial H/\partial\p_x$. The angle of the clock moves with the constant speed $\Omega$. The trap adds the same rotation to all phases, and the pair energies depend only on differences of phases. We can therefore split this rotation off, and from now on phases are measured in the rotating frame.
+
+\begin{lemma}\label{lem:contact}
+Consider a pair for which $Nr$ is not an integer when its slot begins. Over the slot the flow of \eqref{H} acts on it by the contact rule \eqref{contact}.
+\end{lemma}
+\begin{proof}
+During the slot a pair moves independently of all others. Let $J_+=J_x+J_y$ and $u=J_x/J_+$. The sum $J_+$ is conserved, because the pair energies depend on the phases only through $r$. For a pair energy of the form $J_+\,h(r,u)$ Hamilton's equations read
+\begin{equation}\label{pairflow}
+2\pi\dot r=\partial_uh,\qquad 2\pi\dot u=-\partial_rh,\qquad 2\pi\dot\p_y=h-u\,\partial_uh .
+\end{equation}
+A factor $\gamma_k(\theta)$ depends only on time. It changes the speed along the orbits of a pair and not the orbits, so we may replace each pulse by the constant one during a unit of time.
+
+Take first an energy $-\frac{2\pi}n\,m\,V_n$ with integers $n$ and $m$. Let $X=\fr{nr}-\frac12$, $Y=u-\frac12$ and $A=4\max(X^2,Y^2)$. Then $V_n=\frac14J_+(1-A)$, because $J_xJ_y=J_+^2\,u(1-u)$. The number $A$ is the area of the square around the origin on whose boundary the point $(X,Y)$ lies. By \eqref{pairflow}
+\[
+\dot X=\tfrac m4\,\partial_YA,\qquad\dot Y=-\tfrac m4\,\partial_XA,\qquad n\,\dot\p_y=-\tfrac m4(1-A)-\bigl(Y+\tfrac12\bigr)\dot X .
+\]
+So the point runs clockwise along the boundary of its square. It crosses the diagonals $|X|=|Y|$, where the gradient of $V_n$ jumps, and it never reaches the lines $nr\in\Z$, because $A<1$. On a square of side $\sqrt A$ its speed is $m\sqrt A$. So it passes $m$ sides in the unit of time, which is a rotation by $m$ quarter turns. During this time the vector $(X,Y)$ sweeps the area $mA/4$, and this is the integral of $\frac12(Y\,dX-X\,dY)=Y\,dX-\frac12\,d(XY)$. Integrating the equation for $\p_y$ we find that
+\begin{equation}\label{phaseconst}
+n\,\p_y\quad\text{changes by}\quad-\tfrac m4-\tfrac12\,\delta\bigl(X(1+Y)\bigr),
+\end{equation}
+where $\delta$ is the difference of the values after and before the pulse.
+
+In the first pulse $n=N$ and $m=m_c$. As $m_c-1$ is a multiple of four, the result is one quarter turn, $(X,Y)\to(Y,-X)$. This means $(r,u)\to(r_1,u_1)=\bigl((c+u)/N,\,1-\fr{Nr}\bigr)$. By \eqref{phaseconst} $\p_y$ changes by $(1-m_c)/4N-u\,u_1/N$. In the second pulse $n=1$ and $m=3$. Three quarter turns give $(X,Y)\to(-Y,X)$, that is, $(r_1,u_1)\to(1-u_1,r_1)$, and $\p_y$ changes by $r_1u_1-1$. Both pulses together give
+\begin{equation}\label{baker}
+r\to\fr{Nr},\qquad u\to\frac{u+c}N ,
+\end{equation}
+which is \eqref{contact} for the actions and for $\p_x-\p_y$. The total change of $\p_y$ is
+\[
+\frac{1-m_c}{4N}+\frac{c\,(1-\fr{Nr})}N-1=-cr+\frac{(2c+1)^2-m_c}{4N}-1,
+\]
+because $\fr{Nr}=Nr-c$. This is the value in \eqref{contact} modulo one. The third pulse adds $-bJ_+$ to both phases.
+\end{proof}
+
+The proof uses only two properties of the function $A$. Its value is the area inside its level curve, and it does not change under a quarter turn. By the first one the orbits of the Hamiltonian $mA/4$ have the period $4/m$. By the second one its flow commutes with the quarter turn. So in the unit of time it makes $m$ quarter turns. Hence the smaller squares are not essential. One can replace $\max(X^2,Y^2)$ by a quarter of the area inside the level curves of any function that has the symmetry of the square and whose level curves are closed curves around the centre that fill the square, for instance $\cos\pi X\cos\pi Y$, and the contact rule remains the same with all constants. Such flows were used in \cite{YZ} to turn a square. With this choice the pair energy is smooth except where $Nr$ is an integer.
+
+The gradient of \eqref{H} also jumps where $Nr$ is an integer. The states for which this is so at the beginning of a slot, for some pair and some slot, form a null set, which we leave out. For negative times we also leave out those for which, for some pair at the end of its slot, $r=0$ or $NJ_x/J_+$ is an integer. On all other states the motion is defined for all times and is the only solution of Hamilton's equations. No atom comes to rest, since $J'_x\ge J_x/N$ and $J'_y\ge J_y/N$. The rule \eqref{contact} is one-to-one, with $c=\lfloor NJ'_x/J_+\rfloor$. It preserves $J_+$, acts on $(r,u)$ by the baker's map \eqref{baker} and shifts $\p_y$ by a function of the other variables. As $d\p_xd\p_ydJ_xdJ_y=J_+\,dJ_+\,du\,dr\,d\p_y$, the crystal preserves the measure $\prod_xd\p_xdJ_x$.
+
+Let $E_c=H-\sum_xe_x$. By \eqref{H} $\Omega I=E_c+(\text{the sum over pairs})\ge E_c$, since the brackets in \eqref{H} are not negative. We restrict the phase space to $E_c>0$. There $I>0$ and $H>0$, and with $E_c$ in the place of $I$ as a coordinate one sees that $e^{-H/\kB T}$ is integrable. Under the canonical state with this density $\theta$ is uniform, $E_c$ is exponential with mean $\kB T$, the atoms are in the Gibbs state defined above, and all these variables are independent.
+
+\section{The digits are independent}\label{sec:digits}
+
+The first equation in \eqref{contact} and its counterpart for $y$ read, for the energies,
+\begin{equation}\label{step}
+e'_x=\frac{(1+c)\,e_x+c\,e_y}N,\qquad e'_y=\frac{(N-1-c)\,e_x+(N-c)\,e_y}N .
+\end{equation}
+Let $\Hist_k$ be the $\sigma$-algebra generated by the energies $e(0)$ and by all digits of the slots $1,\dots,k$. By \eqref{step} the vector $e(k)$ is a function of $\Hist_k$.
+
+\begin{lemma}\label{lem:digits}
+Let the phases at time zero be independent and uniform, and independent of the energies. Then for every $k$ the digits of slot $k$ are independent of each other and of $\Hist_{k-1}$ and uniform on $\{0,\dots,N-1\}$. Given $\Hist_k$, the phases $\p_x(k)$ are independent and uniform.
+\end{lemma}
+\begin{proof}
+Suppose that given $\Hist_{k-1}$ the phases before slot $k$ are independent and uniform. For a pair $(x,y)$ the variables $r$ and $\p_y$ are then independent and uniform, and so are the three variables $c=\lfloor Nr\rfloor$, $r'=\fr{Nr}$ and $\p_y$, with $c$ uniform on the digits. Given $\Hist_{k-1}$, $c$ and $r'$, the new phase $\p'_y=\p_y-cr+\alpha_c-bJ_+$ is uniform, because $J_+$ is a function of $\Hist_{k-1}$. So $\p'_y$ and $\p'_x=\p'_y+r'$ are independent and uniform, and they are independent of $c$ and $\Hist_{k-1}$. Different pairs have independent phases, and the claim follows by induction.
+\end{proof}
+
+By \eqref{step} we have $e(k)=M_ke(0)$, where $M_k$ is the product of one matrix for each of the first $k$ slots. The matrix of a slot depends only on its digits, its entries are nonnegative, and its columns have the sum one. The mean value of $c$ is $(N-1)/2$. With
+\[
+\sigma=\frac{N-1}{2N}
+\]
+Lemma~\ref{lem:digits} therefore gives
+\begin{equation}\label{mean}
+\E[e(k)\,|\,\Hist_{k-1}]=P_k\,e(k-1),\qquad (P_kh)(x)=(1-\sigma)h(x)+\sigma h(\hat x),
+\end{equation}
+where $\hat x$ is the partner of $x$ in slot $k$.
+
+The local Gibbs state has the form $e_x(0)=\kB T_0(x/L)g_x(0)$ with independent exponential variables $g_x(0)$ of mean one. We include $g(0)$ in $\Hist_0$ and let $g(k)=M_kg(0)$. By Lemma~\ref{lem:digits} the digits are independent of $g(0)$, independent of each other and uniform, whatever the energies are. So $g(k)$ has the same law as the energies in a Gibbs state after $k$ slots, and its components are again independent exponential variables of mean one. Since the entries of $M_k$ are nonnegative,
+\begin{equation}\label{dominate}
+0\le e_x(k)\le\kB\max T_0\;g_x(k).
+\end{equation}
+From here on $\kB=1$ in the proofs.
+
+\section{One quantum of energy}\label{sec:walk}
+
+By \eqref{mean} the mean energies move like the probabilities of a random walk. Fix $k$ and a site $x$. Let $X_k=x$ and go backwards through the slots $j=k,k-1,\dots,1$. In slot $j$ the walker moves to the partner of $X_j$ with probability $\sigma$, and otherwise it stays. The result is $X_{j-1}$, and $\E e_x(k)$ is the mean value of $\E e_{X_0}(0)$.
+
+The two slots of a direction $i$ alternate. Let $\eps_i(j,x)=\pm1$ be such that $x+\eps_i(j,x)e_i$ is the partner of $x$ in the last slot of direction $i$ up to slot $j$, where slots are continued periodically to $j\le0$. (For $L=2$ let $\eps_i=1$ for the first atom $x$ of a pair $(x,x+e_i)$ and $\eps_i=-1$ for the second.) Put
+\begin{equation}\label{Y}
+Y_j=X_j+\lambda\sum_{i=1}^d\eps_i(j,X_j)\,e_i,\qquad\lambda=\frac{\sigma}{2(1-\sigma)}=\frac{N-1}{2(N+1)} .
+\end{equation}
+
+\begin{lemma}\label{lem:mart}
+In a slot $j$ of direction $i$ only the $i$th component of $Y$ changes. If $\eps=\eps_i(j,X_j)$, it changes by $\eps$ when the walker moves and by $-2\lambda\eps$ when it stays. The mean of this change is zero and its variance is $2\lambda$.
+\end{lemma}
+\begin{proof}
+If the walker moves, its partner in slot $j$ is on the other side, but its partner in the previous slot of direction $i$ is again in the direction $\eps$. So $\eps_i$ keeps its value. If the walker stays, $\eps_i$ changes its sign. The mean is $\eps(\sigma-2\lambda(1-\sigma))=0$ and the variance is $\sigma+4\lambda^2(1-\sigma)=\sigma(1+2\lambda)=2\lambda$.
+\end{proof}
+
+\begin{lemma}\label{lem:mean}
+Let $T_0\in C^4(\T^d)$ and $s_*<\infty$, and let $T$ be the solution of \eqref{heat}. Let $h_0(x)=T_0(x/L)$ and $h_k=P_kh_{k-1}$. Then for all $x$ and $k\le s_*L^2$
+\[
+|h_k(x)-T(k/L^2,x/L)|\le C/L .
+\]
+In particular the values of $h_k$ at two neighbours differ by at most $C/L$.
+\end{lemma}
+\begin{proof}
+The walk above gives $h_k(x)=\E h_0(X_0)$. Let $Z_j=T(j/L^2,Y_j/L)$. In a slot $j$ of direction $i$, Lemma~\ref{lem:mart} and Taylor's formula give
+\[
+\E[Z_{j-1}-Z_j\,|\,X_j]=L^{-2}\bigl(\lambda\,\partial_i^2T-D\,\Delta T\bigr)(j/L^2,Y_j/L)+O(L^{-3}).
+\]
+The error is uniform, since the derivatives of $T$ up to the order four are bounded by those of $T_0$. In $2d$ consecutive slots every direction occurs twice, $D=\lambda/d$, and $Y$ changes only by $O(1)$. So the leading terms of $2d$ consecutive slots add up to $O(L^{-3})$. Hence $\E Z_0-Z_k=O(kL^{-3}+L^{-2})=O(1/L)$. Since $Y_j-X_j$ is bounded, $Z_k=T(k/L^2,x/L)+O(1/L)$ and $Z_0=T_0(X_0/L)+O(1/L)$.
+\end{proof}
+
+By \eqref{mean} the lemma applies to the mean energies $h_k(x)=\E e_x(k)$. It also holds, with the same constant, when the slots are run through in the opposite order or when one begins with another slot.
+
+\section{Proof of the heat equation}\label{sec:heat}
+
+Let $f_k(x)=f(x/L)$ and $f_{j-1}=P_jf_j$ for $j=k,\dots,1$, and let
+\[
+S_j=L^{-d}\sum_xf_j(x)\,e_x(j).
+\]
+The matrices $P_j$ are symmetric. By \eqref{mean} and \eqref{step}
+\begin{equation}\label{incr}
+S_j-S_{j-1}=L^{-d}\sum_{(x,y)}\frac{c-\E c}N\,\bigl(e_x+e_y\bigr)(j-1)\,\bigl(f_j(x)-f_j(y)\bigr),
+\end{equation}
+where the sum is over the pairs of slot $j$ and $c$ is the digit of the pair. By Lemma~\ref{lem:digits} the terms of all these sums, for all pairs and all $j$, have mean zero and are uncorrelated. Lemma~\ref{lem:mean} with $f$ in the place of $T_0$ and with the slots in the opposite order shows that $|f_j(x)-f_j(y)|\le C/L$. By \eqref{dominate} the second moments of the energies are bounded. Therefore
+\[
+\E(S_k-S_0)^2\le k\cdot L^{-2d}\cdot L^d\cdot CL^{-2}\le CL^{-d}.
+\]
+The variance of $S_0$ is at most $CL^{-d}$, because the energies at time zero are independent. Since $\E S_0=\E S_k$, the variance of $S_k$ is at most $CL^{-d}$ as well. Finally $\E S_k=L^{-d}\sum_xf(x/L)\E e_x(k)$, which by Lemma~\ref{lem:mean} differs from $\int fT(k/L^2,\cdot)$ by at most $C/L$. This proves Theorem~\ref{thm:heat}. During a slot a pair only moves energy between two neighbours, and this changes the sum by a term of order $1/L$. So the theorem holds at all times and not only at the ends of the slots.\qed
+
+\section{Proof of local equilibrium}\label{sec:loc}
+
+Fix $k$ and a site $z$. Let $\bar e=\E e_z(k)$ and $g(j)=M_jg(0)$. By Lemma~\ref{lem:mean} it suffices to show that $\E w_z(k)^2\le C/L$ for $w(j)=e(j)-\bar e\,g(j)$. We have $w(j)=M_jw(0)$ and $w_x(0)=h_0(x)g_x(0)$ with $h_0(x)=T_0(x/L)-\bar e$. Let $h_j(x)=\E w_x(j)=\E e_x(j)-\bar e$, so $h_j=P_jh_{j-1}$, and let
+\[
+F_j(x,y)=\E\,w_x(j)w_y(j)\quad(x\ne y),\qquad F_j(x,x)=\tfrac12\,\E\,w_x(j)^2 .
+\]
+Then $F_0(x,y)=h_0(x)h_0(y)$ for all $x,y$, because $\E g_x(0)^2=2$.
+
+\subsection{Two quanta}
+
+By \eqref{step} and Lemma~\ref{lem:digits} there is a linear map $\Pair_j$ with $F_j=\Pair_jF_{j-1}$. If $x$ and $y$ belong to different pairs of slot $j$, their digits are independent, and $\Pair_j$ acts like $P_j$ on each of the two variables. If $x$ and $y$ form a pair of slot $j$, squaring \eqref{step} gives
+\begin{equation}\label{two}
+\begin{aligned}
+N^2F_j(x,x)&=\E\bigl[(1+c)^2F(x,x)+c(1+c)F(x,y)+c^2F(y,y)\bigr],\\
+N^2F_j(x,y)&=\E\bigl[2(1+c)(N-1-c)F(x,x)+2c(N-c)F(y,y)\\
+&\qquad\ +\bigl((1+c)(N-c)+c(N-1-c)\bigr)F(x,y)\bigr],
+\end{aligned}
+\end{equation}
+where $F=F_{j-1}$ and the mean is over the digit $c$. The formula for $F_j(y,y)$ is symmetric. All coefficients are nonnegative, and in each line their means add up to $N^2$, because $w=g$ makes $F_j=1$ for all $j$. So $\Pair_j$ is the transition matrix of two quanta of energy that we follow backwards in time. Two quanta on different pairs move independently. If two quanta sit on a common pair, then with
+\[
+\nu=\frac{N^2-1}{3N^2}\ge\frac14
+\]
+they separate with probability $\nu$ when they start at the same atom, since $\E c(1+c)=N^2\nu$. When they start at the two ends, they meet at $x$ with probability $\nu$ and at $y$ with probability $\nu$, since $2\E(1+c)(N-1-c)=N^2\nu$. Each quantum by itself moves like the walker of Section~\ref{sec:walk}, because \eqref{two} turns $F(x,y)=h(x)+h(y)$ into $P_jh(x)+P_jh(y)$.
+
+Now apply $\Pair_j$ to the product $h(x)h(y)$. For a pair $(x,y)$ write $h(x)=q+\delta$, $h(y)=q$. As $\E(1+c)(2+3c)=2(1-\sigma)N^2$, the first line of \eqref{two} becomes $q^2+2(1-\sigma)q\delta+\delta^2\,\E(1+c)^2/N^2$ and the second $q^2+q\delta+\nu\delta^2$. The products of the values of $P_jh$ are $(q+(1-\sigma)\delta)^2$ and $(q+(1-\sigma)\delta)(q+\sigma\delta)$. In both cases the difference is $\frac14\nu\delta^2$, because $\Var(c)/N^2=\nu-\sigma(1-\sigma)=\frac14\nu$. So $\Pair_j(h\otimes h)$ exceeds $P_jh\otimes P_jh$ by $\frac14\nu(h(x)-h(y))^2$ at the places $(x,x)$, $(x,y)$, $(y,y)$ of every pair of slot $j$, and the two agree elsewhere. It follows that
+\begin{equation}\label{source}
+F_k(z,z)-h_k(z)^2=\frac\nu4\,\E\sum_{j}\bigl(h_{j-1}(x)-h_{j-1}(y)\bigr)^2 ,
+\end{equation}
+where the sum is over those slots $j\le k$ in which the two quanta, which both start at $z$ after slot $k$, sit on a common pair $(x,y)$. By the choice of $\bar e$ we have $h_k(z)=0$, and by Lemma~\ref{lem:mean} each term is at most $C/L^2$. So $\E w_z(k)^2\le CL^{-2}\,\E\mathcal N$, where $\mathcal N$ is the number of these slots. Theorem~\ref{thm:loc} now follows from the next lemma. The statement on the phases is contained in Lemma~\ref{lem:digits}, because $e(k)$ and $g(k)$ are functions of $\Hist_k$.\qed
+
+\subsection{How often two quanta meet}
+
+\begin{lemma}\label{lem:visits}
+$\E\mathcal N\le C(L+k/L)$ with a constant that depends only on $d$ and $N$.
+\end{lemma}
+\begin{proof}
+For $L=2$ the bound holds because $\mathcal N\le k$. Let $L\ge4$ and fix a direction $i$. Let $Y$ and $Y'$ be the positions \eqref{Y} of the two quanta and $R\in[-L/2,L/2]$ the $i$th component of $Y-Y'$ modulo $L$. It changes only in slots of direction $i$. Consider one step in such a slot, from $R$ to $R+\Delta$.
+
+If the quanta are on different pairs, they move independently. By Lemma~\ref{lem:mart} $\E\Delta=0$ and $|\Delta|\le2$, hence $\E|R+\Delta|\ge|R|$ and $\E(R+\Delta)^2-R^2\le4$. If they sit at the same atom, $R=0$. With probability $\nu$ they separate, one moves by $\eps$ and the other by $-2\lambda\eps$, and then $|R+\Delta|=1+2\lambda$. If they sit at the two ends of a pair, $|R|=1-2\lambda$. With probability $2\nu$ they meet, and then $R+\Delta=0$. Otherwise they are again at the two ends, and now $|R+\Delta|=1+2\lambda$ because both signs have turned. As $1+2\lambda=2N/(N+1)$ and $1-2\lambda=2/(N+1)$, we get in this last case
+\[
+\E|R+\Delta|-|R|=(1-2\nu)\frac{2N}{N+1}-\frac2{N+1}=\frac{2(N-1)(N-2)}{3N(N+1)}\ge0 .
+\]
+So $\E|R+\Delta|-|R|$ is never negative, and it is $\nu(1+2\lambda)$ when the quanta sit at the same atom. In all cases $\E(R+\Delta)^2-R^2\le4$.
+
+Let $\psi(R)=|R|-R^2/L$. This is a function on $\R/L\Z$, and the formula holds for all $|R|\le L$, because $\psi(L-R)=\psi(R)$ for $0\le R\le L$. Thus $\psi$ grows in the mean by at least $\nu(1+2\lambda)-4/L$ if the quanta sit at the same atom, and it never decreases by more than $4/L$ in the mean. Since $0\le\psi\le L/4$, the expected number of slots of direction $i$ in which both quanta sit at the same atom is at most $(L/4+4k/L)/\nu$.
+
+Whenever the quanta sit at the two ends of a pair, in a slot of any direction, they are at the same atom after this step, and so in the next slot, with probability $2\nu\ge\frac12$. So the expected number of such slots is at most twice the expected number of all slots with both quanta at the same atom, plus two. Summing the bound above over $i$ proves the lemma.
+\end{proof}
+
+\section{Proof of the Green--Kubo formula}\label{sec:gk}
+
+Let the crystal be in the Gibbs state at temperature $T$ and write $\vartheta=\kB T$. For slot $k$ let $q_{x,y}(k)=e_x(k-1)-e_x(k)$ be the energy that passes from $x$ to $y=x+e_i$, and let $Q_k=\sum_{(x,y)\in\Pairs_k}q_{x,y}(k)\,e_i$. With the signs of Section~\ref{sec:walk} let
+\[
+\Xi_k=\sum_{x\in\Lambda}\sum_{i=1}^d\eps_i(k,x)\,e_x(k)\,e_i .
+\]
+
+\begin{lemma}\label{lem:current}
+(a) $\mathcal M_k=\sum_{j\le k}Q_j-\lambda\,\Xi_k$ is a martingale with respect to $\Hist_k$. If direction $i$ has $n_i$ slots among the slots $1,\dots,k$, then
+\[
+\E\,(\mathcal M_k-\mathcal M_0)\otimes(\mathcal M_k-\mathcal M_0)=\vartheta^2L^d\,\diag(2\lambda n_1,\dots,2\lambda n_d).
+\]
+(b) $\E\,Q_k\otimes Q_k=\vartheta^2L^d\,\sigma\,e_i\otimes e_i$ if $k$ is a slot of direction $i$. For $j<k$ the mean of $Q_j\otimes Q_k$ is $\vartheta^2L^d\sigma^2(-1/N)^n\,e_i\otimes e_i$ if both slots have the direction $i$ and $n$ slots of this direction lie between them, and otherwise it is zero.
+\end{lemma}
+\begin{proof}
+Let $k$ be a slot of direction $i$. Consider a pair $(x,y)$ of this slot. Let $\delta=e_x-e_y$ and $e_+=e_x+e_y$ before the contact and let $q$ be the energy that passes. In the previous slot of direction $i$ the partners of $x$ and $y$ were on their other sides. So the signs $\eps_i$ of $x$ and $y$ are $-1$ and $1$ before the contact and $1$ and $-1$ after it, and the contribution of the pair to the $i$th component of $\Xi$ changes from $-\delta$ to $\delta-2q$. The other components do not change, because $\eps_l$ has the same value at $x$ and $y$ for $l\ne i$. By \eqref{step}
+\begin{equation}\label{passes}
+q=\sigma\delta-\frac{c-\E c}N\,e_+ .
+\end{equation}
+Since $\sigma(1+2\lambda)=2\lambda$, the pair changes the $i$th component of $\mathcal M$ by
+\[
+q-\lambda(2\delta-2q)=(1+2\lambda)(q-\sigma\delta)=-(1+2\lambda)\,\frac{c-\E c}N\,e_+ .
+\]
+By Lemma~\ref{lem:digits} these changes have the conditional mean zero, and they are uncorrelated for different pairs. Their mean square is
+\[
+\frac{4N^2}{(N+1)^2}\cdot\frac{N^2-1}{12N^2}\cdot6\vartheta^2=4\lambda\vartheta^2 ,
+\]
+and there are $L^d/2$ pairs. This proves (a).
+
+By \eqref{passes} we have $\E q^2=2\sigma^2\vartheta^2+(N^2-1)\vartheta^2/2N^2=2\sigma\vartheta^2$, $\E q\delta=2\sigma\vartheta^2$ and $\E q\,e_+=0$. The first of these gives the case $j=k$ of (b). We also see that $\E\,Q_j\otimes\Xi_j=\frac12L^d\,\E q(\delta-2q)\,e_i\otimes e_i=-\sigma\vartheta^2L^d\,e_i\otimes e_i$ for a slot $j$ of direction $i$. Taking the conditional mean over the digits of a slot $k$ of direction $l$ we obtain
+\[
+\E[Q_k\,|\,\Hist_{k-1}]=-\sigma\,\Xi^{(l)}_{k-1}\,e_l,\qquad\E[\Xi^{(l)}_k\,|\,\Hist_{k-1}]=-(1-2\sigma)\,\Xi^{(l)}_{k-1}=-\tfrac1N\,\Xi^{(l)}_{k-1}
+\]
+for the $l$th component $\Xi^{(l)}$. So the mean of $Q_j\otimes Q_k$ is $-\sigma(-1/N)^n\,\E[Q_j\,\Xi^{(l)}_j]\otimes e_l$, and (b) follows.
+\end{proof}
+
+Summing (b) over the first $n$ slots of a direction $i$ one finds for every $L$ the exact value
+\begin{equation}\label{exactn}
+\E\Bigl(\sum Q_k\cdot e_i\Bigr)^2=\vartheta^2L^d\Bigl(2\lambda n-2\lambda^2\bigl(1-(-1/N)^n\bigr)\Bigr),
+\end{equation}
+because $\sigma=\lambda(1+1/N)$. We do not need it for the proof.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gk}]
+The components of $\Xi_k$ have the variance $\vartheta^2L^d$, and their means do not depend on $k$, because $\sum_x\eps_i(k,x)=0$. So $\sum_{j\le k}Q_j=(\mathcal M_k-\mathcal M_0)+\lambda(\Xi_k-\Xi_0)$, where the last term has a second moment of at most $4\lambda^2\vartheta^2L^d$ in each component. Over a complete slot $\int\J\,dt=a\,Q_k$. The integral of $\J_i$ from $0$ to $t$ consists of the complete slots and of two incomplete ones. In an incomplete slot let $q$ be the energy that has passed in a pair. At both ends of the time interval the atoms are in the Gibbs state. So $\E q=0$, and $\E q^2\le4\vartheta^2$, because $q$ is a difference of two nonnegative numbers with the mean square $2\vartheta^2$. Different pairs are independent. So an incomplete slot contributes at most $2a^2\vartheta^2L^d$ to the second moment. Until the time $t$ there are $t/d\tau+O(1)$ slots of direction $i$. Let $R(t)=\E(\int_0^t\J_i)^2$. Since $V=a^dL^d$, we obtain from Lemma~\ref{lem:current}
+\begin{equation}\label{einstein}
+\Bigl|\frac{R(t)}V-2\kB T^2\kappa\,t\Bigr|\le C(1+\sqrt t)
+\end{equation}
+with a constant that does not depend on $L$ and on the angle of the clock at the time zero. This is the second formula.
+
+Now let $\mathcal C(t)=\E[\J_i(0)\J_i(t)]$. Given the angle of the clock, $\J_i(0)$ is a sum of independent terms of mean zero, so $\mathcal C(t)/V$ is bounded uniformly in $t$ and $L$. By stationarity $R(t)=2\int_0^t(t-t')\,\mathcal C(t')\,dt'$. Therefore
+\[
+\int_0^\infty e^{-\ro t}\,\mathcal C(t)\,dt=\frac{\ro^2}2\int_0^\infty e^{-\ro t}R(t)\,dt=\kB T^2V\bigl(\kappa+O(\sqrt\ro)\bigr)\qquad(\ro\downarrow0),
+\]
+again uniformly in $L$. This is the first formula for $i=i'$. For $i\ne i'$ reflect the crystal in the direction $i'$ by $x_{i'}\to1-x_{i'}$. This maps the set of pairs of every slot onto itself. In the pairs of direction $i'$ the two atoms change their roles. This leaves \eqref{H} unchanged, because $V_n$ is symmetric in $x$ and $y$ and $m_c=m_{N-1-c}$. The Gibbs state is invariant, $\J_{i'}$ changes its sign and $\J_i$ does not. So $\E[\J_i(0)\J_{i'}(t)]=0$ for all $t$.
+
+In every slot a state influences at most the neighbouring atoms. So for fixed $t$ the correlation $\E[\J_i(0)\J_i(t)]/V$ is the same for all sufficiently large $L$. Since both limits are uniform in $L$, one may let $L\to\infty$ first.
+\end{proof}
+
+\section{Local clocks}\label{sec:local}
+
+In this section $d=1$, the bond $(x,x+1)$ is called the bond $x$, and time is measured in periods $2\tau$ of the clocks. We prove Theorem~\ref{thm:local}.
+
+\subsection{Contacts and clocks}
+
+The numbers $\delta_x^\pm=\fr{(\theta_x-\theta_{x\pm1})/2\pi}\in(0,1)$ do not depend on time, and $\delta_x^\pm$ is the time from a strike of the bond $x$ to the next strike of the bond $x\pm1$. The contact of the bond $x$ begins with its strike and ends when $\zeta_x=1$, that is, after the time $\ell_x=\frac12\delta_x^-\delta_x^+$. This is less than half of both $\delta_x^\pm$. So contacts of neighbouring bonds do not overlap. During a contact the two atoms feel only the pair energy of their bond. The time integrals of the three pulses in \eqref{Hloc} are one, because $\zeta_x$ grows with the speed $\Omega/2\pi\ell_x$. The proof of Lemma~\ref{lem:contact} uses nothing else about the pulses. Hence every contact acts by the rule \eqref{contact}.
+
+The pair energy of the bond $x$ contains the angles of the clocks $y\in\{x-1,x,x+1\}$. During the first pulse $mV_N$ is constant, so the action $I_y$ grows by the product of $\frac{2\pi}NmV_N$ and
+\[
+\int\frac{\partial}{\partial\theta_y}\Bigl(\frac{\Omega}{2\pi\ell_x}\,\gamma(\zeta_x)\Bigr)dt=\frac{\partial}{\partial\theta_y}\int_0^{\zeta_x}\gamma=\gamma(\zeta_x)\,\frac{\partial\zeta_x}{\partial\theta_y} .
+\]
+Here we have used that all angles rotate with the same constant speed. This vanishes when the pulse is over. It is never negative. For $y=x\pm1$ this is so because $\ell_x$ decreases when $\theta_y$ grows. For $y=x$ we have $2\pi\,\partial\ell_x/\partial\theta_x=\frac12(\delta_x^-+\delta_x^+)<1$, and therefore $\partial\zeta_x/\partial\theta_x>0$ as long as $\zeta_x\le1$. The other two pulses act in the same way. So $\Omega I_y=E_y+U_y$ with a conserved energy $E_y$ and with $U_y\ge0$, which is a function of the angles and of the atoms and vanishes when no contact of the bonds $y-1,y,y+1$ is in progress. Since $\ell_x$ does not change when all angles grow by the same amount, $\sum_y\partial\zeta_x/\partial\theta_y=1/2\pi\ell_x$. So $\sum_yU_y$ is the second sum in \eqref{Hloc}, and $H=\sum_yE_y+\sum_xe_x$. We restrict the phase space to $E_y>0$ for all $y$. Then all $I_y$ are positive, and in the canonical state the angles $\theta_y$ are independent and uniform, the $E_y$ are independent exponential variables with mean $\kB T$, and the atoms are in the Gibbs state and independent of all $\theta_y$ and $E_y$.
+
+By $\p_x(t)$ and $e_x(t)$ we mean the state of the atom $x$ after its last contact that is complete at the time $t$. If a contact is in progress at the time zero, the local Gibbs state is the law of the state in which it began. Two contacts that overlap in time have no atom in common. So we can leave out the contacts that are in progress at the time $t$ and go through the others one by one in the order of the strikes. Lemma~\ref{lem:digits} and \eqref{mean} hold with contacts in the place of slots, where now $P_j$ acts on a single pair. Every atom meets its two neighbours alternately, so Lemma~\ref{lem:mart} holds for each contact of a walker.
+
+\subsection{The age of an atom}
+
+Let the bond $x$ strike at the times $n+t_x$, $n\in\Z$, with $0\le t_x<1$. Let $\varsigma_x=1$ if $t_x<t_{x+1}$ and $\varsigma_x=-1$ if $t_x>t_{x+1}$, and let $\eta=-\frac1{2L}\sum_x\varsigma_x$. Then $|\eta|\le\frac12$, and there is a function $\beta$ on the ring with
+\[
+\beta(x+1)-\beta(x)=\varsigma_x+2\eta,\qquad|\beta|\le L .
+\]
+We give the contact of the bond $x$ that begins at the time $n+t_x$ the number $2n+\beta(x)$. Suppose that this number is $\alpha$. The next contact of the atom $x+1$ is with the bond $x+1$. It begins at $n+t_{x+1}$ if $\varsigma_x=1$ and at $n+1+t_{x+1}$ if $\varsigma_x=-1$, and its number is $\alpha+1+2\eta$ in both cases. In the same way the next contact of the atom $x$, with the bond $x-1$, has the number $\alpha+1-2\eta$. Now let the last contact of an atom $x$ have been with the bond $y$ and have the number $\alpha$, and let $Y=x+\lambda\eps$ be the position \eqref{Y}, where $\eps=1$ if $y=x$ and $\eps=-1$ if $y=x-1$. We call
+\[
+A=\alpha+2\eta\,(Y-y)
+\]
+the \emph{age} of the atom. It does not depend on how the ring is cut open. The contact began less than one and a half periods ago, at a time $n+t_y$ with $2(n+t_y)=\alpha-\beta(y)+2t_y$. So at the time $t$ all ages differ from $2t$ by at most $L+6$.
+
+\begin{lemma}\label{lem:age}
+Follow the walker of Section~\ref{sec:walk} backwards through a contact of its atom, and let $A,Y$ and $A',Y'$ be its age and position after and before the contact. Then
+\[
+A'-A=-1+2\eta\,(Y'-Y),\qquad\E(A'-A)=-1,\qquad\E(Y'-Y)=0,\qquad\E(Y'-Y)^2=2\lambda .
+\]
+\end{lemma}
+\begin{proof}
+Let the contact have the number $\alpha$ and the bond $y$, and let the walker sit at the atom $y$ after the contact. Then $Y=y+\lambda$ and $A=\alpha+2\eta\lambda$. If it has moved, it was at the atom $y+1$, whose previous contact was with the bond $y+1$ and had the number $\alpha-1+2\eta$. So $Y'=y+1+\lambda$ and $A'=\alpha-1+2\eta+2\eta\lambda$. If it has stayed, the previous contact of $y$ was with the bond $y-1$ and had the number $\alpha-1-2\eta$. Then $Y'=y-\lambda$ and $A'=\alpha-1-2\eta+2\eta(1-\lambda)$. This gives the first formula. The case of the atom $y+1$ is symmetric. The rest follows from Lemma~\ref{lem:mart}.
+\end{proof}
+
+\begin{lemma}\label{lem:meanloc}
+Under the assumptions of Theorem~\ref{thm:heat}, $|\E e_x(t)-T(2t/L^2,x/L)|\le C/L$ for all $x$ and all $t\ge0$ with $2t\le s_*L^2$.
+\end{lemma}
+\begin{proof}
+Let $A_x(t)$ and $Y_x(t)$ be the age and position of the atom $x$ at the time $t$, and let
+\[
+Z_x(t)=T\bigl((A_x(t)+L+6)/L^2,\;Y_x(t)/L\bigr),\qquad W_x(t)=C_2L^{-1}+C_1L^{-3}\bigl(A_x(t)+L+6\bigr).
+\]
+Consider a contact and one of its two atoms $x$, with the partner $\hat x$. By Lemma~\ref{lem:age} and Taylor's formula the value of $Z_x$ after the contact differs from $(1-\sigma)Z_x+\sigma Z_{\hat x}$ before it by
+\[
+L^{-2}\bigl(-\partial_sT+\lambda\,\partial^2T\bigr)+O(L^{-3})=O(L^{-3}),
+\]
+because $D=\lambda$ and all steps of the walker are bounded. Let $C_1L^{-3}$ be a bound for this difference. By the same lemma $W_x$ after the contact is equal to $(1-\sigma)W_x+\sigma W_{\hat x}$ before it plus $C_1L^{-3}$. The mean energies obey \eqref{mean}. So if $|\E e_x-Z_x|\le W_x$ holds for both atoms before the contact, it holds for both after the contact. At the time zero it holds if $C_2$ is large enough, since $T$ is Lipschitz. Therefore it holds at all times. For $2t\le s_*L^2$ we have $W_x(t)\le C/L$ and $|Z_x(t)-T(2t/L^2,x/L)|\le C/L$.
+\end{proof}
+
+The constants in this proof do not depend on the strike times. The lemma also holds for the functions $f_j$ of Section~\ref{sec:heat}. They move by the same rule while the contacts are run through in the opposite order, and this is the order that belongs to the strike times $-t_x$. The contacts in progress at the time $t$ then count as done from the beginning. This does no harm, because the proof only needs that all ages lie within the distance $CL$ of zero at the beginning.
+
+\subsection{Proof of Theorem~\ref{thm:local}}
+
+\emph{Heat equation.} By Lemma~\ref{lem:meanloc} we have $|f_j(x)-f_j(y)|\le C/L$ for the two atoms of each contact. Up to the time $t$ there are at most $L(t+1)\le CL^3$ contacts, and by \eqref{incr} each of them changes $S$ by a martingale increment with a variance of at most $CL^{-4}$. The rest of the proof of Theorem~\ref{thm:heat} does not change.
+
+\emph{Local equilibrium.} The terms in \eqref{source} are at most $C/L^2$, so we need $\E\mathcal N\le CL$. For $L=3$ this is clear. Let $L\ge4$, let $R=Y-Y'$ and $\psi(R)$ be as in the proof of Lemma~\ref{lem:visits}, let $A$ and $A'$ be the ages of the two quanta, and let $\Psi=\psi(R)-\frac4L(A+A')$. We follow the quanta backwards. If only one of them takes part in a contact, the mean of $\psi$ decreases by at most $2\lambda/L$ and the mean of its age by one. So the mean of $\Psi$ does not decrease. If both take part, both ages decrease by one in the mean, and by the proof of Lemma~\ref{lem:visits} the mean of $\psi$ decreases by at most $4/L$. If moreover both sit at the same atom, $\Psi$ grows in the mean by at least $\nu(1+2\lambda)$. Since $0\le\psi\le L/4$ and all ages lie between $-L-6$ and $2t+L+6$, the mean number of these contacts is at most $CL$. The mean number of contacts in which the quanta sit at the two ends of the pair is again at most twice this number plus two.
+
+\emph{Green--Kubo.} Let $\eps_x=\pm1$ tell on which side the last partner of the atom $x$ was. In a contact of the bond $x$ the signs of $x$ and $x+1$ are $-1$ and $1$ before and $1$ and $-1$ after the contact. So the proof of Lemma~\ref{lem:current}(a) applies with contacts in the place of slots, and each contact contributes $4\lambda\vartheta^2$ to the mean square. The sum of all signs need not be zero now, but it never changes, and neither does the mean of $\Xi$. Up to the time $t$ there are $Lt+O(L)$ contacts, and the incomplete ones at the beginning and at the end belong to disjoint pairs each time. As a period lasts $2\tau$, we get \eqref{einstein} again. If the differences of the angles are fixed and the angle of one clock is uniform, the state is stationary, and for every $L$ the current has a finite second moment. So the first formula follows as before. The constants in \eqref{einstein} depend neither on $L$ nor on the angles, and therefore both limits are uniform.\qed
+
+\section{Two reservoirs}\label{sec:res}
+
+We consider the infinite chain of Theorem~\ref{thm:res} and use the notation of the last section. Every atom and every clock interacts with finitely many others.
+
+\subsection{The outer parts}
+
+In the canonical variables $z_\pm=(z_x\pm z_{x+1})/\sqrt2$ the energy of an outer bond is $-\frac{\Omega}{2\ell_x}\,\gamma(\zeta_x)\,|z_-|^2$. Over a contact its flow multiplies $z_-$ by $e^{-i\pi}=-1$ and leaves $z_+$ as it is. So $z_x$ and $z_{x+1}$ are exchanged. As $|z_-|^2$ is constant during the contact, everything that was said about the clocks in the last section remains true.
+
+In the outer parts every state moves by one site in each contact, always in the same direction. A state that moves to the right passes the bond $x$ and then the bond $x+1$, and between the two it has to wait for the next period if $t_x>t_{x+1}$. We assume that this is so for infinitely many $x<0$, and in the same way that $t_x<t_{x+1}$ for infinitely many $x>L$. For independent uniform angles this has probability one. Then no state comes in from infinity within a finite time, and the state of an atom at any time is a function of the initial states of finitely many atoms. Without this assumption the initial state would not determine the motion. Once in every period the atom $1$ receives a state from the left that has never been in the conductor before, and the state that leaves it moves away for ever. The same is true at the other end.
+
+One clock cannot serve an infinite chain, because it would have to take up the energy of infinitely many pairs at once. With one clock one can give each outer part $R$ atoms. On a line one can put $\eta=0$ in the last section. Then the numbers of the contacts grow by one from each contact of an atom to its next one, as the slots do. So the contacts are the same for one clock and for local clocks, apart from the times at which they take place, and up to the slot $R$ the conductor with one clock behaves as in Theorem~\ref{thm:res}.
+
+Lemma~\ref{lem:digits} holds for the whole chain, with $\Hist_k$ generated by all energies at time zero and all digits of the conductor up to the $k$th contact, since an exchange only permutes the phases. So the phases of the conductor are always independent and uniform and independent of its energies. The mean energy $\E e_x(t)$ is the mean of $\E e_{X}(0)$, where $X$ is the end of the backward walk of Section~\ref{sec:walk}, which now moves with certainty to the partner when the pair is not inside the conductor. As soon as it has left the conductor it does not return, and it ends at an atom of mean energy $T_+$ or $T_-$. We say that it is absorbed. Inside the conductor Lemma~\ref{lem:mart} holds. The walk is absorbed at the left end when it is at $1$ and its last partner was $0$, that is, when $Y=1-\lambda$, and at the right end when $Y=L+\lambda$.
+
+\subsection{Proof of Theorem~\ref{thm:res}}
+
+\emph{Part (a).} Since $Y$ is a martingale whose variance grows by $2\lambda$ in every contact, the mean number of contacts before absorption is finite. An atom has two contacts in every period. Hence the part of the energies at the time $t$ that stems from the initial energies of the conductor tends to zero in probability as $t\to\infty$.
+
+Fix the angles $\theta$ of the clocks at the time $t$ and look back from there. This determines the order of all earlier contacts. The energies of the conductor are the vanishing term just mentioned plus a sum of nonnegative terms, one for each state that has entered, numbered backwards from the time $t$. Each of these terms is a function of the state that entered and of the digits that followed, and these are independent and have laws that do not depend on $t$. The sum has a bounded mean. So it converges as $t\to\infty$, and with it the law of the energies. The phases are independent and uniform and independent of the energies. So the law of the conductor converges weakly to a measure $\nu_\theta$, which does not depend on the initial energies.
+
+The state at the time $t+t'$ is a function of the state at the time $t$ and of the states that enter in between. These are independent of the state at the time $t$, because a state that is just entering is counted as soon as the exchange is complete. The function is continuous outside a null set. Letting $t\to\infty$ we see that the motion carries $\nu_{\theta(0)}$ to $\nu_{\theta(t')}$. If the angles are independent and uniform at the time zero, they are so at all times. By dominated convergence the joint law of angles and conductor tends to the law in which $\theta$ is uniform and the conductor has the law $\nu_\theta$ given $\theta$, and this law is stationary.
+
+\emph{Part (b).} By optional stopping, the walk that starts at $Y$ is absorbed on the right with probability $(Y-1+\lambda)/(L-1+2\lambda)$. By (a) the stationary state does not depend on the initial energies, and we may take energies with finite means. Then the part that stems from them tends to zero in the mean, and the terms of the sum in (a) are not negative. So the mean energies converge, and in the stationary state
+\begin{equation}\label{profile}
+\E e_x=T_++(T_--T_+)\,\frac{x+\lambda\eps-1+\lambda}{L-1+2\lambda},
+\end{equation}
+where $\eps=\pm1$ tells on which side the last partner of $x$ was. Before $x$ and $x+1$ meet, their last partners were $x-1$ and $x+2$. So $\E e_x-\E e_{x+1}=(T_+-T_-)(1+2\lambda)/(L-1+2\lambda)$, and the mean energy that passes is $\sigma$ times this difference. Each pair meets once in a period, which lasts $2\tau$, and $\sigma(1+2\lambda)=2\lambda$. Therefore
+\[
+2\tau J_L=\frac{2\lambda\,(T_+-T_-)}{L-1+2\lambda}=\frac{(N-1)(T_+-T_-)}{(N+1)L-2}.
+\]
+By stationarity the same energy passes at the two ends.
+
+\emph{Part (c).} By (a) we may choose the initial energies of the conductor, and we may let $t$ run through the multiples of the period. We take independent exponential variables with the means \eqref{profile}, with the signs $\eps$ that belong to the time zero. Then the mean energies satisfy \eqref{profile} at all times. We write $e_x(0)=\E e_x(0)\,g_x(0)$ for all atoms of the chain and let $g(t)$ arise from $g(0)$ by the same digits and exchanges, so $g(t)$ is a Gibbs state of temperature one. For a site $z$ let $\bar e=\E e_z(t)$ and $w=e-\bar e\,g$. The argument of Section~\ref{sec:loc} applies, with the only change that an exchange moves both quanta with certainty and is no source in \eqref{source}. Hence
+\[
+\tfrac12\,\E w_z(t)^2=\frac\nu4\Bigl(\frac{(T_+-T_-)(1+2\lambda)}{L-1+2\lambda}\Bigr)^2\,\E\mathcal N ,
+\]
+where $\nu=(N^2-1)/3N^2$ as in Section~\ref{sec:loc} and $\mathcal N$ is the number of contacts in the conductor in which both quanta take part. As long as both are inside, the proof of Lemma~\ref{lem:visits} shows that $|R|=|Y-Y'|$ does not decrease in the mean and grows by at least $\nu$ in every contact in which both sit at the same atom. Since $|R|\le L+1$, the mean number of such contacts is at most $(L+1)/\nu$. If the quanta sit at the two ends of a pair, they are at the same atom afterwards with probability $2\nu\ge\frac12$, and then they either have another contact in the conductor together or leave it together. So $\E\mathcal N\le CL$. This gives $\E|e_z-\bar e\,g_z|^2\le C(T_+-T_-)^2/L$ uniformly in $t$. The pairs $(e(t),g(t))$ are tight, in every limit point $g$ is again a family of independent exponential variables, and by Fatou's lemma the bound remains true in the limit. By \eqref{profile} $|\bar e-T_L(z)|\le C|T_+-T_-|/L$.\qed
+
+\section{Conserved quantities}\label{sec:erg}
+
+We prove Theorem~\ref{thm:erg} for the crystal with one clock and say at the end what changes in the other cases.
+
+\subsection{Energies}
+
+Let $f\in L^2(\mathcal S_E)$ with $f\circ\Turn=f$. We give $\mathcal S_E$ the uniform probability measure. Then the phases are uniform, independent of each other and of the energies, and the energies are uniform on the simplex $\{e\ge0,\ \sum_xe_x=E\}$. Let $\Hist^{(l)}=\Hist_{2dl}$ and let $h(e)$ be the mean of $f(\p,e)$ over all phases. By Lemma~\ref{lem:digits} $\E[f\,|\,\Hist^{(l)}]=\E[f\circ\Turn^l\,|\,\Hist^{(l)}]=h(e^{(l)})$, where $e^{(l)}$ are the energies after $l$ rounds. The norm of $h(e^{(l)})$ in $L^2$ does not depend on $l$, because $\Turn$ preserves the measure. A martingale whose norm is constant does not change, so $h(e^{(l)})=h(e^{(0)})$.
+
+For a matrix $M$ with nonnegative entries and column sums one let $\chi(M)$ be the largest value of $\frac12\sum_z|M(z,x)-M(z,y)|$ over all $x,y$. Then $\chi(MM')\le\chi(M)\chi(M')$, and $\sum_z|(Mv)(z)|\le\chi(M)\sum_z|v(z)|$ if $\sum_zv(z)=0$.
+
+\begin{lemma}\label{lem:contract}
+Let $M^{(l)}$ be the matrix of the energies for $l$ rounds.\\
+(i) For every atom $o$ there is an infinite string of digits such that all columns of $M^{(l)}$ converge, as $l\to\infty$, to the unit vector of $o$.\\
+(ii) $\chi(M^{(l)})\to0$ almost surely as $l\to\infty$.
+\end{lemma}
+\begin{proof}
+Arrange all atoms in a list that begins with $o$ and in which the distance from $o$ never decreases. Give every contact that digit, $0$ or $N-1$, for which the atom that comes later in the list gives $(N-1)/N$ of its energy and the other one gives nothing. Then energy moves only towards the beginning of the list. In every round each atom except $o$ meets a neighbour that is nearer to $o$. So the part of the energy that has not yet arrived at $o$ tends to zero, whatever the initial energies are. This is (i). Consequently $\chi(M^{(l_0)})\le\frac12$ for the first $l_0$ rounds of such a string if $l_0$ is large enough. These digits have a positive probability, and disjoint blocks of $l_0$ rounds are independent. This proves (ii).
+\end{proof}
+
+Let $e^{(0)}$ and $\tilde e^{(0)}$ be independent and uniform on the simplex, and let both evolve with the same digits. Their distance after $l$ rounds is at most $2E\,\chi(M^{(l)})$ and tends to zero. Each of $e^{(l)}$ and $\tilde e^{(l)}$ is again uniform on the simplex. Continuous functions are dense in $L^2$, and therefore $h(e^{(l)})-h(\tilde e^{(l)})\to0$ in probability. But this difference is $h(e^{(0)})-h(\tilde e^{(0)})$ for every $l$. So $h$ is constant, and $\E[f\,|\,\Hist^{(l)}]$ is the same constant for all $l$. Letting $l\to\infty$ we obtain the first statement of (a). By Birkhoff's theorem the time average of an observable is an invariant function. If the observable is a function of the energies after finitely many slots, its time average is a function of $e(0)$ and all digits, and so it is equal to its conditional expectation. This proves (a).
+
+\subsection{Phases}
+
+Now let the crystal have three arcs. Then $\alpha_0=\alpha_2=0$ and $\alpha_1=\frac13$ modulo one. In the variables $(r,\p_y)$ a contact acts on the phases by $(r,\p_y)\to(3r,\p_y+G(r))$, where $G(r)=-cr+\alpha_c$ on the arc $c$. The function $G:\T\to\T$ is continuous. At $r=\frac13$ both formulas give $0$, at $r=\frac23$ both give $-\frac13$, and at $r=1$ the value is $-2=0$. So a contact acts on the phases of the pair as a covering map of the torus $\T^2$ of degree three.
+
+Since $b=0$, the phases of all $n$ atoms move by themselves. The map $\Phi:\T^n\to\T^n$ of one round is continuous and is a covering map of a degree $K$, the number of digit strings of one round. It is affine on the set where the digits have given values. Since the motion preserves $\sum_xJ_xd\p_x$, its derivative there is the inverse transpose of the matrix $M$ of the energies. So for each string of digits the corresponding inverse branch of $\Phi^l$ has the derivative $M^{\top}$, where $M$ is the matrix of the energies for these $l$ rounds. The rows of $M^{\top}$ are nonnegative and have the sum one. Every point has $K^l$ preimages under $\Phi^l$, one for each string.
+
+For $\rho\in L^1(\T^n)$ let $(P\rho)(v)=K^{-1}\sum_{\Phi(w)=v}\rho(w)$. This is the density of $\Phi(w)$ if $w$ has the density $\rho$, and also the conditional expectation of $\rho(w)$ given $\Phi(w)=v$ if $w$ is uniform.
+
+\begin{lemma}\label{lem:exact}
+$P^l\rho\to\int\rho$ in $L^1(\T^n)$ for every $\rho\in L^1(\T^n)$.
+\end{lemma}
+\begin{proof}
+Since $P$ is a contraction in $L^1$, we may assume that $|\rho(w)-\rho(w')|\le A\max_x|w_x-w'_x|$. When $v$ moves along a segment, its preimages under $\Phi^l$ move continuously, and by the form of the derivatives none of them moves farther than $v$ in the maximum norm. So all $P^l\rho$ satisfy the same Lipschitz condition. By the theorem of Arzel\`a and Ascoli every subsequence has a further one along which $P^{l_i}\rho$ converges uniformly to some $g$. We show that $g$ is constant.
+
+The norms $\|P^l\rho\|_2$ decrease to a limit, which is $\|g\|_2$. Fix $l$. Along a further subsequence $P^{l_i-l}\rho$ converges uniformly to a function $h$ with the same Lipschitz constant $A$, and $P^lh=g$, $\|h\|_2=\|g\|_2$. As $P^lh$ is a conditional expectation of $h$, equality of the norms implies $h=g\circ\Phi^l$. Let $v$ be a point at which $g$ is differentiable and let $w=\beta(v)$ be its preimage under $\Phi^l$ for a given string of digits. For almost every $v$ all these inverse branches $\beta$ are affine near $v$, for every $l$, and $g=h\circ\beta$ there. Therefore
+\begin{equation}\label{gradient}
+\nabla g(v)=M\,\nabla h(w),\qquad\sum_x|\partial_xh(w)|\le A .
+\end{equation}
+Let $S=\sum_x\partial_xg(v)$. This is also the sum of the components of $\nabla h(w)$, because the columns of $M$ have the sum one. Take an atom $o$ and the first $l$ rounds of the string of Lemma~\ref{lem:contract}(i), and let $l\to\infty$. The function $h$ and the point $w$ depend on $l$, but $A$ does not. So \eqref{gradient} shows that $\nabla g(v)$ is $S$ times the unit vector of $o$. This holds for every atom $o$, and there are at least two. So $S=0$ and $\nabla g(v)=0$. Since $g$ is a Lipschitz function, it is constant, and the constant is $\int\rho$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:erg}, parts (b), (c) and (d)]
+Let $f_1,f_2$ be bounded Lipschitz functions on $\mathcal S_E$. Fix $l$ and a vector $e^*$ of energies with the sum $E$. For $k>l$ the energies after $k$ rounds are $M\,e^{(k-l)}$, where $M$ is the matrix of the last $l$ rounds, and $\sum_x|(Me^{(k-l)}-Me^*)_x|\le2E\,\chi(M)$. The matrix $M$ and the phases after $k$ rounds are functions of the phases $\p^{(k-l)}$ after $k-l$ rounds. So there is a bounded function $\psi_l$ on $\T^n$ with
+\[
+\E\bigl|f_2(\Turn^k(\p,e))-\psi_l(\p^{(k-l)})\bigr|\le C\,\E\chi(M^{(l)}).
+\]
+Let $\rho(\p)$ be the mean of $f_1(\p,e)$ over the energies. As $\p^{(k-l)}=\Phi^{k-l}(\p)$ does not depend on the energies,
+\[
+\E\bigl[f_1(\p,e)\,\psi_l(\p^{(k-l)})\bigr]=\int\rho\;\psi_l\circ\Phi^{k-l}\,d\p=\int\bigl(P^{k-l}\rho\bigr)\psi_l\,d\p\longrightarrow\int\rho\,d\p\int\psi_l\,d\p\qquad(k\to\infty)
+\]
+by Lemma~\ref{lem:exact}. The last integral differs from $\E f_2$ by at most $C\,\E\chi(M^{(l)})$, and this tends to zero as $l\to\infty$ by Lemma~\ref{lem:contract}. Hence $\E[f_1\cdot f_2\circ\Turn^k]\to\E f_1\,\E f_2$, and $\Turn$ is mixing. The proof does not change if in each round the same constant is added to all phases, so it also holds in the frame at rest. A function that is constant in time depends only on the state at $\theta=0$ and on the conserved energy $E_c$ of the clock. For almost every value of $E_c$ and $E$ it is an invariant function of the mixing map of one round and hence constant outside a null set. This proves (b).
+
+The proofs of (a) and (b) use Lemma~\ref{lem:digits} and the fact that in every round each atom except $o$ meets a neighbour that is nearer to $o$. Both are true for chains with ends. They are also true with local clocks if one fixes the angles, reads period for round, and goes through the contacts one by one. A contact may be in progress when the period begins. Then one looks at the states after the last complete contacts. The flow of the contacts in progress carries them to the actual states and preserves the measure, so mixing and the conserved quantities carry over. This proves (c).
+
+For (d) consider the conductor of Theorem~\ref{thm:res} with three arcs. As in Section~\ref{sec:res} we fix the angles $\theta$ at the time $t$ and look back. Given the initial energies, let $\rho$ be the density of the phases $w$ of the conductor. We may assume that $\rho$ is a bounded Lipschitz function, because such functions are dense in $L^1$. The map from $w$ and the phases that enter within $l$ periods to the phases $v$ of the conductor after these periods and the phases that leave is again a covering map, since an exchange only permutes the phases. On its inverse branches $w$ has the derivative $M^{\top}$ with respect to $v$, where $M$ is now the matrix of the energies from the conductor to the conductor. Let $P^l\rho(v)$ be the conditional expectation of $\rho(w)$ given $v$ when all phases are uniform. This is the density of $v$, and $P^l$ is the $l$th power of $P$ because the phases that enter in different periods are independent. The proof of Lemma~\ref{lem:exact} goes through, and it becomes simpler. If in every contact of the conductor the right atom gives and the left one does not, $M$ tends to zero, and \eqref{gradient} gives $\nabla g(v)=0$ at once. So the density of the phases tends to one in $L^1$. The limit is uniform for all $\rho$ with the same bounds, since these form a compact set, and so an incomplete first period does no harm.
+
+The energies at the time $t$ consist of a part that comes from the energies $l$ periods earlier and of a function of the phases at that time and of the states that have entered since. The density of the phases never exceeds the maximum of $\rho$. So the probability that the first part is larger than a given number is at most $\max\rho$ times its value for uniform phases, and by Section~\ref{sec:res} the first part is small in probability for large $l$, uniformly in $t$. As $t\to\infty$, the phases $l$ periods before $t$ become uniform in $L^1$. So the law of the conductor converges to the same limit as for uniform initial phases.
+\end{proof}
+
+\section{Formal proof and numerical test}\label{sec:check}
+
+\emph{Formal proof.} A large part of the one-dimensional results has been checked in the proof assistant Lean 4 with its library Mathlib. The files and the programs of this section are published together with this paper. The files define the functions \eqref{H}, for $d=1$ and with pulses of the same shape in both slots, and \eqref{Hloc} and write down Hamilton's equations for them. A motion is a continuous curve that satisfies these equations except at countably many times. A single clock starts at $\theta=0$. Local clocks start at angles for which no contact is in progress, for instance all in the second half of their turn. It is proved that for these angles there is a motion from almost every initial state of the atoms and that every such motion follows the contact rule. For the ring with one clock the files then contain proofs of the following facts. For every classical solution $T>0$ of the heat equation and every continuous $f$ the energy profile converges in mean square, as in Theorem~\ref{thm:heat} but without a rate. Theorem~\ref{thm:loc} holds at the ends of the slots. The covariances of Lemma~\ref{lem:current}(b) are correct, and so is the second formula of Theorem~\ref{thm:gk} for whole numbers of slots, uniformly in $L$. For the ring in which every bond has its own clock, convergence to the heat equation is proved at all times and uniformly in the angles just described. The second formula of Theorem~\ref{thm:gk} is proved for whole numbers of periods, with an error bound that depends neither on these angles nor on $L\ge3$. The value of $J_L$ in Theorem~\ref{thm:res}(b) has been derived from the contact rule and from the exchange of states in the outer parts, for a conductor with one clock in a ring so long that no state returns. The files use only the three standard axioms of Lean. Everything else is proved only in this paper, in particular the first formula of Theorem~\ref{thm:gk}, local equilibrium with local clocks, parts (a) and (c) of Theorem~\ref{thm:res}, Theorem~\ref{thm:erg}, and all statements in more than one dimension.
+
+\emph{Hamilton's equations.} We integrated Hamilton's equations of \eqref{H} and \eqref{Hloc} with smooth pulses, in 200 random crystals with one clock ($d\le3$, $N\le5$) and in 200 random rings with local clocks ($N\le5$). After every contact the states agreed with \eqref{contact} up to $3.2\cdot10^{-9}$ in the phases and $5.8\cdot10^{-10}$ in the actions.
+
+\emph{Simulations.} Table~\ref{tab} compares simulations of the contact rule with exact values. A phase is stored with 64 binary digits, and further digits are drawn when they are needed, because a random real number has infinitely many of them. No other random numbers are used after the time zero, apart from the states that enter from the reservoirs. The exact values belong to the finite sizes and times of the simulations. They follow from Lemma~\ref{lem:current}, from \eqref{mean} and from Theorem~\ref{thm:res}. For local clocks they are averages over the random angles that were used. The largest deviation, in the second row, is 2.4 standard errors, and a repetition of this row with 56 times as many crystals gave $0.24980(6)$, where the exact value is $0.24969$.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lllll}
+\toprule
+quantity & crystal & simulation & exact & limit\\
+\midrule
+conductivity & $d=1$, $L=64$, $N=2$ & 0.1667(3) & 0.1665 & 0.1667\\
+ & $d=1$, $L=64$, $N=3$, $b=0.7$ & 0.2485(5) & 0.2497 & 0.2500\\
+ & $d=2$, $L=16$, $N=2$, $b=0.7$ & 0.0831(2) & 0.0832 & 0.0833\\
+ & $d=3$, $L=8$, three arcs & 0.0829(2) & 0.0830 & 0.0833\\
+ & local clocks, $L=64$, $N=2$ & 0.1662(4) & 0.1665 & 0.1667\\
+ & local clocks, $L=63$, $N=3$ & 0.2502(6) & 0.2497 & 0.2500\\
+\midrule
+amplitude & $d=1$, $L=64$, $N=2$ & 0.0969(4) & 0.0966 & 0.0965\\
+of the profile & $d=1$, $L=64$, $N=3$, $b=0.7$ & 0.0424(4) & 0.0424 & 0.0424\\
+ & $d=2$, $L=32$, $N=2$ & 0.2204(2) & 0.2203 & 0.2197\\
+ & $d=3$, $L=16$, three arcs & 0.1477(1) & 0.1476 & 0.1456\\
+ & local clocks, $L=64$, $N=2$ & 0.0967(5) & 0.0966 & 0.0965\\
+ & local clocks, $L=65$, $N=2$, $b=0.7$ & 0.0962(5) & 0.0967 & 0.0966\\
+\midrule
+energy per period & one clock, $L=5$, $N=2$ & 0.07697(17) & 0.07692 & \\
+between reservoirs & one clock, $L=10$, three arcs & 0.05247(14) & 0.05263 & \\
+ & one clock, $L=40$, $N=2$, $b=0.7$ & 0.00844(6) & 0.00847 & \\
+ & local clocks, $L=5$, $N=2$ & 0.07694(2) & 0.07692 & \\
+ & local clocks, $L=10$, three arcs & 0.05261(2) & 0.05263 & \\
+ & local clocks, $L=20$, $N=2$, $b=0.7$ & 0.01724(1) & 0.01724 & \\
+\bottomrule
+\end{tabular}
+\caption{Simulations of the contact rule. The conductivity is the second quantity in Theorem~\ref{thm:gk} in units of $\kB a^{2-d}/\tau$, after 100, 50 and 30 rounds in $d=1$, $2$ and $3$. The profile starts as $1+\frac12\cos2\pi\xi_1$, and the table shows the amplitude of the cosine after $s=1/4$ ($d=1,2$) and $s=3/8$ ($d=3$). For $L=65$ it is $s=0.2499$, after 528 periods. The energy per period belongs to $\kB T_+=\frac32$, $\kB T_-=\frac12$. The constant $b$ is given in units of $\omega$ divided by the mean energy of an atom. For local clocks a period takes the place of a round. The number in brackets is the standard error of the last digits.}\label{tab}
+\end{table}
+
+\section{Remarks}\label{sec:rem}
+
+\emph{What is made to measure.} The crystal can be solved because of a few choices. All atoms have the same frequency. A clock tells them when to interact. The pair energies \eqref{V} depend on the momenta of the atoms, their gradients jump, and they are chosen such that the first two pulses together act as a baker's map. The pulses have integral one. These are relations between constants of the Hamiltonian and not conditions on the state. We do not claim that generic crystals behave in this way, and we know of no material with such forces. If the pulses are too long or too short, a contact turns the squares of Figure~\ref{fig} by the wrong angle, and our proofs fail. In simulations of a ring of 64 atoms with $N=2$, $m=1$ and $b=0$ the conduction remains normal, as far as one can tell from up to 600 slots. The conductivity in units of $\kB a/\tau$, $0.167$ for the exact pulses, is $0.156$ when both pulses are five percent too long and $0.216$ when both are five percent too short, with errors of about $0.001$.
+
+\emph{The clocks.} The clocks do no net work. During a contact the pair energy is negative, and the clock holds the missing amount. When the contact ends it has returned all of it. The energy of the atoms is conserved at all times. The frequency of the clocks sets the value of $\kappa$. With one clock for the whole crystal the thermodynamics is simple, since a single oscillator does not count in the heat capacity. But the clock touches all atoms, and during every slot it takes up an energy proportional to their number. With local clocks the interactions have finite range, but every clock has a conserved energy and never comes to equilibrium with its neighbours. This is the price of exact timing. If the angle of an oscillator turns with constant speed whatever the rest of the system does, the Hamiltonian is linear in its action, and in any time the action changes by an amount that does not depend on the action itself. For given values of all other variables the possible actions form an interval that is bounded below. The motion shifts this interval onto the one at the later time, and so the distance of the action from the lower end is conserved. For the role of further conserved quantities in Fourier's law see \cite{Olla}. In more than one dimension local clocks can be defined in the same way, with a contact that ends before the next strike of any bond that shares an atom. The order in which an atom meets its neighbours then depends on the place, and we have no theorem for this case.
+
+\emph{Where the disorder comes from.} For given initial energies all random digits are functions of the initial phases, and the contacts bring them out one by one. If $b=0$, the phases move without noticing the energies, although they are the conjugate variables. If $b>0$, every contact turns the phases of both atoms by an angle that depends on their energies, and this changes the digits when they meet other atoms later. By Lemma~\ref{lem:digits} the single trajectories change, but Theorems~\ref{thm:heat} to~\ref{thm:res} and part (a) of Theorem~\ref{thm:erg} do not. Mixing is proved only for $b=0$. In the place of $b(J_x+J_y)^2$ one can take any smooth nonnegative function of $J_x+J_y$.
+
+\emph{Temperature.} The conductivity does not depend on the temperature. For $b=0$ this follows from the fact that the energy of the atoms and all pair energies are homogeneous of degree one in the actions. For $b>0$ there is an energy scale, and $\kappa$ is still constant.
+
+\emph{The direction of time.} The Hamiltonian \eqref{H} is not invariant under time reversal, because the first two pulses come in a fixed order. Our theorems concern positive times. If one follows the crystal backwards from a local Gibbs state, the energies move by themselves, and the digits come from the division of the energy between the atoms instead of the phases. We have no proof for this motion. In simulations it obeys the same heat equation. With $N=2$, $L=128$ and the initial profile $1+0.9\cos2\pi\xi$ the amplitude after 1600 slots is $0.4725\pm0.0010$, and the heat equation gives $0.4734$. In equilibrium the correlation of the current is the same for both directions of time, and so is $\kappa$.
+
+\emph{Mixing.} We have not proved that the crystal with the rule \eqref{rule} is mixing. Its phases make a jump when the lead is exactly half a turn, and the proof of Lemma~\ref{lem:exact} fails there. For odd $N$ the choice $m_c=2c^2+2c+1$ for $c\le(N-1)/2$, with $m_c=m_{N-1-c}$, removes all jumps, and the proof for three arcs applies word for word.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1.5pt}
+\bibitem{AV} B. Altaner, J. Vollmer, A microscopic perspective on stochastic thermodynamics, arXiv:1212.4728.
+\bibitem{BO05} C. Bernardin, S. Olla, Fourier's law for a microscopic model of heat conduction, J. Stat. Phys. 121 (2005), 271--289.
+\bibitem{BO11} C. Bernardin, S. Olla, Transport properties of a chain of anharmonic oscillators with random flip of velocities, J. Stat. Phys. 145 (2011), 1224--1255, arXiv:1105.0493.
+\bibitem{BGL} L. Bertini, D. Gabrielli, J. L. Lebowitz, Large deviations for a stochastic model of heat flow, J. Stat. Phys. 121 (2005), 843--885, arXiv:cond-mat/0501681.
+\bibitem{BGSR} T. Bodineau, I. Gallagher, L. Saint-Raymond, From hard sphere dynamics to the Stokes--Fourier equations: an $L^2$ analysis of the Boltzmann--Grad limit, Ann. PDE 3 (2017), 2, arXiv:1511.03057.
+\bibitem{BLR} F. Bonetto, J. L. Lebowitz, L. Rey-Bellet, Fourier's law: a challenge to theorists, in: Mathematical Physics 2000, Imperial College Press, 2000, 128--150, arXiv:math-ph/0002052.
+\bibitem{BK} J. Bricmont, A. Kupiainen, Diffusion in energy conserving coupled maps, Commun. Math. Phys. 321 (2013), 311--369, arXiv:1102.3831.
+\bibitem{CLO} G. Canestrari, C. Liverani, S. Olla, Heat equation from a deterministic dynamics, Invent. Math. 245 (2026), 1437--1504, arXiv:2310.13338.
+\bibitem{PC10788} B. Chen, Microscopic derivation of Fourier's law for a nonlinear autonomous Hamiltonian collision chain, Physics Commons, submission 10788, 27 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/10788}.
+\bibitem{DHM} Y. Deng, Z. Hani, X. Ma, Hilbert's sixth problem: derivation of fluid equations via Boltzmann's kinetic theory, arXiv:2503.01800.
+\bibitem{Depauw} N. Depauw, Non unicit\'e des solutions born\'ees pour un champ de vecteurs BV en dehors d'un hyperplan, C. R. Math. Acad. Sci. Paris 337 (2003), 249--252.
+\bibitem{Dhar} A. Dhar, Heat transport in low-dimensional systems, Adv. Phys. 57 (2008), 457--537, arXiv:0808.3256.
+\bibitem{DL} D. Dolgopyat, C. Liverani, Energy transfer in a fast-slow Hamiltonian system, Commun. Math. Phys. 308 (2011), 201--225, arXiv:1010.3972.
+\bibitem{EZ} T. M. Elgindi, A. Zlato\v{s}, Universal mixers in all dimensions, Adv. Math. 356 (2019), 106807, arXiv:1809.09614.
+\bibitem{EK} Y. Elskens, R. Kapral, Reversible dynamics and the macroscopic rate law for a solvable Kolmogorov system: the three bakers' reaction, J. Stat. Phys. 38 (1985), 1027--1049.
+\bibitem{GG} P. Gaspard, T. Gilbert, Heat conduction and Fourier's law in a class of many particle dispersing billiards, New J. Phys. 10 (2008), 103004, arXiv:0802.4455.
+\bibitem{GK} P. Gaspard, R. Klages, Chaotic and fractal properties of deterministic diffusion-reaction processes, Chaos 8 (1998), 409--423, arXiv:chao-dyn/9804019.
+\bibitem{GKR} C. Giardin\`a, J. Kurchan, F. Redig, Duality and exact correlations for a model of heat conduction, J. Math. Phys. 48 (2007), 033301, arXiv:cond-mat/0612198.
+\bibitem{HKO} J. H. Hannay, J. P. Keating, A. M. Ozorio de Almeida, Optical realization of the baker's transformation, Nonlinearity 7 (1994), 1327--1342.
+\bibitem{KMP} C. Kipnis, C. Marchioro, E. Presutti, Heat flow in an exactly solvable model, J. Stat. Phys. 27 (1982), 65--74.
+\bibitem{PC5525} F.-Y. Kuang, A deterministic Hamiltonian gas with a physical steady state and inverse-length heat current, Physics Commons, submission 5525, 23 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/5525}.
+\bibitem{Lefevere} R. Lefevere, Macroscopic diffusion from a Hamilton-like dynamics, J. Stat. Phys. 151 (2013), 861--869, arXiv:1211.0608.
+\bibitem{LLP} S. Lepri, R. Livi, A. Politi, Thermal conduction in classical low-dimensional lattices, Phys. Rep. 377 (2003), 1--80, arXiv:cond-mat/0112193.
+\bibitem{Lu} W. Lu, Fourier's law on growing time intervals in a three-dimensional anharmonic crystal, 2026, doi:10.5281/zenodo.25676577.
+\bibitem{MTV} L. M\'aty\'as, T. T\'el, J. Vollmer, Thermodynamic cross-effects from dynamical systems, Phys. Rev. E 61 (2000), R3295--R3298, arXiv:chao-dyn/9912028.
+\bibitem{MKP} M. Medenjak, K. Klobas, T. Prosen, Diffusion in deterministic interacting lattice systems, Phys. Rev. Lett. 119 (2017), 110603, arXiv:1705.04636.
+\bibitem{PC628} W. Nilsson, Boundary Fourier law and matching Green--Kubo coefficient in a pinned mixing lattice, Physics Commons, submission 628, 12 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/628}.
+\bibitem{PC669} W. Nilsson, Boundary Fourier law in an ordinary projected-spring cube, Physics Commons, submission 669, 12 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/669}.
+\bibitem{Olla} S. Olla, Role of conserved quantities in Fourier's law for diffusive mechanical systems, C. R. Physique 20 (2019), 429--441, arXiv:1905.07762.
+\bibitem{PDZ} S. Peng, C. Deng, Y. Zou, Fourier's law in the rare-collision limit of a ball--piston chain with stochastic boundary baths, arXiv:2612.23908.
+\bibitem{Pitcho} J. Pitcho, On the unique Markovian selection of integral curves of a vector field singular over a countable set of times, arXiv:2612.05812.
+\bibitem{RLL} Z. Rieder, J. L. Lebowitz, E. Lieb, Properties of a harmonic crystal in a stationary nonequilibrium state, J. Math. Phys. 8 (1967), 1073--1078.
+\bibitem{Ruelle} D. Ruelle, A mechanical model for Fourier's law of heat conduction, Commun. Math. Phys. 311 (2012), 755--768, arXiv:1102.5488.
+\bibitem{Simon} M. Simon, Hydrodynamic limit for the velocity-flip model, Stochastic Process. Appl. 123 (2013), 3623--3662, arXiv:1206.2227.
+\bibitem{TG} S. Tasaki, P. Gaspard, Entropy production and transports in a conservative multibaker map with energy, J. Stat. Phys. 101 (2000), 125--144.
+\bibitem{PC833} D. Titov, A diffusive mean energy limit with the fast period held fixed, Physics Commons, submission 833, 13 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/833}.
+\bibitem{PC834} D. Titov, Energy diffusion in probability for Brownian bond rotations and a deterministic expanding-map drive, Physics Commons, submission 834, 13 December 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/834}.
+\bibitem{YZ} Y. Yao, A. Zlato\v{s}, Mixing and un-mixing by incompressible flows, J. Eur. Math. Soc. 19 (2017), 1911--1948, arXiv:1407.4163.
+\end{thebibliography}
+
+\end{document}
