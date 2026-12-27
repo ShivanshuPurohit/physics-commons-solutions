@@ -1,0 +1,148 @@
+{
+ "format": "pc-trace/1",
+ "problem": "PC-90754",
+ "models": [
+  "Claude Opus 5.6 (max)",
+  "GPT-6.3 Astra (xhigh)"
+ ],
+ "harness": "Claude Code, Codex CLI",
+ "started": "2026-12-27T19:20:57Z",
+ "ended": "2026-12-27T22:54:36Z",
+ "events": 1649,
+ "events_with_time": 1649,
+ "complete": false,
+ "kind": "session",
+ "omitted": [
+  "the internal reasoning of the models",
+  "messages of the user and of the harness, private instructions and memory files",
+  "work on other problems in the same sessions",
+  "the checks whether others had published the result, an estimate of its interest, and the preparation of the submission and of this record",
+  "long texts are cut, as marked in the events, and texts of papers and web pages after 300 characters"
+ ],
+ "removed": {
+  "internal reasoning": 731,
+  "notices of the harness": 15,
+  "sentences about private places": 22,
+  "email addresses": 9,
+  "tokens": 0,
+  "IP addresses": 1,
+  "local paths": 1005,
+  "local times": 61,
+  "support numbers": 1,
+  "the name of the user": 0,
+  "events about private notes, the submission or this record": 308,
+  "messages of the user or the harness": 25,
+  "events without the topic": 4,
+  "lines about other work": 41,
+  "events about other work": 15,
+  "calls that steer the harness": 19
+ },
+ "unreadable_lines": 3,
+ "sources": [
+  {
+   "name": "second-pass-3",
+   "sha256": "10f85d6bf1338e25dbbde2f8582157171b5ad49aad5ad8e93de13f06f1561127",
+   "records": 277
+  },
+  {
+   "name": "main-1",
+   "sha256": "0f037efe1765b144f70d11ed334f75eae6d3cc864f75bc8dc53515586cbed75a",
+   "records": 14772
+  },
+  {
+   "name": "contours",
+   "sha256": "b63df19ff3a2572c9dad84ef006d5f7f095988c302ddca433600ccd138f05101",
+   "records": 126
+  },
+  {
+   "name": "earlier literature",
+   "sha256": "f45c0906bbe3520b300d9eb1c06d771f358a98fbc85cbf3b887be83ba1875135",
+   "records": 429
+  },
+  {
+   "name": "analysis",
+   "sha256": "136b4b84bfd5b9d809f13a12efb33658b9708cf3b9d2510164cae4b3ea2cbc0f",
+   "records": 104
+  },
+  {
+   "name": "main-2",
+   "sha256": "46753741def649ad4555ad669a9463d1aa27398d79e15af180f477346a479cdc",
+   "records": 3642
+  },
+  {
+   "name": "codex-1",
+   "sha256": "d35824e997685926a2c60564a9f85cf20a616adf8a666d0c4e7d34fcae907300",
+   "records": 456
+  },
+  {
+   "name": "codex-2",
+   "sha256": "125ee26a9de3fe9466eceb33bf135dec98b506551b9406a17f40f18a0d4d2a18",
+   "records": 224
+  },
+  {
+   "name": "codex-3",
+   "sha256": "27d2ab994705b8b27bc5c8c6a765ffb5e1cdbff7a8883aa3ea9877869103a65b",
+   "records": 213
+  },
+  {
+   "name": "codex-4",
+   "sha256": "b8bfb269a9d00c50400ea84c099b4bbb464e3d2cdca2e5e32478ff2c18efbc35",
+   "records": 173
+  },
+  {
+   "name": "codex-5",
+   "sha256": "8c10be3d9066ea8f8fa0322c583ccb479a9f16e821ac48db477f0215f0be3762",
+   "records": 138
+  },
+  {
+   "name": "referee: volume bound",
+   "sha256": "436b254c42ea04f6387d92822168b5e9875b038b5e71524ed200aa526fef7bab",
+   "records": 92
+  },
+  {
+   "name": "referee: growth",
+   "sha256": "e0e0f4342ff7406ab0ab08b90916b58e9bdcdc7b77a34028170c25ad6f77b797",
+   "records": 85
+  },
+  {
+   "name": "page reader",
+   "sha256": "dda18ae5769900cb7618ae4e8162f540547c8f4d6fafed9c6bf97bace7eda7f2",
+   "records": 36
+  },
+  {
+   "name": "referee: final text",
+   "sha256": "f5afbc7c7e80743e1a1ce3a298e47969e3d291a95812bad9eec252f15779f6de",
+   "records": 90
+  },
+  {
+   "name": "exact tests",
+   "sha256": "9e813ba330f86627149c621645cdca3c25ac7de2f27dc2a9f100782785dfaba0",
+   "records": 192
+  },
+  {
+   "name": "citations",
+   "sha256": "94dab894db1fbda14f2f7cf216a1951115bb61969ba43491b65a6bc2eff90c8b",
+   "records": 733
+  },
+  {
+   "name": "referee: analysis",
+   "sha256": "31823ad07f1031f8f0baed3cb750270cbe5fb76e1307851c24da98511b1c4f0b",
+   "records": 97
+  },
+  {
+   "name": "referee: islands",
+   "sha256": "d77edc99e441f15e5dabc25659b39f1fcd13d9e855277e855ad88ab7617405c7",
+   "records": 146
+  },
+  {
+   "name": "referee: whole",
+   "sha256": "a6cba37563af4217451205ad6169e5235273c5dfe5668f6b14a08fad15ef9de6",
+   "records": 183
+  },
+  {
+   "name": "referee: contours",
+   "sha256": "47469e7e47cd7fd885ff2017dabff6c00bdb86f2c9279638415ea077b0bfb3f6",
+   "records": 121
+  }
+ ]
+}
