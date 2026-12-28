@@ -1,0 +1,764 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Almost every hopping kernel at the borderline decay excludes localization},pdfauthor={Shivanshu Purohit}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Half}{\mathbb H}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\ro}{\varrho}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fin}{c_{00}}
+\newcommand{\Dom}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Kd}{K_{\mathrm{dip}}}
+\newcommand{\Sh}{\mathcal S}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\title{Almost every hopping kernel at the borderline decay\\ excludes localization}
+\author{Shivanshu Purohit\\[2pt]{\small Independent researcher}}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+If the random energies of the sites have a sufficiently regular law, strong disorder localizes a quantum particle on $\Z^d$ whose hopping amplitudes decay like $\abs x^{-r}$ with $r>d$. A count of resonances suggests that $r=d$ is the border. We study the border itself. The particle hops from $y$ to $x$ with the amplitude $K(x-y)$, and its energies at the sites are independent random numbers with a common density. Suppose that the numbers $K(n)=K(-n)$ are drawn independently of each other and of the site energies, once for the whole lattice, that they are square summable, and that no kernel fixed in advance agrees with them up to a summable error. We prove in every dimension and for every fixed strength of the disorder that for almost every such $K$ there is almost surely no eigenvalue and hence no localized state. This covers $K(n)=\pm\abs n^{-r}$ with random signs and $d/2<r\le d$. It also covers the dipole law in three dimensions if every amplitude is changed by the random relative amount $\pm\kappa/\log(2+\abs n)$, however small $\kappa>0$ is. In both examples almost every draw of the signs serves all strengths of the disorder at once if the site energies are uniformly distributed. The unchanged dipole law remains open. For this law and uniformly distributed site energies we prove that at every strength of the disorder the mean of $\log(1+\abs x)$ over the site energies and over the position $x$ of a particle that starts at $0$, averaged over the time from $0$ to $t$, tends to infinity as $t\to\infty$. This does not exclude localized states.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The question}
+
+A particle moves on the lattice $\Z^d$. It has a random energy at every site, and it hops from $y$ to $x$ with an amplitude of size $\abs{x-y}^{-r}$. Anderson \cite{And} discovered in 1958 that disorder can stop such a particle. As later authors recall, his argument needs amplitudes that decay faster than $\abs x^{-d}$ \cite{FYY,YLG}. One sees why by counting resonances. Call two sites resonant if their energies differ by less than the modulus of the hopping amplitude between them. If $r\le d$, a site has resonant partners at arbitrarily large distances, and at $r=d$ the number of those within distance $R$ still grows like $\log R$ \cite{BM}. Dipoles in three dimensions have $r=d=3$ and sit on this border. Logan and Wolynes \cite{LW} and Levitov \cite{L1,L2,L3} concluded that an excitation that hops between dipoles is never localized, however strong the disorder is.
+
+These are arguments of physics. On one side of the border the picture is a theorem. Aizenman and Molchanov \cite{AM} proved localization at strong disorder for all $r>d$ if the law of the site energies is sufficiently regular. Jiang and Shi \cite{JS} have extended this to laws that are only H\"older continuous, for $r>d/\rho$ if $\rho\le1$ is the H\"older exponent. They conjecture that at $r=d$ there is a model with a bounded density in which localization fails at arbitrarily strong disorder. As Problem PC-90744 of the Physics Commons \cite{PC} points out, a matrix of rank one in place of the hopping operator satisfies the letter of this conjecture, by a mechanism of Simon and Wolff \cite{SW}. The question of interest concerns hopping that is invariant under translations, where the amplitude is a function $K(x-y)$ of the displacement. We call $K$ the kernel. The problem asks whether localization fails at arbitrarily strong disorder for the dipole law.
+
+We show for a large class of random kernels at the borderline decay that almost every one of them leads almost surely to no eigenvalue at all. The class contains random kernels that are as close to the dipole law as we like. For the dipole law itself we prove less. For uniformly distributed site energies and a particle that starts at $0$ the mean of $\log(1+\abs x)$ over its position $x$ and over the site energies, averaged over time, tends to infinity, but this does not exclude that the states are localized. So Problem PC-90744 remains open.
+
+\subsection{Results}\label{sec:results}
+
+Let $V_x$, $x\in\Z^d$, be independent real random variables with a common law $\mu$ that has a density, and let $K\in\ell^2(\Z^d)$ be real with $K(0)=0$ and $K(-x)=K(x)$. We consider the operator
+\begin{equation}\label{eq:H}
+ (Hu)(x)=V_xu(x)+\sum_{y\in\Z^d}K(x-y)u(y)
+\end{equation}
+on $\ell^2(\Z^d)$ and write $H=V+K*$. Almost surely it is essentially self-adjoint on the finitely supported sequences (Lemma~\ref{lem:esa}), and $H$ also denotes the closure. A small factor in front of $K$ means strong disorder. Localization in its weakest form means that $H$ has a complete set of eigenvectors, in other words that its spectrum is pure point.
+
+Let $J\subset\Z^d\setminus\{0\}$ contain exactly one point of each pair $\{x,-x\}$.
+
+\begin{theorem}\label{thm:main}
+Let $K(x)$, $x\in J$, be independent real random variables with $\sum_{x\in J}K(x)^2<\infty$ almost surely, and suppose that
+\begin{equation}\label{eq:cond}
+ \sum_{x\in J}\E\min\bigl(1,\abs{K(x)-\tilde K(x)}\bigr)=\infty
+\end{equation}
+for an independent copy $\tilde K$ of $K$. Let the $V_x$ be independent of $K$. Then for almost every $K$ the operator $H=V+K*$ has almost surely no eigenvalue.
+\end{theorem}
+
+In the conclusion ``almost every'' refers to the draw of $K$ and ``almost surely'' to the site energies. Condition \eqref{eq:cond} fails if and only if there is a fixed kernel $k$ with $\sum_x\abs{K(x)-k(x)}<\infty$ almost surely. Indeed, if the sum in \eqref{eq:cond} is finite, then $\sum_x\abs{K(x)-\tilde K(x)}<\infty$ almost surely, and almost every realization of $\tilde K$ can serve as $k$. The converse follows from the three-series theorem. In this sense the condition says that $K$ cannot be predicted up to a summable error. The dimension, the strength of the hopping and the density of $\mu$ are arbitrary, and a part of $K$ that is not random does no harm.
+
+\begin{corollary}\label{cor:examples}
+Let $K_0,a\in\ell^2(\Z^d)$ be real and even with $a\ge0$ and $\sum_xa(x)=\infty$, and let $\xi_x=\xi_{-x}$, $x\in J$, be independent copies of a random variable that is not constant and has a finite variance, independent of $V$. Then Theorem~\ref{thm:main} applies to $K(x)=K_0(x)+a(x)\xi_x$, $x\ne0$. In particular, if $\eps_n=\eps_{-n}$ are independent fair signs, it applies to
+\begin{align}
+ K(n)&=\lambda\,\eps_n\abs n^{-r},\qquad \tfrac d2<r\le d,\ \lambda\ne0,\label{eq:signs}\\
+ K(n)&=\lambda\,\Kd(n)\Bigl(1+\frac{\kappa\,\eps_n}{\log(2+\abs n)}\Bigr),\qquad d=3,\ \lambda,\kappa\ne0,\label{eq:perturbed}
+\end{align}
+where $\Kd(n)=(\abs n^2-3n_3^2)/\abs n^5$ is the dipole kernel and $\abs n$ the Euclidean norm. Here and below such formulas hold for $n\ne0$, and all kernels are zero at the origin.
+\end{corollary}
+
+In \eqref{eq:perturbed} the relative change of the dipole law is as small as we like and dies out with the distance. The hopping remains invariant under translations, because the change is drawn only once for each displacement. The corollary also covers $K(n)=\eps_n\abs n^{-d}/\log(2+\abs n)$. These amplitudes are smaller than $\abs n^{-d}$, but the sum of their absolute values is still infinite.
+
+The next corollary says what the absence of eigenvalues means for a moving particle and for a large sample.
+
+\begin{corollary}\label{cor:meaning}
+Let $K$ be a fixed kernel such that $H=V+K*$ has almost surely no eigenvalue. By Theorem~\ref{thm:main} this is the case for almost every kernel considered there.
+
+(a) Almost surely $\lim_{t\to\infty}\frac1t\int_0^t\abs{\ip{\delta_x}{e^{-\iu sH}\delta_y}}^2ds=0$ for all $x,y\in\Z^d$.
+
+(b) Let $H_L$ be the restriction of $H$ to the cube $\Lambda_L=\Z^d\cap[-L,L]^d$, and let $u_1,\dots,u_{\abs{\Lambda_L}}$ be an orthonormal basis of eigenvectors of $H_L$. Then $\E\,\abs{\Lambda_L}^{-1}\sum_j\sum_{x\in\Lambda_L}\abs{u_j(x)}^4\to0$ as $L\to\infty$, where $\E$ is the mean over the site energies.
+\end{corollary}
+
+By (a) the probability of finding the particle in a given bounded region, averaged over time, tends to zero. The sum over $x$ in (b) is the inverse participation ratio, the usual measure of localization in computer simulations. It is at least $1/m$ for a normalized vector that lives on $m$ sites. Neither statement tells how fast the particle escapes or whether the spectrum is absolutely continuous, and the theorem does not distinguish extended states from critical ones, which are not square summable either but are spread very unevenly. At strong disorder a numerical sample may be far too small to show (b) (Section~\ref{sec:remarks}).
+
+The exceptional set of kernels in Theorem~\ref{thm:main} may depend on the strength of the hopping and on $\mu$. For uniformly distributed site energies and the kernels \eqref{eq:signs} and \eqref{eq:perturbed} it can be chosen once for all strengths.
+
+\begin{theorem}\label{thm:all}
+Let $\mu$ be the uniform law on $[-1,1]$, let $\eps_x=\eps_{-x}$ be independent fair signs, and let $a\in\ell^2(\Z^d)$ be even and nonnegative with $a(0)=0$. Suppose that there are an open cube $Q$ with sides parallel to the axes and $\overline Q\subset\{1<\abs y<2\}$, a constant $C$, an integer $k_0$ and numbers $A_k>0$ with
+\begin{equation}\label{eq:thick}
+ A_k\le a(x)\le CA_k\quad\text{for }x\in2^kQ\cap\Z^d,\ k\ge k_0,\qquad \sum_{k\ge k_0}2^{kd}A_k=\infty .
+\end{equation}
+Let $T=K_T*$ with a real and even $K_T\in\ell^2(\Z^d)$, $K_T(0)=0$, be a bounded operator on $\ell^2(\Z^d)$. Then almost every choice of the signs has the following property. For all $t\in\R$ and all $\lambda\ne0$ the operator $V+tT+\lambda(a\eps)*$ has almost surely no eigenvalue.
+\end{theorem}
+
+Here $(a\eps)(x)=a(x)\eps_x$, and the exceptional null set of potentials may depend on $t$ and $\lambda$. Condition \eqref{eq:thick} says that in a fixed part of every large dyadic shell the numbers $a(x)$ have about the same size $A_k$, and that these parts alone give an infinite sum. For almost all $t$ and $\lambda$ the statement already follows from Theorem~\ref{thm:main} by Fubini's theorem. The new point is that no exceptional values remain. With $T=0$ and $a(n)=\abs n^{-r}$ the theorem covers \eqref{eq:signs} for all $\lambda\ne0$. With $T=\Kd*$ and $a(n)=\abs{\Kd(n)}/\log(2+\abs n)$ it covers \eqref{eq:perturbed} for all $\lambda,\kappa\ne0$ at once, if we take $t=\lambda$ and $\lambda\kappa$ in place of $\lambda$.
+
+\begin{corollary}\label{cor:border}
+Let $\mu$ be the uniform law on $[-1,1]$ and $r>d/2$. Almost every choice of the signs in $K(n)=\eps_n\abs n^{-r}$ has the following property. If $r\le d$, then for every $\lambda\ne0$ the operator $V+\lambda K*$ has almost surely no eigenvalue. If $r>d$, there is $\lambda_0>0$ such that for every $\lambda$ with $0<\abs\lambda<\lambda_0$ it has almost surely pure point spectrum \cite{AM,JS}.
+\end{corollary}
+
+So for random signs and strong disorder the border lies at $r=d$. At $r=d$ the corollary proves the conjecture of Jiang and Shi with a hopping that is invariant under translations.
+
+We cannot replace ``almost every'' by ``every''. In the generality of Corollary~\ref{cor:examples} this is clear. If the $\xi_x$ are fair signs and $K_0=-a$, the draw with $\xi_x=1$ for all $x$ gives $K=0$. For \eqref{eq:signs} it is expected. If all signs are equal and $r=d=3$, the effective amplitudes, which include all detours through other sites, decay faster than the direct hops according to Burin and Maksimov \cite{BM}. On a line almost all states of a hopping of one sign are localized for every $r>0$ according to Deng et al.\ \cite{DKSS}. Simulations on the cubic lattice also find that the outcome depends on the anisotropy of the hopping. For the dipole law at strong disorder they could not decide whether the states are localized \cite{CXK}. None of this contradicts our theorems, because a single kernel can always belong to the exceptional set. The dipole kernel is a single kernel too. For it we have the following result, which assumes nothing about the spectrum.
+
+\begin{theorem}\label{thm:dipole}
+Let $d=3$, let $\mu$ be the uniform law on $[-1,1]$ and $H=V+\lambda\Kd*$ with $\lambda\ne0$. Then
+\begin{equation}\label{eq:log}
+ \lim_{t\to\infty}\frac1t\int_0^t\E\sum_{x\in\Z^3}\log(1+\abs x)\,\abs{\ip{\delta_x}{e^{-\iu sH}\delta_0}}^2\,ds=\infty .
+\end{equation}
+\end{theorem}
+
+The mean is taken over the position of the particle and over the site energies. At a fixed time $s$ it is at most a constant times $\abs{\lambda s}$ (Section~\ref{sec:dynamics}). The theorem says that for a particle that hops according to the dipole law this mean does not stay bounded, however strong the disorder is. In particular no bound of the form $\E\abs{\ip{\delta_x}{e^{-\iu sH}\delta_0}}^2\le C\abs x^{-3}(\log\abs x)^{-2-\delta}$, $\abs x\ge2$, with $\delta>0$ holds uniformly in time. For translation invariant hopping of size $\abs x^{-r}$ with $r>d$ and strong disorder the mean does stay bounded, by the upper bound of Hislop, Matos and Rojas-Molina \cite[Corollary 5.2]{HMR} for the eigenfunction correlator, which dominates $\abs{\ip{\delta_x}{e^{-\iu sH}\delta_0}}$ for all times $s$. High powers of the distance would not show this difference. For $r>2d$ and strong disorder all states are localized, but the time averages of the mean of $\abs x^q$ are infinite for $q\ge2r-d$ \cite[Theorems 2.4 and 5.1]{HMR}. Theorem~\ref{thm:dipole} does not say that the median distance grows. A small probability of being very far away is enough to make the mean logarithm large.
+
+The theorem does not exclude that the spectrum is pure point. But if the states are localized, very large ones among them cannot be too rare in the following sense. For a normalized vector $\psi\in\ell^2(\Z^3)$ let
+\[
+ S(\psi)=\sum_x\abs{\psi(x)}^2\log\frac1{\abs{\psi(x)}^2}\in[0,\infty]
+\]
+with $0\log\frac10=0$, and call $e^{S(\psi)}$ the size of $\psi$. A vector that is spread evenly over $m$ sites has the size $m$.
+
+\begin{theorem}\label{thm:size}
+Let $H$ be as in Theorem~\ref{thm:dipole}, and let $I$ be an open interval that meets the spectrum of $H$ with positive probability. Suppose that $H$ has almost surely only pure point spectrum in $I$. Then almost surely the eigenvalues $e\in I$ are simple, and with normalized eigenvectors $\psi_e$
+\[
+ \E\sum_{e\in I}\abs{\psi_e(0)}^2\,S(\psi_e)=\infty .
+\]
+\end{theorem}
+
+Terms with $\psi_e(0)=0$ count as zero. If the energy of a particle at the site $0$ is measured, the eigenvalue $e\in I$ is found with probability $\abs{\psi_e(0)}^2$. So the theorem says that the logarithm of the size of the state found in this way has an infinite mean, even if only energies in $I$ are counted. As in Theorem~\ref{thm:dipole} this does not say that most states are large. No $\lambda\ne0$ is excluded, and $I$ may lie outside $[-1,1]$.
+
+\subsection{The idea}
+
+Suppose that eigenvectors exist with positive probability. By an argument of Simon and Wolff \cite{SW} we can then fix an energy $E$ in advance at which, with positive probability, some square summable $\psi$ with $\psi(0)=1$ solves the eigenvalue equation at every site except $0$ and becomes an eigenvector if $V_0$ takes another of its possible values. Let $s_x$ be the share of its squared norm that sits on the site $x$. The shares add up to one. We average $s_x$ over the energy $V_x$ and keep $E$ and all other site energies fixed. With a probability of order at least $\min(1,\abs b)$ the energy $V_x$ comes so close to resonance that the site $x$ takes over a fixed share of $\psi$. Here $b$ is the effective amplitude between $0$ and $x$ at the energy $E$, which combines the direct hop $K(x)$ with all detours through other sites. Hence the mean of $s_x$ is at least a constant times the mean of $\min(1,\abs b)$, and the sum of these means over all $x$ is finite. In the proof all this holds on suitable events, which we suppress here. Up to this point the argument is a count of resonances in the spirit of \cite{BM,L1,L2}.
+
+To use the count we need a lower bound for $\abs b$. This is not obvious, because the detours could cancel the direct hop. Here the randomness of the kernel helps. Suppose that $K(x)=\pm a(x)$ with a random sign, and reverse this one sign. This changes the hops from $y$ to $y\pm x$ for every site $y$ of the lattice, and $b$ changes by
+\[
+ b'-b=\pm2a(x)\,\ip{\beta_0'}{(S_x+S_{-x})\beta_x}.
+\]
+Here $S_x$ is the shift by $x$. The vectors $\beta_0$ and $\beta_x$ solve the eigenvalue equation outside the two sites $0$ and $x$. At these two sites $\beta_0$ has the values $1$ and $0$, and $\beta_x$ has the values $0$ and $1$. The prime marks the kernel with the reversed sign. For large $\abs x$ the shift $S_{-x}$ moves $\beta_x$ from $x$ to $0$, and the inner product is nearly the overlap of two solutions $\psi$ of the kind described above, one seen from $0$ and the other seen from $x$. The site energies around $0$ and around $x$ are independent, and the reversed sign belongs to a distant hop that hardly matters. So the two solutions are like two independent samples for the same kernel. With positive probability they are close to each other, and then their overlap is not small, because each has the value $1$ at its own site. In this case $\abs b$ and $\abs{b'}$ cannot both be small compared with $a(x)$. Both signs are equally likely. So the mean of $\min(1,\abs b)$ is at least a constant times $a(x)$ for large $\abs x$, and this contradicts the count if the $a(x)$ are not summable.
+
+For Theorem~\ref{thm:all} suppose that for a positive fraction of all choices of the signs there are exceptional values of $t$ and $\lambda$ at which eigenvalues occur. A counting argument finds two such choices $\eps$ and $\eps'$ that differ in a positive fraction of the signs in a shell $\abs x\approx2^k$, although their exceptional values are nearly equal and the convolution with $a\eps'-a\eps$ has a small norm. If we divide each of the two operators by its own $\lambda$, their difference has a small norm too. By the count the solutions seen from $0$ have in suitable shells values that are on average small compared with the hops. A comparison of the solutions for the two choices of the signs shows that this is impossible. It takes the place of the reversal of one sign.
+
+The dipole kernel contains no random sign that could be reversed. There we compare real energies with complex ones through the matrix elements $G_z(0,x)$ of the resolvent $(H-z)^{-1}$. At a point $z$ far from the real axis the direct hop dominates, and $\abs x^3\abs{G_z(0,x)}$ stays away from zero with positive probability as $\abs x\to\infty$ in a fixed closed cone of directions in which $\Kd$ does not vanish. In a localized phase the count of resonances shows that it is small, for most $x$ in suitable shells, at the real energies at which both $0$ and $x$ can be resonant. We follow a random path that starts at $z$ and can reach the real axis only at such energies. The function $\log\abs{G_z(0,x)}$ is subharmonic in $z$. So its value at the start is at most its mean over the endpoints of the path, and the small values must be compensated by very large ones. The size of the states limits how large these can be. If the logarithm of the size had a finite mean, they could not make up for the small values, and this proves Theorem~\ref{thm:size}. Theorem~\ref{thm:dipole} follows from it, because a continuous spectrum carries the particle away in the time average, while for a pure point spectrum the logarithm of the size would have a finite mean if the averages in \eqref{eq:log} stayed bounded along a sequence of times.
+
+\subsection{Earlier work}
+
+Hops that are random but drawn only once for each displacement were introduced by Nosov, Khaymovich and Kravtsov \cite{NKK}. In one dimension they predict extended states for $r<1$, partly on the basis of simulations. For hops on a line that are independent for all pairs of sites Mirlin et al.\ \cite{MFD} placed the transition at $r=1$ and found multifractal states there. Deng et al.\ \cite{DKSS} saw in simulations in one dimension that a small random part of this kind delocalizes the states of a hopping of one sign for $r<1$ and makes them multifractal at $r=1$. Our theorems on random hops agree with these expectations. They hold in every dimension for $d/2<r\le d$, the border included, but they do not distinguish extended states from multifractal ones. We know of no earlier proof that excludes eigenvalues for a translation invariant hopping on $\Z^d$ with $r=d$ and independent site energies, for fixed or for random kernels.
+
+Theorems on delocalization exist for related models. Von Soosten and Warzel \cite{vSW} treat random matrices with a tree-like decay of the entries in a range that ends before the critical point. Fan, Yang and Yin \cite{FYY} give lower bounds for the localization length of power-law random band matrices, at the critical decay too, if the width is at least a fixed power of the size. For hops between nearest neighbours recent preprints prove that there is absolutely continuous spectrum, at weak disorder in dimension three and higher \cite{OAI} and at strong disorder in high dimension for energies that take two values \cite{LSZ}. Aizenman and Warzel \cite[Theorem 3.2]{AW} derive continuous spectrum from resonances. One of their conditions is that the typical effective amplitudes, summed over a sphere, tend to infinity with its radius. On regular trees all conditions hold at weak disorder. At $r=d$ the direct hops do not meet the condition on the sums, because the sum of their moduli over a sphere of radius $R$ is at most a constant times $1/R$. At weak disorder localization is expected to fail for some $r>d$ too. For kernels of one sign in dimensions one and two there should then be extended states if $d<r<3d/2$ \cite{RMS}.
+
+Our proofs share several steps with a recent partial result on Problem PC-90744. Abylkairov \cite{Ab} shows the following. If the dipole model has pure point spectrum, then the moments of $\abs x^3\abs{\ip{\delta_0}{(H-z)^{-1}\delta_x}}$ of every positive order less than one, averaged over the energy and over the sites $x$ at distance about $R$, are not bounded uniformly in $R$ and in the distance of $z$ from the real axis. The proof there contains the lower bound for the Green function far from the real axis (Lemma~4), the count of resonant sites by an average over the energy of the distant site (Lemma~6), the passage from eigenvectors to square summable solutions at a fixed energy (Lemma~7), which goes back to Simon and Wolff \cite{SW}, the mean length of the set of energies at which a site can be resonant (Lemma~8), and the asymptotic independence of two distant sites (Lemma~9). It also contains the tension between the count and the mean value inequality for the logarithm on which our proof of Theorem~\ref{thm:size} rests. New in this paper are the lower bound for the effective amplitude by a change of one hop, the comparison of solutions after a change of many hops, and for the dipole law the comparison with the size of the states and the consequence for the motion.
+
+Section~\ref{sec:sites} introduces the solutions at a fixed energy and the effective amplitude. Section~\ref{sec:almost} proves Theorem~\ref{thm:main} and Corollaries~\ref{cor:examples} and~\ref{cor:meaning}. It also treats hops that are independent for all pairs of sites (Theorem~\ref{thm:edges}), and this includes real symmetric power-law random band matrices at the critical decay. Theorem~\ref{thm:all} and Corollary~\ref{cor:border} are proved in Section~\ref{sec:all}, and Theorems~\ref{thm:dipole} and~\ref{thm:size} are proved in Section~\ref{sec:dipole}. Section~\ref{sec:remarks} discusses finite samples, other kernels and what is missing for the dipole law. The proofs were found, written and checked with AI systems, and no human expert has checked them yet (see the note before the references).
+
+\section{One site and two sites}\label{sec:sites}
+
+\subsection{Operators}
+
+In this section $L$ is a real symmetric matrix on $\Z^d$ with zero diagonal and square summable columns, $V$ is a real function on $\Z^d$, and $H=V+L$ on the space $\fin$ of finitely supported sequences. We assume that $H$ is essentially self-adjoint there, write $H$ also for the closure and $\Dom(H)$ for its domain. Then a vector $u\in\ell^2(\Z^d)$ belongs to $\Dom(H)$ if and only if the sequence $V_xu(x)+\sum_yL(x,y)u(y)$ is square summable, and this sequence is $Hu$. For a finite set $F$ let $H^F$ be the operator on $\ell^2(\Z^d\setminus F)$ that results when the rows and columns of $F$ are deleted. If we extend it by zero, it differs from $H$ by a bounded operator of finite rank. So it is essentially self-adjoint too. We write $(S_xu)(y)=u(y-x)$ for the shifts.
+
+\begin{lemma}\label{lem:esa}
+If the law of the random matrix $(H(x,y))$ is invariant under the shifts $(x,y)\mapsto(x+z,y+z)$ and its columns are almost surely square summable, then $H$ is almost surely essentially self-adjoint on $\fin$.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be the orthogonal projection onto the closure of $(H+\iu)\fin$. Since $\norm{(H+\iu)f}^2=\norm{Hf}^2+\norm f^2$, the map $(H+\iu)f\mapsto f$ extends to a contraction $B$ on the range of $P$, and we put $B=0$ on the complement. If $(H+\iu)f_n\to g$ and $f_n\to0$, then $\ip gh=\lim\ip{f_n}{(H-\iu)h}=0$ for all $h\in\fin$, and so $g=0$. Hence the kernel of $B$ is the complement of the range of $P$. The range of $B$ contains $\fin$. In the polar decomposition $B=U\abs B$ we therefore have $U^*U=P$ and $UU^*=1$. The construction commutes with the shifts, and so $U(x,0)$ has the law of $U(0,-x)$. This gives
+\[
+ \E\ip{\delta_0}{P\delta_0}=\sum_x\E\abs{U(x,0)}^2=\sum_x\E\abs{U(0,-x)}^2=\E\ip{\delta_0}{UU^*\delta_0}=1 .
+\]
+Thus $P\delta_0=\delta_0$ almost surely, and by stationarity $P=1$. As $H$ is real, $(H-\iu)\fin$ is dense as well.
+\end{proof}
+
+\subsection{One site}
+
+Let $E\in\R$. All solutions and eigenvectors below are real. This is no restriction, because $H$ is real. We say that the site $x$ is \emph{solvable} at $E$ if there is $\psi\in\Dom(H)$ with $\psi(x)=1$ such that $(H-E)\psi$ vanishes outside $x$. We then write
+\begin{equation}\label{eq:one}
+ (H-E)\psi=(V_x-c_x)\delta_x .
+\end{equation}
+So $\psi$ becomes an eigenvector with the eigenvalue $E$ if $V_x$ is replaced by $c_x$. Neither the condition nor the set of solutions nor the number $c_x=E-\sum_yL(x,y)\psi(y)$ depends on $V_x$. Let $\psi$ and $\psi'$ be solutions at $E$ and $E'$. The symmetry of $H$ gives
+\begin{equation}\label{eq:lip}
+ c_x(E')-c_x(E)=(E'-E)\ip\psi{\psi'} .
+\end{equation}
+With $E=E'$ we see that $c_x(E)$ is the same for all solutions. If $E$ is not an eigenvalue of $H^{\{x\}}$, the solution itself is unique, and we call it $\psi^x$. An eigenvector of $H$ with eigenvalue $E$ that does not vanish at $x$ becomes such a solution when it is divided by its value at $x$, and in this case $c_x(E)=V_x$.
+
+Let $\ell_x=(L(y,x))_{y\ne x}$. The restriction of a solution to $\Z^d\setminus\{x\}$ is a solution $u$ of $(H^{\{x\}}-E)u=-\ell_x$. By the spectral theorem there is one if and only if the norm of $u_h=-(H^{\{x\}}-E-\iu h)^{-1}\ell_x$ stays bounded as $h\downarrow0$, and then $u_h$ converges to the solution with the smallest norm. The restrictions of $H^{\{x\}}$ to growing cubes converge to it on $\fin$ and hence in the strong resolvent sense. So the matrix elements of the resolvent are limits of continuous functions of finitely many matrix elements of $H$, and they are continuous in $h>0$ and $E$. Since $\norm{u_h}$ grows as $h\downarrow0$, it suffices to consider $h=1/n$. For this reason all events and functions below are jointly measurable in $E$ and the matrix. That $H$ has an eigenvalue is an event as well, because it means that $\nu_x\otimes\nu_x$ gives positive mass to the diagonal for the spectral measure $\nu_x$ of some $\delta_x$.
+
+Each $H^F$ has at most countably many eigenvalues. If the matrix is random, Fubini's theorem shows that Lebesgue-almost every $E$ has the following property. Almost surely no $H^F$ with finite $F$ (the empty set included) has the eigenvalue $E$. We call such an $E$ \emph{regular}. The proofs in Sections~\ref{sec:almost} and~\ref{sec:all} work at one fixed regular energy. It is almost surely not an eigenvalue of $H$, and so the vectors $\psi^x$ used there are not eigenvectors.
+
+\begin{lemma}\label{lem:good}
+Let $K$ be fixed and let $\mu$ have a density. Suppose that $H=V+K*$ has an eigenvalue with positive probability, and let $\mathcal A\subset\R$ be a Borel set with $\mu(\mathcal A)=1$. Then the set of all $E$ for which
+\[
+ \P\bigl(0\text{ is solvable at }E\text{ and }c_0(E)\in\mathcal A\bigr)>0
+\]
+has positive Lebesgue measure.
+\end{lemma}
+
+\begin{proof}
+An eigenvector is different from zero at some site. By stationarity there is, with positive probability, an eigenvector $\psi$ with $\psi(0)=1$, and then $c_0(E)=V_0$ for its eigenvalue $E$. Fix all $V_x$ with $x\ne0$ and let $\Sh_M$ be the set of energies at which $0$ is solvable by some $\psi$ with $\norm\psi^2\le M$. By \eqref{eq:lip} the function $c_0$ is Lipschitz with constant $M$ on $\Sh_M$. It therefore maps Lebesgue null sets to Lebesgue null sets. If the set $\Sh=\{E\in\bigcup_M\Sh_M:c_0(E)\in\mathcal A\}$ is a null set, then almost surely $V_0\notin c_0(\Sh)$. As $V_0\in\mathcal A$ almost surely, this means that there is almost surely no $E$ with $c_0(E)=V_0$. By the first sentences the probability that $\Sh$ is a null set is therefore less than one. Hence $\Sh$ has positive measure with positive probability, and the claim follows from Fubini's theorem.
+\end{proof}
+
+This is the easy half of the argument of Simon and Wolff \cite{SW}.
+
+\subsection{Two sites}\label{sec:two}
+
+Let $x\ne0$. We say that the pair $(0,x)$ is solvable at $E$ if there are $\beta_0,\beta_x\in\Dom(H)$ with the values $\beta_0(0)=1$, $\beta_0(x)=0$, $\beta_x(0)=0$, $\beta_x(x)=1$ such that $(H-E)\beta_0$ and $(H-E)\beta_x$ vanish outside $\{0,x\}$. Pairing the two equations we see that
+\begin{equation}\label{eq:two}
+ (H-E)\beta_0=(V_0-d_0)\delta_0+b\,\delta_x,\qquad (H-E)\beta_x=b\,\delta_0+(V_x-d_x)\delta_x
+\end{equation}
+with the same number $b$ in both. Up to the end of this section let $E$ not be an eigenvalue of $H^{\{0\}}$, $H^{\{x\}}$ or $H^{\{0,x\}}$. Then the solutions $\psi^0$, $\psi^x$, $\beta_0$ and $\beta_x$ are unique if they exist, and neither the solvability of the pair nor $\beta_0,\beta_x,b,d_0,d_x$ depend on $V_0$ or $V_x$. We call $b$ the \emph{effective amplitude} between $0$ and $x$. Up to its sign it is the tunneling amplitude of Aizenman and Warzel \cite{AW}. Outside $\{0,x\}$ the vector $\beta_x$ equals $-w$, where $w$ is the square summable solution of $(H^{\{0,x\}}-E)w=(L(y,x))_{y\ne0,x}$, and the value of $(H-E)\beta_x$ at the site $0$ is
+\[
+ b=L(0,x)-\sum_{y\ne0,x}L(0,y)w(y) .
+\]
+The first term is the direct hop, and the sum contains all detours through other sites.
+
+Suppose that $0$ and $x$ are both solvable at $E$ and that $\tau\ro\ne1$ for $\tau=\psi^0(x)$ and $\ro=\psi^x(0)$. Then the pair is solvable with
+\begin{equation}\label{eq:beta}
+ \beta_0=\frac{\psi^0-\tau\psi^x}{1-\tau\ro},\qquad \beta_x=\frac{\psi^x-\ro\psi^0}{1-\tau\ro},\qquad V_x-d_x=\frac{V_x-c_x}{1-\tau\ro} .
+\end{equation}
+Conversely let the pair be solvable. If $x$ is solvable too, then $\psi^x=\beta_x+\ro\beta_0$ by uniqueness, and comparing the two expressions for $(H-E)\psi^x$ at the site $x$ we get
+\begin{equation}\label{eq:dc}
+ d_x=c_x+\ro b .
+\end{equation}
+If $V_x\ne d_x$, then the site $0$ is solvable with
+\begin{equation}\label{eq:t}
+ \psi^0=\beta_0+\tau\beta_x,\qquad \tau=\psi^0(x)=-\frac b{V_x-d_x} .
+\end{equation}
+
+Whenever $0$ is solvable at $E$, we call $s_x=\psi^0(x)^2/\norm{\psi^0}^2$ the \emph{share} of the site $x$, and we put $s_x=0$ if it is not. Then $\sum_xs_x\le1$, and \eqref{eq:t} yields
+\begin{equation}\label{eq:share}
+ s_x\ge\frac{b^2}{2\norm{\beta_0}^2(V_x-d_x)^2+2\norm{\beta_x}^2b^2}\qquad\text{if the pair is solvable and }V_x\ne d_x .
+\end{equation}
+The case $V_x=d_x$ does not occur, because $\beta_x$ restricted to $\Z^d\setminus\{0\}$ would be an eigenvector of $H^{\{0\}}$ with eigenvalue $E$.
+
+Finally let $H'=H+\Delta$ with a bounded real symmetric matrix $\Delta$, and let the pair $(0,x)$ be solvable at $E$ for both operators, with the same assumption on $E$ for $H'$ and with primes for the quantities that belong to $H'$. Pairing the equation of $\beta_0'$ with $\beta_x$ and the equation of $\beta_x$ with $\beta_0'$ gives
+\begin{equation}\label{eq:change}
+ b'-b=\ip{\beta_0'}{\Delta\beta_x} .
+\end{equation}
+
+\section{Almost every kernel}\label{sec:almost}
+
+\subsection{Reduction to signs}
+
+\begin{theorem}\label{thm:signs}
+Let $K_0,a\in\ell^2(\Z^d)$ be real and even and zero at the origin, with $a\ge0$ and $\sum_xa(x)=\infty$. Let $\eps_x=\eps_{-x}$, $x\in J$, be independent fair signs, and let $V$ be as in Section~\ref{sec:results} and independent of them. Then $V+(K_0+a\eps)*$ has almost surely no eigenvalue.
+\end{theorem}
+
+This is the special case of Theorem~\ref{thm:main} in which $K(x)$ takes the two values $K_0(x)\pm a(x)$, and the general case follows from it. Let $K$ be as in Theorem~\ref{thm:main}, let $\tilde K$ be a copy of $K$ such that $K$, $\tilde K$ and $V$ are independent, and put
+\[
+ K_1=\tfrac12(K+\tilde K),\qquad a_1=\tfrac12\abs{K-\tilde K} .
+\]
+The pairs $(K(x),\tilde K(x))$, $x\in J$, are independent, and each has the same law as the exchanged pair. Let $\eps_x$, $x\in J$, be independent fair signs that are also independent of $K$, $\tilde K$ and $V$. Then $(K,V)$ has the same law as $(K_1+a_1\eps,V)$. Almost surely $K_1$ and $a_1$ are square summable. The numbers $\min(1,2a_1(x))$, $x\in J$, are independent, lie in $[0,1]$ and have by \eqref{eq:cond} an infinite sum of means. Hence their sum is almost surely infinite, and so is $\sum_xa_1(x)$. Theorem~\ref{thm:signs}, applied for fixed $(K_1,a_1)$, therefore yields Theorem~\ref{thm:main}.
+
+\subsection{Good sites}\label{sec:setting}
+
+We prove Theorem~\ref{thm:signs}. Suppose that it is false. Then $H=V+K*$ with $K=K_0+a\eps$ has an eigenvalue with positive probability for the joint law of $\eps$ and $V$. For $\gamma,h_0>0$ let
+\[
+ \mathcal A(\gamma,h_0)=\bigl\{c\in\R:\mu([c-h,c+h])\ge\gamma h\text{ for }0<h\le h_0\bigr\}.
+\]
+Since $\mu$ has a density, Lebesgue's differentiation theorem shows that the union of these sets has full $\mu$-measure. By Lemma~\ref{lem:good} and Fubini's theorem there are a regular energy $E$ and numbers $M\ge1$, $\gamma,h_0>0$ for which the following event has positive probability. The site $0$ is solvable at $E$ with $\norm{\psi^0}^2\le M$ and $c_0\in\mathcal A(\gamma,h_0)$. The numbers $E$, $M$, $\gamma$ and $h_0$ are not random, and the same ones serve below when a sign is changed.
+
+On the event just described $\psi^0$ is a random element of the set $\{u\in\ell^2(\Z^d):u(0)=1\}$. This set is a complete separable metric space, and so some compact subset contains $\psi^0$ with positive probability. We cover the compact subset by finitely many closed balls of radius $\frac18$. Its intersection $\mathcal C$ with one of these balls still contains $\psi^0$ with positive probability, and $\mathcal C$ is compact with diameter at most $\frac14$. We fix it and let $G$ be the event
+\[
+ 0\text{ is solvable at }E,\quad\psi^0\in\mathcal C,\quad\norm{\psi^0}^2\le M,\quad c_0\in\mathcal A(\gamma,h_0),
+\]
+whose probability we call $p>0$. For $u,u'\in\mathcal C$ we have
+\begin{equation}\label{eq:overlap}
+ \ip u{u'}=\tfrac12\bigl(\norm u^2+\norm{u'}^2-\norm{u-u'}^2\bigr)\ge\tfrac12\bigl(1+1-\tfrac1{16}\bigr)=\tfrac{31}{32} .
+\end{equation}
+
+For $x\in J$ let $\eps^x$ be the family of signs $\eps$ with $\eps_x=\eps_{-x}$ replaced by its negative. The corresponding operator is
+\[
+ H'=V+(K_0+a\eps^x)*=H+\Delta_x(S_x+S_{-x}),\qquad\abs{\Delta_x}=2a(x),
+\]
+and primes denote quantities that belong to it. Let $(\theta_xV)_y=V_{x+y}$. We say that $x\in J$ is \emph{good} if $G$ occurs for each of the four pairs
+\[
+ (\eps,V),\quad(\eps,\theta_xV),\quad(\eps^x,V),\quad(\eps^x,\theta_xV) .
+\]
+The operator with the potential $\theta_xV$ is $S_{-x}HS_x$. So $G$ occurs for $(\eps,\theta_xV)$ if and only if $x$ is solvable at $E$ for $H$ with $S_{-x}\psi^x\in\mathcal C$, $\norm{\psi^x}^2\le M$ and $c_x\in\mathcal A(\gamma,h_0)$. The same holds for $(\eps^x,\theta_xV)$ and $H'$. Each of the four pairs has the law of $(\eps,V)$. So almost surely $E$ is not an eigenvalue of any $H^F$ or $H'^F$ with finite $F$, and we discard the null event where this fails.
+
+\begin{lemma}\label{lem:four}
+$\liminf\P(x\text{ is good})\ge p^2$ as $\abs x\to\infty$ in $J$.
+\end{lemma}
+
+\begin{proof}
+Let $0<\eta<p$. There are $R$ and an event $G_\eta$ that depends only on $\eps_y$ and $V_y$ with $\abs y\le R$ such that $G$ and $G_\eta$ differ with probability at most $\eta$. Since all four pairs have the same law, up to an event of probability at most $4\eta$ we may replace $G$ by $G_\eta$ in the definition of a good site. Let $\abs x>2R$. The change of $\eps_x$ has no influence on $G_\eta$, and given $\eps$ the events that $G_\eta$ occurs for $V$ and for $\theta_xV$ are independent with the same probability $g(\eps)$. Therefore
+\[
+ \P(x\text{ is good})\ge\E[g(\eps)^2]-4\eta\ge(\E g(\eps))^2-4\eta\ge(p-\eta)^2-4\eta .
+\]
+Let first $\abs x\to\infty$ and then $\eta\to0$.
+\end{proof}
+
+No resolvent is expanded here. That $\psi^0$ hardly notices the change of a far hop follows only from the fact that it is a measurable function of countably many independent variables. This is why we get no rates.
+
+\subsection{The effective amplitude}
+
+\begin{lemma}\label{lem:amplitude}
+There is a number $r_0$ that depends neither on $\eps$ nor on $V$ and has the following property. If $x\in J$ with $\abs x\ge r_0$ is good, then the pair $(0,x)$ is solvable at $E$ for $H$ and for $H'$, the squared norms of $\beta_0,\beta_x,\beta_0',\beta_x'$ are at most $2M$, the numbers $\ro=\psi^x(0)$ and $\ro'=\psi'^x(0)$ satisfy $\abs\ro,\abs{\ro'}\le1$, and
+\[
+ \max(\abs b,\abs{b'})\ge\tfrac12a(x) .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\mathcal C$ is compact, the numbers
+\[
+ \sigma_x=\sup_{u\in\mathcal C}\max(\abs{u(x)},\abs{u(-x)}),\qquad \sigma_x'=\sup_{u,u'\in\mathcal C}\abs{\ip u{S_{2x}u'}}
+\]
+tend to zero as $\abs x\to\infty$. For good $x$ the numbers $\psi^0(x)$, $\psi^x(0)=(S_{-x}\psi^x)(-x)$ and their counterparts for $H'$ are bounded by $\sigma_x$. By \eqref{eq:beta} the pair is solvable for both operators once $\sigma_x<1$, and $\beta_0-\psi^0$, $\beta_x-\psi^x$, $\beta_0'-\psi'^0$ and $\beta_x'-\psi'^x$ tend to zero in norm as $\abs x\to\infty$, uniformly over all $\eps$ and $V$ for which $x$ is good. This proves the first claims. By \eqref{eq:change},
+\[
+ b'-b=\Delta_x\ip{\beta_0'}{(S_x+S_{-x})\beta_x} .
+\]
+Up to an error that tends to zero uniformly, the inner product is $\ip{\psi'^0}{(S_x+S_{-x})\psi^x}$. With $u=\psi'^0$ and $u'=S_{-x}\psi^x$, both in $\mathcal C$, this is $\ip u{S_{2x}u'}+\ip u{u'}$, which is at least $\frac{31}{32}-\sigma_x'$ by \eqref{eq:overlap}. So for large $\abs x$ we have $\abs{b'-b}\ge\frac12\abs{\Delta_x}=a(x)$.
+\end{proof}
+
+\subsection{The end of the proof}
+
+Let $x\in J$ and let $\mathcal R_x$ be the event that the pair $(0,x)$ and the site $x$ are solvable at $E$ for $H$ with $\norm{\beta_0}^2,\norm{\beta_x}^2\le2M$, $\abs\ro\le1$ and $c_x\in\mathcal A(\gamma,h_0)$. The solutions $\beta_0$, $\beta_x$ and $\psi^x$ are unique, since $E$ is regular, and they do not involve $V_x$. So $\mathcal R_x$, $b$, $c_x$ and $d_x$ are independent of $V_x$. On $\mathcal R_x$ suppose that $b\ne0$ and $\abs{V_x-c_x}\le\min(\abs b,h_0)$. Then $\abs{V_x-d_x}\le2\abs b$ by \eqref{eq:dc}, and \eqref{eq:share} shows that $s_x\ge b^2/(4M\cdot4b^2+4Mb^2)=1/(20M)$, except on a null event. Averaging over $V_x$ alone and using the definition of $\mathcal A(\gamma,h_0)$ we find
+\begin{equation}\label{eq:meanshare}
+ \E s_x\ge\frac\gamma{20M}\,\E\bigl[\one_{\mathcal R_x}\min(\abs b,h_0)\bigr] .
+\end{equation}
+The same holds for $H'$, and $s_x'$ has the same law as $s_x$. Let $\abs x\ge r_0$. If $x$ is good, then $\mathcal R_x$ and the corresponding event for $H'$ occur, and $\min(\abs b,h_0)+\min(\abs{b'},h_0)\ge\min(\frac12a(x),h_0)$ by Lemma~\ref{lem:amplitude}. We add the two versions of \eqref{eq:meanshare} and sum over $x$. This gives
+\[
+ 2\ge2\sum_{x\in J}\E s_x\ge\frac\gamma{20M}\sum_{x\in J,\,\abs x\ge r_0}\min\bigl(\tfrac12a(x),h_0\bigr)\,\P(x\text{ is good}).
+\]
+By Lemma~\ref{lem:four} and since $a(x)\to0$ and $\sum_xa(x)=\infty$, the right-hand side is infinite. This contradiction proves Theorem~\ref{thm:signs} and with it Theorem~\ref{thm:main}.\qed
+
+\subsection{Hops that are independent for all pairs of sites}\label{sec:edges}
+
+In much of the literature the hops are independent for all pairs of sites. This case is easier, because a change of the single hop between two sites changes the effective amplitude between them by the same number.
+
+\begin{theorem}\label{thm:edges}
+Let $K_0$ and $a$ be as in Theorem~\ref{thm:signs}, and let $\xi_{\{x,y\}}$ be independent copies of a random variable that is not constant and has a finite variance, one for each pair of different sites, independent of $V$, with $V$ as in Section~\ref{sec:results}. Then $V+L$ with $L(x,x)=0$ and $L(x,y)=K_0(x-y)+a(x-y)\xi_{\{x,y\}}$ for $x\ne y$ has almost surely no eigenvalue.
+\end{theorem}
+
+\begin{proof}
+The matrix is stationary and its columns are square summable, because $\E\sum_xL(x,0)^2<\infty$. So Lemma~\ref{lem:esa} applies, and Lemma~\ref{lem:good} holds with the same proof if $\P$ refers to all variables. In Section~\ref{sec:setting} let the shifts act on $V$ and on the $\xi_{\{x,y\}}$, and let $H'$ arise from $H$ when the single variable $\xi_{\{0,x\}}$ is replaced by an independent copy $\tilde\xi$. For large $\abs x$ the events $G_\eta$ at $0$ and at $x$ depend on disjoint sets of variables, and neither depends on $\xi_{\{0,x\}}$ or $\tilde\xi$. If $u>0$ and $v=\P(\abs{\tilde\xi-\xi_{\{0,x\}}}\ge u)>0$, the proof of Lemma~\ref{lem:four} therefore shows that $x$ is good and $\abs{\tilde\xi-\xi_{\{0,x\}}}\ge u$ with a probability of at least $vp^2-o(1)$. The matrix $\Delta=H'-H$ has only the two entries $\Delta_x=a(x)(\tilde\xi-\xi_{\{0,x\}})$ at $(0,x)$ and $(x,0)$, and \eqref{eq:change} gives $b'-b=\Delta_x$. The rest of the proof is unchanged.
+\end{proof}
+
+This covers the real symmetric power-law random band matrices of \cite{MFD} at the critical decay, where $d=1$ and $a(n)$ is of size $1/\abs n$, if the entries on the diagonal are independent copies of a variable with a density. For every value of the width parameter they have, as operators on $\ell^2(\Z)$, almost surely no eigenvalue.
+
+\subsection{Proof of the corollaries}
+
+\begin{proof}[Proof of Corollary~\ref{cor:examples}]
+The kernel is square summable almost surely, because $\E\sum a(x)^2\xi_x^2<\infty$. If $\tilde\xi$ is an independent copy of $\xi$, there is $u>0$ with $v=\P(\abs{\tilde\xi-\xi}\ge u)>0$, and the sum in \eqref{eq:cond} is at least $v\sum_{x\in J}\min(1,u\,a(x))$. It diverges, since $a(x)\to0$ and $\sum a(x)=\infty$. The kernels in \eqref{eq:signs} are square summable for $r>d/2$, and $\sum\abs n^{-r}=\infty$ for $r\le d$. In \eqref{eq:perturbed} we take $a(n)=\abs{\lambda\kappa\Kd(n)}/\log(2+\abs n)$ and absorb the sign of $\lambda\kappa\Kd(n)$ in $\eps_n$ where this number is not zero. The shell $2^k\le\abs n<2^{k+1}$ contributes a term of order $1/k$ to $\sum a(n)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:meaning}]
+By Wiener's theorem the limit in (a) equals $\sum_E\abs{\ip{\delta_x}{\one_{\{E\}}(H)\delta_y}}^2$, and this is zero. For (b) let $\iota(\nu)=\sum_E\nu(\{E\})^2$ for a probability measure $\nu$ on $\R$. This is the mass that $\nu\otimes\nu$ gives to the closed set $\{(s,s)\}$, and so $\iota$ is upper semicontinuous for weak convergence. Let $\nu_{x,L}$ be the spectral measure of $\delta_x$ for $H_L$. Then $\sum_j\abs{u_j(x)}^4\le\iota(\nu_{x,L})$. We claim that the supremum of $\E\iota(\nu)$ over the spectral measures $\nu$ of $\delta_0$ for the restrictions of $H$ to cubes that contain all sites within distance $\ro$ from $0$ tends to zero as $\ro\to\infty$. Along any sequence of such cubes with $\ro\to\infty$ the restrictions converge to $H$ on $\fin$, hence in the strong resolvent sense, and the spectral measures of $\delta_0$ converge weakly to the one of $H$, which has no atoms. The claim follows by dominated convergence. By stationarity it bounds $\E\iota(\nu_{x,L})$ for all $x\in\Lambda_L$ except those near the boundary, whose number divided by $\abs{\Lambda_L}$ tends to zero.
+\end{proof}
+
+\section{One draw for every strength}\label{sec:all}
+
+\subsection{A bad family}
+
+We prove Theorem~\ref{thm:all}. Let $\Omega=\{-1,1\}^J$ with the product topology and the law $\P$ of the fair signs. We write $\P_V$ for the law of the potential and $\E_V$ for the mean over it. For $\eps\in\Omega$ and $t,\lambda\in\R$ let $H(\eps,t,\lambda)=V+tT+\lambda(a\eps)*$. Since $V$ is bounded and the kernels are square summable, Lemma~\ref{lem:esa}, applied to the hopping alone, shows that these operators are essentially self-adjoint on $\fin$ for all $V$. Let $\nu$ be the spectral measure of $\delta_0$ and $f(\eps,t,\lambda)=\E_V\sum_E\nu(\{E\})^2$. By stationarity $f(\eps,t,\lambda)>0$ if and only if $H(\eps,t,\lambda)$ has an eigenvalue with positive probability. If $(\eps^{(i)},t_i,\lambda_i)\to(\eps,t,\lambda)$ as $i\to\infty$, then $a\eps^{(i)}\to a\eps$ in $\ell^2(\Z^d)$, and the operators converge on $\fin$ and hence in the strong resolvent sense. So for every $V$ the spectral measures of $\delta_0$ converge weakly. The function $\iota$ in the proof of Corollary~\ref{cor:meaning} is upper semicontinuous and at most $1$, and by Fatou's lemma $f$ is upper semicontinuous too.
+
+Suppose that the theorem is false. For $j\ge1$ the set
+\[
+ \mathcal K_j=\{(\eps,t,\lambda):\abs t\le j,\ 1/j\le\abs\lambda\le j,\ f(\eps,t,\lambda)\ge1/j\}
+\]
+is compact, and so is its projection to $\Omega$. The signs that do not have the property in Theorem~\ref{thm:all} form the union of these projections over all $j$. So for some $j$, which we fix, the projection has positive measure. On it we choose Borel functions $t(\eps)$ and $\lambda(\eps)$ with $(\eps,t(\eps),\lambda(\eps))\in\mathcal K_j$, for instance the smallest possible $\lambda$ and then the smallest possible $t$. We write $H_\eps=H(\eps,t(\eps),\lambda(\eps))$, $\gamma_\eps=1/\lambda(\eps)$ and $\sigma_\eps=t(\eps)/\lambda(\eps)$. Then $\abs{\gamma_\eps}\le j$, $\abs{\sigma_\eps}\le j^2$ and
+\begin{equation}\label{eq:scaled}
+ \gamma_\eps H_\eps=\gamma_\eps V+\sigma_\eps T+(a\eps)* .
+\end{equation}
+
+For each $\eps$ in the projection, Lemma~\ref{lem:good} with $\mathcal A=(-1,1)$ gives a set of energies of positive Lebesgue measure at which, with positive probability, $0$ is solvable and $\abs{c_0}<1$. Almost every energy is regular for $H_\eps$. By Fubini's theorem we can fix one energy $E$ and a subset $\Omega_0$ of the projection with positive measure such that for every $\eps\in\Omega_0$ the energy $E$ is regular for $H_\eps$ and belongs to the set just described. Since $V_x$ is independent of $\psi^x$ and $c_x$, and $\P_V(\abs{V_x-c}<\delta)\le\delta$ for all $c$, we find $M\ge1$, $\delta\in(0,\frac12)$, $p>0$ and a set $\mathcal E\subset\Omega_0$ of positive measure such that for $\eps\in\mathcal E$ the event
+\[
+ G_x:\quad x\text{ is solvable at }E\text{ for }H_\eps,\quad\norm{\psi^x}^2\le M,\quad\abs{c_x}\le1-\delta,\quad\abs{V_x-c_x}\ge\delta
+\]
+has probability at least $p$ with respect to $V$. This probability does not depend on $x$.
+
+\begin{lemma}\label{lem:cost}
+Let $h_\eps(x)=\E_V\bigl[\one_{G_0\cap G_x}\abs{\psi^0(x)}\bigr]$. There is a constant $C_1$ with $\sum_{x\ne0}h_\eps(x)\le C_1$ for all $\eps\in\mathcal E$.
+\end{lemma}
+
+\begin{proof}
+On $G_0\cap G_x$ let $\tau=\psi^0(x)$ and $\ro=\psi^x(0)$. Then $\abs\tau,\abs\ro\le\sqrt M$. The terms with $\abs\tau>1/(2\sqrt M)$ contribute at most $2\sqrt M\,\E_V\sum_x\psi^0(x)^2\one_{G_0}\le2M^{3/2}$. In all other terms $\abs{\tau\ro}\le\frac12$. By \eqref{eq:beta} the norms of $\beta_0$ and $\beta_x$ are then at most $B=2\sqrt M(1+\sqrt M)$, and $\abs{V_x-d_x}\ge\frac23\delta$. With \eqref{eq:t} we get $\abs\tau\le C_2\min(1,\abs b)$ for $C_2=\max(\sqrt M,3/(2\delta))$.
+
+Let $\mathcal R_x$ be the event that the pair $(0,x)$ and the site $x$ are solvable at $E$ with $\norm{\beta_0},\norm{\beta_x}\le B$, $\abs\ro\le\sqrt M$ and $\abs{c_x}\le1-\delta$. It does not depend on $V_x$. If $\mathcal R_x$ occurs, $b\ne0$ and $\abs{V_x-c_x}\le\min(\delta,\abs b)$, then $\abs{V_x-d_x}\le(1+\sqrt M)\abs b$ by \eqref{eq:dc}, and \eqref{eq:share} gives $s_x\ge c_*$ with $1/c_*=2B^2(1+(1+\sqrt M)^2)$. The interval of these $V_x$ lies in $[-1,1]$ and has probability $\min(\delta,\abs b)$. Hence
+\[
+ 1\ge\sum_{x\ne0}\E_Vs_x\ge c_*\delta\sum_{x\ne0}\E_V[\one_{\mathcal R_x}\min(1,\abs b)],
+\]
+and the lemma holds with $C_1=2M^{3/2}+C_2/(c_*\delta)$.
+\end{proof}
+
+\subsection{Two choices of signs}
+
+For two random choices of the $n$ signs on one of the sets $\Gamma_k$ defined below, with amplitudes of size $A$, a union bound over $O(n)$ grid points gives only $O(\sqrt{n\log n}\,A)$ for the norm of the convolution with their difference. The logarithm would spoil the comparison below, and we remove it with the entropy method of Beck \cite{Be} and Spencer \cite{Sp}. Since $Q$ is convex and does not contain $0$, we have $Q\cap(-Q)=\varnothing$. The sets $2^kQ$ lie in the disjoint shells $\{2^k<\abs y<2^{k+1}\}$, and the law of the even family $\eps$ does not depend on the choice of $J$. So we may assume that $J$ contains the sets $2^kQ\cap\Z^d$, $k\ge k_0$. For an integer $q\ge1$ let $\Gamma_k=2^kQ\cap q\Z^d$ and $n_k=\abs{\Gamma_k}$. If $\ell$ is the side of $Q$, then $n_k\ge(\ell2^k/(2q))^d$ for all large $k$. We write $\norm{D*}$ for the norm of the convolution with $D$ on $\ell^2(\Z^d)$. For finitely supported $D$ it is the maximum of $\abs{\sum_xD(x)e^{\iu x\cdot\vartheta}}$ over $\vartheta$, and this sum is called the symbol of $D*$.
+
+\begin{lemma}\label{lem:pair}
+There is a constant $C_3$ that depends only on $d$, $Q$ and $C$ and has the following property. Let $q\ge1$ and $p'>0$. Then for all $k$ with $n_kA_k\ge k^{-2}$ that are sufficiently large, depending on $q$, $p'$ and $j$, every measurable set $\mathcal E'\subset\mathcal E$ with $\P(\mathcal E')\ge p'$ contains two elements $\eps,\eps'$ that differ only on $\pm\Gamma_k$, such that $D=a\eps'-a\eps$ satisfies
+\begin{equation}\label{eq:pair}
+ \sup_x\abs{D(x)}\le2CA_k,\qquad\norm D_2^2\ge n_kA_k^2,\qquad\norm{D*}\le C_3\sqrt{n_k}\,A_k
+\end{equation}
+and $\abs{\gamma_{\eps'}-\gamma_\eps}\le A_k$, $\abs{\sigma_{\eps'}-\sigma_\eps}\le A_k$.
+\end{lemma}
+
+\begin{proof}
+Write $n=n_k$ and $A=A_k$. Fix the signs on $J\setminus\Gamma_k$ in such a way that at least $p'2^n$ of the strings $\eps\in\{-1,1\}^{\Gamma_k}$ lead to an element of $\mathcal E'$. The restriction of $a\eps$ to $\pm\Gamma_k$ depends only on the string and has the symbol
+\[
+ F_\eps(\vartheta)=2\sum_{x\in\Gamma_k}a(x)\eps_x\cos(x\cdot\vartheta).
+\]
+All $x\in\Gamma_k$ are multiples of $q$. So $F_\eps(\vartheta)=\tilde F_\eps(q\vartheta)$ with $\tilde F_\eps(\varphi)=2\sum_{x\in\Gamma_k}a(x)\eps_x\cos(q^{-1}x\cdot\varphi)$. This is a real trigonometric polynomial of degree at most $N=\lceil2^{k+1}/q\rceil$ in each variable. Let $P=7dN$ and consider the grid of the $P^d$ points $\varphi\in(2\pi/P)\Z^d$ modulo $2\pi\Z^d$. By Bernstein's inequality each partial derivative of a polynomial of this degree is at most $N$ times its supremum. Every point has a grid point within distance $\pi/P$ in each coordinate, and $d\,N\pi/P\le\frac12$. So the supremum of the modulus of the polynomial is at most twice its maximum on the grid. Moreover $P^d\le C_4n$ for large $k$, where $C_4$ depends only on $d$ and $Q$ and not on $q$. The frequencies $\pm x/q$, $x\in\Gamma_k$, are distinct modulo $P$, since they are distinct points of $[-N,N]^d$ and $2N<P$. So the exponentials are orthogonal on the grid, and the mean of $\tilde F_\eps^2$ over the grid is $2\sum_{x\in\Gamma_k}a(x)^2\le2C^2nA^2$.
+
+Let $\alpha>0$ and round the numbers $\tilde F_\eps(\varphi)/(\alpha\sqrt nA)$ at the grid points to the nearest integers. A number $\zeta$ with $\abs\zeta<\frac12$ is rounded to $0$, and any other to an integer of modulus at most $\abs\zeta+\frac12\le4\zeta^2$. So we obtain a list of $P^d$ integers with $\sum\abs{m_\varphi}\le\rho n$, where $\rho=8C^2C_4/\alpha^2$. There are at most $2^l\binom{P^d+l}l$ integer lists of this length with $\sum\abs{m_\varphi}\le l$, because there are $\binom{P^d+l}l$ lists of absolute values and at most $l$ entries need a sign. We fix $\alpha$, depending only on $C$ and $C_4$, so large that for $l=\lfloor\rho n\rfloor$ this number is at most $2^{n/8}$. We also divide the rectangle $[-j,j]\times[-j^2,j^2]$, which contains all pairs $(\gamma_\eps,\sigma_\eps)$, into squares of side at most $A$. Their number is at most $4j^3(1+1/A)^2\le4j^3(1+nk^2)^2$, and this is less than $2^{n/16}$ for large $k$.
+
+At least one class of strings with the same rounded list and the same small square therefore has at least $p'2^{n-n/8-n/16}>2^{3n/4}$ elements for large $k$. A Hamming ball of radius $n/8$ in $\{-1,1\}^{\Gamma_k}$ has fewer than $2^{3n/4}$ elements, because the binary entropy of $\frac18$ is less than $0.55$. Hence the class contains two strings that differ in more than $n/8$ places. In each of these places $\abs{D(x)}=2a(x)\in[2A,2CA]$, and the same holds at $-x$. This gives $\norm D_2^2\ge2\cdot\frac n8\cdot4A^2=nA^2$. On the grid $\abs{\tilde F_{\eps'}-\tilde F_\eps}$ is at most $\alpha\sqrt nA$, and so $\norm{D*}=\sup\abs{\tilde F_{\eps'}-\tilde F_\eps}\le2\alpha\sqrt nA$.
+\end{proof}
+
+\subsection{Comparison}
+
+For $\eps\in\mathcal E$ the function $V\mapsto\one_{G_0}\psi^0$ is an element of the separable space $L^2(\P_V;\ell^2(\Z^d))$, and the functions that depend on finitely many $V_y$ and whose values are supported in a finite set, which may depend on the function, are dense there. The constant $C_3$ does not depend on $q$. So we may choose $\eta$ first and $q$ afterwards. Let $\eta\in(0,\frac p2)$ be so small that with $\eta_1=(1+2\sqrt M)\eta$
+\begin{equation}\label{eq:eta}
+ C_3^2\,\eta_1(2\sqrt M+\eta)\le\tfrac18p^2 .
+\end{equation}
+There are functions $\Phi$ and $g$ of finitely many $V_y$, the values of $\Phi$ being supported in a finite set, and a subset $\mathcal E_0\subset\mathcal E$ of positive measure such that
+\[
+ \norm{\one_{G_0}\psi^0-\Phi}_{L^2}\le\eta,\qquad\norm{\one_{G_0}-g}_{L^2}\le\eta\qquad\text{for all }\eps\in\mathcal E_0 .
+\]
+Let $u=\E_V\Phi$. Then $u(0)\ge\E_V[\one_{G_0}\psi^0(0)]-\eta\ge p-\eta\ge\frac p2$. Now fix $q$ larger than the diameter of the support of $u$.
+
+Since $n_k$ is of order $2^{kd}$ for fixed $q$, the sum of $n_kA_k$ over all $k$ is infinite by \eqref{eq:thick}, and so is the sum over those $k$ with $n_kA_k\ge k^{-2}$. On the other hand Lemma~\ref{lem:cost} gives
+\[
+ \sum_k\int_{\mathcal E_0}\sum_{x\in\pm\Gamma_k}h_\eps(x)\,d\P(\eps)\le C_1 .
+\]
+Hence there is a sequence of such $k$ along which the integrals are $o(n_kA_k)$. For these $k$ Markov's inequality gives sets $\mathcal E_k'\subset\mathcal E_0$ with $\P(\mathcal E_k')\ge\frac12\P(\mathcal E_0)$ and
+\begin{equation}\label{eq:smallcost}
+ \sup_{\eps\in\mathcal E_k'}\sum_{x\in\pm\Gamma_k}h_\eps(x)=o(n_kA_k).
+\end{equation}
+For large $k$ in this sequence let $\eps,\eps'\in\mathcal E_k'$ be as in Lemma~\ref{lem:pair} with $\mathcal E'=\mathcal E_k'$ and $p'=\frac12\P(\mathcal E_0)$. We use the same potential $V$ for both, write $H=H_\eps$, $H'=H_{\eps'}$ and mark the quantities that belong to $\eps'$ by primes. Let
+\[
+ U_x=\one_{G_x\cap G_x'}\psi^x,\qquad U_0'=\one_{G_0\cap G_0'}\psi'^0,\qquad I_k=\sum_{x\in\pm\Gamma_k}D(x)\,\E_V\ip{U_0'}{D*U_x} .
+\]
+The sum $I_k$ pairs the solutions for the two choices of signs with the difference $D*$ of the random parts in \eqref{eq:scaled}. The overlap of the solutions gives a lower bound for $I_k$, and the equations \eqref{eq:one} together with \eqref{eq:smallcost} give an upper bound that contradicts it.
+
+\emph{A norm estimate.} The operators $(W_xY)(V)=S_xY(\theta_xV)$ form a unitary representation of $\Z^d$ on $L^2(\P_V;\ell^2(\Z^d))$. By the spectral theorem for commuting unitary operators the norm of $\sum_xD(x)W_x$ is at most $\sup_\vartheta\abs{\sum_xD(x)e^{\iu x\cdot\vartheta}}=\norm{D*}$. So for $Y_0\in L^2(\P_V;\ell^2(\Z^d))$ and $Y_x=W_xY_0$
+\begin{equation}\label{eq:field}
+ \Bigl\|\sum_xD(x)Y_x\Bigr\|_{L^2}\le\norm{D*}\,\norm{Y_0}_{L^2} .
+\end{equation}
+We have $U_x=W_xU_0$, because the same potential is used for both choices of signs. So \eqref{eq:field} applies to $Y_x=U_x$, and below we also use it for $Y_x=U_x-W_x\Phi$.
+
+\emph{Lower bound.} Because of $\abs{\one_{G_0}-\one_{G_0\cap G_0'}}\le\abs{\one_{G_0}-\one_{G_0'}}$ we have
+\[
+ \norm{U_0-\Phi}_{L^2}\le\eta+\sqrt M\,\norm{\one_{G_0}-\one_{G_0'}}_{L^2}\le\eta_1 ,
+\]
+and the same for $U_0'$. Let $\Phi_x=W_x\Phi$. We have $I_k=\E_V\ip{U_0'}{D*\sum_xD(x)U_x}$. If we replace $U_0'$ by $\Phi$ and $U_x$ by $\Phi_x$, the error is by \eqref{eq:field} at most $\norm{D*}^2\eta_1(2\sqrt M+\eta)\le\frac18p^2n_kA_k^2$. For large $k$ and each $x\in\pm\Gamma_k$ the functions $\Phi$ and $\Phi_x$ depend on disjoint sets of sites and are independent. So the sum after the replacement is
+\[
+ \sum_xD(x)\ip u{D*S_xu}=\ip u{D*(D*u)}=\norm{D*u}^2=\norm D_2^2\norm u^2\ge\tfrac14p^2n_kA_k^2 ,
+\]
+since the translates $S_xu$ with $x\in q\Z^d$ have disjoint supports. Hence $I_k\ge\frac18p^2n_kA_k^2$.
+
+\emph{Upper bound.} By \eqref{eq:scaled}
+\[
+ D*=\gamma_{\eps'}(H'-E)-\gamma_\eps(H-E)-(\gamma_{\eps'}-\gamma_\eps)(V-E)-(\sigma_{\eps'}-\sigma_\eps)T .
+\]
+The domains of $H$ and $H'$ are equal, since $V$, $T$ and $D*$ are bounded. On $G_0\cap G_0'\cap G_x\cap G_x'$ the equations \eqref{eq:one} give
+\begin{align*}
+ \bigl|\ip{\psi'^0}{(\gamma_{\eps'}(H'-E)-\gamma_\eps(H-E))\psi^x}\bigr|&=\bigl|\gamma_{\eps'}(V_0-c_0')\psi^x(0)-\gamma_\eps(V_x-c_x)\psi'^0(x)\bigr|\\
+ &\le2j\bigl(\abs{\psi^x(0)}+\abs{\psi'^0(x)}\bigr).
+\end{align*}
+By stationarity the mean over $V$ is at most $2j(h_\eps(-x)+h_{\eps'}(x))$, and with \eqref{eq:pair} and \eqref{eq:smallcost} these terms contribute at most $2CA_k\cdot2j\cdot o(n_kA_k)=o(n_kA_k^2)$ to $I_k$. By \eqref{eq:field} the two remaining terms contribute at most
+\[
+ A_k(1+\abs E+\norm T)\,\sqrt M\,\norm{D*}\sqrt M\le C_3M(1+\abs E+\norm T)\sqrt{n_k}\,A_k^2=o(n_kA_k^2).
+\]
+So $I_k=o(n_kA_k^2)$ along our sequence. This contradicts the lower bound and proves Theorem~\ref{thm:all}.\qed
+
+\medskip
+
+\begin{proof}[Proof of Corollary~\ref{cor:border}]
+For $d/2<r\le d$ the function $a(n)=\abs n^{-r}$ satisfies \eqref{eq:thick} with $A_k$ of order $2^{-kr}$, and $2^{kd}A_k$ does not tend to zero. For $r>d$ the matrix elements of all these kernels are bounded by $\abs{x-y}^{-r}$, and \cite[Theorem 1.1]{JS} applies.
+\end{proof}
+
+Theorem~\ref{thm:all} also covers the kernels \eqref{eq:perturbed}. For $a(n)=\abs{\Kd(n)}/\log(2+\abs n)$ choose a cube $Q$ away from the cone on which $\Kd$ vanishes. Then $A_k$ is of order $2^{-3k}/k$ and $\sum1/k=\infty$. The operator $T=\Kd*$ is bounded (Lemma~\ref{lem:symbol}), and the signs of $\Kd(n)$ can be absorbed in the $\eps_n$. We apply the theorem with $t=\lambda$ and with $\lambda\kappa$ in place of $\lambda$. So for uniformly distributed site energies almost every choice of the $\eps_n$ has the property that for all $\lambda,\kappa\ne0$ the operator with the kernel \eqref{eq:perturbed} has almost surely no eigenvalue.
+
+
+\section{The dipole law}\label{sec:dipole}
+
+In this section $d=3$, $T=\Kd*$, $\lambda\ne0$ is fixed, $H=V+\lambda T$ and $V_x$ is uniform on $[-1,1]$. We shall see that $T$ is bounded. So the spectra of $H$ and of all $H^F$ are contained in $[-\Lambda,\Lambda]$ with $\Lambda=1+\abs\lambda\norm T$. We write $C$ for constants that depend neither on $x$ nor on the potential. They may depend on $\lambda$ unless we say otherwise.
+
+\subsection{From the distance to the size}\label{sec:dynamics}
+
+Let $\nu_0$ be the spectral measure of $\delta_0$ for $H$. An open interval $I$ meets the spectrum of $H$ with positive probability if and only if $\E\nu_0(I)>0$, by stationarity. We shall prove the following.
+
+\begin{proposition}\label{prop:entropy}
+Let $I$ be an open interval with $\E\nu_0(I)>0$. If $H$ has almost surely only pure point spectrum in $I$, then
+\begin{equation}\label{eq:entropy}
+ \E\sum_{e\in I}\nu_0(\{e\})\log\frac1{\nu_0(\{e\})}=\infty .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:size} from Proposition~\ref{prop:entropy}]
+All eigenvalues of $H$ are almost surely simple. Indeed, if an eigenvalue $e$ is not simple and some eigenvector is different from zero at $x$, another one vanishes at $x$. Then $e$ belongs to the countable set of eigenvalues of $H^{\{x\}}$ and $V_x=c_x(e)$. Both the set and the function $c_x$ are independent of $V_x$, and so this has probability zero. Hence $\nu_0(\{e\})=p_e(0)$ with $p_e(x)=\abs{\psi_e(x)}^2$. Since $\sum_xp_e(x)=1$, stationarity shows that the left-hand side of \eqref{eq:entropy} is
+\[
+ \sum_x\E\sum_{e\in I}p_e(0)p_e(x)\log\frac1{p_e(0)}=\sum_x\E\sum_{e\in I}p_e(-x)p_e(0)\log\frac1{p_e(-x)}=\E\sum_{e\in I}p_e(0)\,S(\psi_e).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dipole} from Theorem~\ref{thm:size}]
+Let $q_s(x)=\abs{\ip{\delta_x}{e^{-\iu sH}\delta_0}}^2$ and suppose that there are $t_i\to\infty$ and $B<\infty$ with
+\[
+ \frac1{t_i}\int_0^{t_i}\E\sum_x\log(1+\abs x)\,q_s(x)\,ds\le B .
+\]
+Let $P_c$ be the projection onto the continuous subspace of $H$ and $u_s=e^{-\iu sH}P_c\delta_0$, $u_s'=e^{-\iu sH}(1-P_c)\delta_0$. By the theorem of Ruelle, Amrein, Georgescu and Enss the time average of $\sum_{\abs x\le\ro}\abs{u_s(x)}^2$ tends to zero for every $\ro$. Since $u_s$ and $u_s'$ are orthogonal, their inner product over $\abs x>\ro$ is the negative of the one over $\abs x\le\ro$, and its time average tends to zero too. So the lower limit of the time averages of $\sum_{\abs x>\ro}q_s(x)$ is at least $\norm{P_c\delta_0}^2$. Since $\log(1+\abs x)\ge\log(1+\ro)$ for $\abs x>\ro$, Fatou's lemma along the sequence $t_i$ gives $\E\norm{P_c\delta_0}^2\le B/\log(1+\ro)$ for all $\ro>0$. Hence $P_c\delta_0=0$ almost surely, and by stationarity $H$ has almost surely only pure point spectrum. By Wiener's theorem the time averages of $q_s(x)$ converge to $\sum_ep_e(0)p_e(x)$, and Fatou's lemma yields
+\[
+ \E\sum_ep_e(0)\sum_x\log(1+\abs x)\,p_e(x)\le B .
+\]
+Let $\pi(x)=c(1+\abs x)^{-4}$ with $\sum_x\pi(x)=1$. For every probability $p$ on $\Z^3$ Jensen's inequality gives $\sum p\log(1/p)\le\sum p\log(1/\pi)=\log(1/c)+4\sum_xp(x)\log(1+\abs x)$. So $\E\sum_ep_e(0)S(\psi_e)\le\log(1/c)+4B$. This contradicts Theorem~\ref{thm:size} for $I=\R$.
+\end{proof}
+
+At a fixed time $s$ the mean in \eqref{eq:log} is at most $C\abs{\lambda s}$ with an absolute constant $C$. To see this let $\ell(x)=\log(1+\abs x)$. The commutator of $T$ with the multiplication by $\ell$, or by $\min(\ell,m)$ with $m>0$, has a kernel that is bounded by $2\abs{\ell(x)-\ell(y)}\abs{x-y}^{-3}$. We apply Schur's test with the weight $(1+\abs x)^{-3/2}$. If $1+\abs y$ lies between half and twice $1+\abs x$, then $\abs{\ell(x)-\ell(y)}\le2\abs{x-y}/(1+\abs x)$, and the sum over these $y$ is bounded. The other dyadic shells of $y$ contribute a convergent series. So the norm of the commutator is at most $C$, and $\norm{\ell e^{-\iu sH}\delta_0}$ grows at most at the rate $C\abs\lambda$.
+
+The rest of this section proves Proposition~\ref{prop:entropy}. We assume that the mean in \eqref{eq:entropy} is finite and follow the function $\log(\abs x^3\abs{G_z(0,x)})$, where $G_z=(H-z)^{-1}$, along a random path in the upper half-plane. The path starts at a point high above the real axis, where the function is bounded from below with positive probability (Lemma~\ref{lem:complex} and Section~\ref{sec:far}). With a probability that does not tend to zero the path ends at a real energy at which the two sites $0$ and $x$ can be resonant, and there the count of resonances bounds the function from above (Lemma~\ref{lem:axis}). The other paths are stopped before they reach the axis, and the finite mean in \eqref{eq:entropy} bounds what they contribute (Lemma~\ref{lem:exit}).
+
+\subsection{Complex energies}
+
+Let $\phi$ be a real smooth function with support in $(\frac12,2)$ and $\sum_{j\in\Z}\phi(2^{-j}r)=1$ for all $r>0$. The function $\chi(y)=\phi(\abs y)(\abs y^2-3y_3^2)\abs y^{-5}$ on $\R^3$ is smooth and even, vanishes unless $\frac12<\abs y<2$, and has integral zero. With $K_j(n)=2^{-3j}\chi(2^{-j}n)$ we have $\Kd=\sum_{j\ge0}K_j$. Let $T_j=K_j*$ and $T^{(N)}=\sum_{0\le j\le N}T_j$.
+
+\begin{lemma}\label{lem:symbol}
+There is $c_T$ with $\norm{T^{(N)}}\le c_T$ for all $N$. The operator $T$ is bounded with $\norm T\le c_T$, and $T^{(N)}\to T$ strongly.
+\end{lemma}
+
+\begin{proof}
+By Poisson's summation formula the symbol of $T_j$ at $k\in\R^3$ is $\sum_{g\in2\pi\Z^3}\hat\chi(2^j(k+g))$. Since $\hat\chi$ is a Schwartz function with $\hat\chi(0)=0$, the term with $g=0$ vanishes at $k=0$ and is at most $C\min(2^j\abs k,(2^j\abs k)^{-1})$ in modulus for $k\ne0$. If all coordinates of $k$ lie in $[-\pi,\pi]$, the other terms add up to at most $C2^{-j}$. The sum over $j$ of these bounds is bounded, uniformly in $k$. The kernel of $T^{(N)}$ equals $\Kd(n)$ for $\abs n\le2^N$ and is bounded by a constant times $\abs{\Kd(n)}$. Hence $T^{(N)}u\to Tu$ for finitely supported $u$, and with the uniform bound this gives the other claims.
+\end{proof}
+
+\begin{lemma}\label{lem:decay}
+There is an absolute constant $C$ with the following property. Let $W$ be a diagonal matrix with independent identically distributed bounded complex entries, $w\in\C$ and $g>0$. Suppose that $W$, $W+wT$ and all $W+wT^{(N)}$, $N\ge0$, are almost surely invertible and that the norms of the inverses are at most $g$. Then for all $x\ne0$
+\[
+ \E\bigl|(W+wT)^{-1}(0,x)\bigr|\le C\abs w\,g^2(1+g\abs w)^3\abs x^{-3} .
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $w\ne0$. Let $R_{-1}=W^{-1}$ and $R_N=(W+wT^{(N)})^{-1}$. By Lemma~\ref{lem:symbol} $R_N\to(W+wT)^{-1}$ strongly. Since $R_{-1}(0,x)=0$, the resolvent identity gives
+\begin{equation}\label{eq:telescope}
+ (W+wT)^{-1}(0,x)=-w\sum_{N\ge0}(R_{N-1}T_NR_N)(0,x) .
+\end{equation}
+
+For $\alpha\in\mathbb C^3$ and a matrix $A$ let $A_\alpha$ be the matrix with the entries $e^{\alpha\cdot(y-y')}A(y,y')$. The numbers $\sum_n\abs{K_j(n)}$ are bounded and $K_j(n)=0$ for $\abs n\ge2^{j+1}$. Since $\abs{e^{\alpha\cdot n}-1}\le\abs\alpha\abs ne^{\abs\alpha\abs n}$, we can choose $c_T$ in Lemma~\ref{lem:symbol} so large that $\norm{T^{(N)}_\alpha-T^{(N)}}\le c_T2^N\abs\alpha$ whenever $2^N\abs\alpha\le1$. Let $\delta=\min(1,1/(2c_Tg\abs w))$. If $\abs\alpha\le\delta2^{-N}$, then $W+wT^{(N)}_\alpha$ is invertible, and its inverse has norm at most $2g$. This inverse is the matrix $(R_N)_\alpha$. For imaginary $\alpha$ this is clear, because $A_\alpha$ is then unitarily equivalent to $A$, and it follows for all these $\alpha$, since the entries of both matrices are analytic in $\alpha$. Real $\alpha$ give $\abs{R_N(y,y')}\le2g\exp(-\delta2^{-N}\abs{y-y'})$.
+
+Fix $N\ge0$ and let $\alpha=-\frac12\delta2^{-N}x/\abs x$. The matrices $A=(R_{N-1})_\alpha$ (which is $W^{-1}$ for $N=0$) and $A'=(R_N)_\alpha$ have norm at most $2g$, their entries decay exponentially with the distance from the diagonal, and their laws are invariant under shifts. We have $e^{\alpha\cdot n}K_N(n)=2^{-3N}\chi_\alpha(2^{-N}n)$ with $\chi_\alpha(y)=e^{2^N\alpha\cdot y}\chi(y)$ and $\abs{2^N\alpha}\le\frac12$. By Fourier's inversion formula there is a function $f_N$ with $e^{\alpha\cdot n}K_N(n)=\int_{\R^3}f_N(k)e^{\iu k\cdot n}dk$ and $\int\abs{f_N(k)}dk\le C2^{-3N}$. Therefore
+\[
+ e^{\delta2^{-N}\abs x/2}(R_{N-1}T_NR_N)(0,x)=\int f_N(k)\Bigl(\sum_yA(0,y)e^{\iu k\cdot y}\Bigr)\Bigl(\sum_{y'}e^{-\iu k\cdot y'}A'(y',x)\Bigr)dk .
+\]
+By stationarity the mean of $\abs{\sum_yA(y',y)e^{\iu k\cdot y}}^2$ does not depend on $y'$. Its average over the points $y'$ of a large cube is at most $\norm A^2$, up to an error that vanishes as the cube grows, because the plane wave can be cut off outside a slightly larger cube. So this mean is at most $4g^2$, and the same holds for the columns of $A'$. By the Cauchy--Schwarz inequality
+\[
+ \E\bigl|(R_{N-1}T_NR_N)(0,x)\bigr|\le C2^{-3N}g^2\exp(-\delta2^{-N}\abs x/2).
+\]
+The sum over $N\ge0$ is at most $Cg^2(\delta\abs x)^{-3}$, and $1/\delta\le C(1+g\abs w)$.
+\end{proof}
+
+For $z$ in the upper half-plane $\Half$ let $X_x(z)=\abs x^3\abs{G_z(0,x)}$.
+
+\begin{lemma}\label{lem:complex}
+(a) Let $\ro\ge1$ and $B_x=\sup\{\min(1,\Im z)^7X_x(z):\abs{\Re z}\le\ro,\ 0<\Im z\le\ro\}$. Then $\E B_x\le C_\ro$ for all $x\ne0$.
+
+(b) Let $g_y=(V_y-\iu\eta)^{-1}$. For all $\eta\ge4c_T\abs\lambda$ and all $x\ne0$ we have $\E\,\abs x^3\abs{G_{\iu\eta}(0,x)+\lambda\Kd(x)g_0g_x}\le C\lambda^2\eta^{-3}$, where $C$ does not depend on $\lambda$, $\eta$ or $x$.
+\end{lemma}
+
+\begin{proof}
+(a) We apply Lemma~\ref{lem:decay} with $W=V-z$, $w=\lambda$ and $g=1/\Im z$. For $\Im z\le2\ro$ it gives $\E X_x(z)\le C_\ro\min(1,\Im z)^{-5}$. Let $0<h\le\ro$. Since $X_x$ is subharmonic, its supremum over $\{\abs{\Re z}\le\ro,\ h/2<\Im z\le h\}$ is at most $Ch^{-2}$ times its integral over $\{\abs{\Re z}\le2\ro,\ 3h/8<\Im z<9h/8\}$. The mean of this product is at most $C_\ro h^{-1}\min(1,h)^{-5}$. For $\Im z\le h$ we have $\min(1,\Im z)\le\min(1,h)$. So the supremum of $\min(1,\Im z)^7X_x(z)$ over the first of these sets has a mean of at most $C_\ro h^{-1}\min(1,h)^2$, and the sum of these numbers over $h=\ro,\ro/2,\ro/4,\dots$ is finite.
+
+(b) For complex $w$ with $\abs w\le w_0=\eta/(2c_T)$ the norms of $wT(V-\iu\eta)^{-1}$ and $wT^{(N)}(V-\iu\eta)^{-1}$ are at most $\frac12$. So Lemma~\ref{lem:decay} applies to $W=V-\iu\eta$ with $g=2/\eta$, and the entry $G^w(0,x)$ of $(V+wT-\iu\eta)^{-1}$ satisfies $\E\abs{G^w(0,x)}\le C\abs w\eta^{-2}\abs x^{-3}$. Expanding twice we see that $G^w(0,x)=-w\Kd(x)g_0g_x+w^2f(w)$ with a function $f$ that is analytic for $\abs w\le w_0$. On the circle $\abs w=w_0$ we get $\E\abs{f(w)}\le Cw_0^{-1}\eta^{-2}\abs x^{-3}\le C\eta^{-3}\abs x^{-3}$. Since $\abs f$ is subharmonic, the same bound with a larger constant holds for $\abs w\le w_0/2$, in particular for $w=\lambda$.
+\end{proof}
+
+\subsection{Boundary values}
+
+For $z\in\Half$ in place of $E$ we allow complex solutions. Every site is then solvable with a unique solution, and with the bilinear pairing $\ip uv=\sum_xu(x)v(x)$ the formulas on one site in Section~\ref{sec:sites} remain valid. Let $\psi_z^x$ and $C_x(z)$ be the solution and the number $c_x$. Then $G_z(y,x)=\psi_z^x(y)/(V_x-C_x(z))$. If $\omega_x$ is $\lambda^2$ times the spectral measure of the vector $(\Kd(y-x))_{y\ne x}$ for $H^{\{x\}}$, we have
+\begin{equation}\label{eq:CA}
+ C_x(z)=z+\int\frac{d\omega_x(s)}{s-z},\qquad A_x(z):=\sum_y\abs{\psi_z^x(y)}^2=1+\int\frac{d\omega_x(s)}{\abs{s-z}^2}=\frac{\Im C_x(z)}{\Im z}.
+\end{equation}
+The quantities in \eqref{eq:CA} do not depend on $V_x$. The function $C_x$ maps $\Half$ into itself and has for almost every $E\in\R$ a boundary value $C_x(E)=\lim_{h\downarrow0}C_x(E+\iu h)$. For real $E$ we put $A_x(E)=1+\int(s-E)^{-2}d\omega_x(s)\in[1,\infty]$. If $A_x(E)<\infty$, then $x$ is solvable at $E$ with $c_x=C_x(E)$, and if $E$ is not an eigenvalue of $H^{\{x\}}$, then also $\norm{\psi^x}^2=A_x(E)$.
+
+For $z\in\Half$ let $P_z(dE)=\pi^{-1}\Im z\,\abs{E-z}^{-2}dE$. If $u$ is a bounded harmonic function on $\Half$ with boundary values $u(E)$, then $u(z)=\int u\,dP_z$. Moreover $\pi P_z((a,b))$ is the angle under which the interval $(a,b)$ is seen from $z$, and computing the area of the triangle with the corners $a$, $b$ and $z$ in two ways we find
+\begin{equation}\label{eq:triangle}
+ (b-a)\Im z=\abs{z-a}\,\abs{z-b}\,\sin\bigl(\pi P_z((a,b))\bigr).
+\end{equation}
+
+From now on $I$ is as in Proposition~\ref{prop:entropy}. Since the spectrum is bounded, we may assume that $I=(a_1,a_2)$ is bounded.
+
+\begin{lemma}\label{lem:boundary}
+Suppose that $H$ has almost surely only pure point spectrum in $I$. Then almost surely, for every $x$, the number $C_x(E)$ is real for almost every $E\in I$, and $A_x(E)<\infty$ for almost every $E\in I$ with $\abs{C_x(E)}\le1$. The left-hand side of \eqref{eq:entropy} is $\frac12\mathcal L$ with
+\[
+ \mathcal L=\int_I\E\bigl[\one_{\{\abs{C_0(E)}\le1\}}\log A_0(E)\bigr]dE ,
+\]
+and for all Borel sets $B\subset[-1,1]$ and $I'\subset I$
+\begin{equation}\label{eq:average}
+ \int_{I'}\P(C_0(E)\in B)\,dE=2\,\E\bigl[\one_{\{V_0\in B\}}\nu_0(I')\bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It suffices to consider $x=0$. Fix $V_y$ for $y\ne0$, and let $\nu^v$ be the spectral measure of $\delta_0$ if $V_0=v$. Its Stieltjes transform is $1/(v-C_0(z))$. For almost every choice of the $V_y$ the measure $\nu^v$ is pure point in $I$ for almost every $v\in[-1,1]$. Then $\Im(v-C_0(E))^{-1}=0$ for almost every $E\in I$, and $C_0(E)$ is real. If $\phi$ is continuous with compact support, then $\pi^{-1}\int\phi(v)\Im(v-C_0(z))^{-1}dv=\int\phi\,dP_{C_0(z)}$. This is the Poisson integral of the measure $\int\phi(v)\nu^vdv$. It is bounded, and it tends to $\phi(C_0(E))$ as $z=E+\iu h\to E$ for almost every $E\in I$. So the measure is absolutely continuous and has the density $\phi(C_0(E))$ on $I$. By approximation we get for all Borel sets $B\subset[-1,1]$ and all Borel functions $f\ge0$ on $I$
+\begin{equation}\label{eq:averagef}
+ \int_B\int_If(E)\,\nu^v(dE)\,dv=\int_I\one_{\{C_0(E)\in B\}}f(E)\,dE ,
+\end{equation}
+and \eqref{eq:average} follows. Let $E$ be an atom of $\nu^v$. The projection of $\delta_0$ onto the eigenspace, divided by its value $\nu^v(\{E\})$ at $0$, is an eigenvector with the value $1$ at $0$. Its squared norm $1/\nu^v(\{E\})$ is the smallest possible one for such eigenvectors. Their restrictions to $\Z^3\setminus\{0\}$ are the solutions of $(H^{\{0\}}-E)u=-\lambda\Kd|_{\Z^3\setminus\{0\}}$, and the smallest solution has the squared norm $A_0(E)-1$. So $\nu^v(\{E\})=1/A_0(E)$ at every atom. The second claim follows from \eqref{eq:averagef} for the indicator function of $\{A_0=\infty\}$, which does not depend on $v$, and the third one for $f=\log A_0$.
+\end{proof}
+
+\subsection{Real energies}
+
+We fix $\sigma\in(0,1)$ such that $p(E)=\one_I(E)\,\P(\abs{C_0(E)}\le\sigma)$ has a positive integral. This is possible, since $\int_I\P(\abs{C_0(E)}<1)\,dE=2\,\E\nu_0(I)>0$ by \eqref{eq:average}. For $x\ne0$ let
+\[
+ \mathcal I_x=\{E\in I:\abs{C_0(E)}\le\sigma,\ \abs{C_x(E)}\le\sigma\}.
+\]
+
+\begin{lemma}\label{lem:axis}
+Let $E$ be regular. We discard the null event that $E$ is an eigenvalue of some $H^F$. Let $\mathcal H_x$ be the event that $x$ is solvable at $E$ with $\abs{c_x}\le\sigma$ and that $(H^{\{x\}}-E)u=\delta_0$ has a solution $u$. On $\mathcal H_x$ put $a_x=\norm{\psi^x}^2$ and
+\[
+ D_x(E)=\min\Bigl(\frac1{a_x},\frac{\abs{\psi^x(0)}}{\norm u\sqrt{a_x}}\Bigr)=\frac{\abs{\psi^x(0)}}{\max\bigl(\abs{\psi^x(0)}a_x,\norm u\sqrt{a_x}\bigr)} .
+\]
+
+(a) $\sum_{x\ne0}\E[\one_{\mathcal H_x}D_x(E)]\le4/(1-\sigma)$.
+
+(b) Suppose that $0$ and $x$ are solvable at $E$ with $\abs{c_0},\abs{c_x}\le\sigma$ and that $V_0\ne c_0$, $V_x\ne c_x$. Then $\mathcal H_x$ occurs, the limit $G_E(0,x)$ of $G_{E+\iu h}(0,x)$ as $h\downarrow0$ exists, and $\abs{G_E(0,x)}\le D_x(E)Q_x(E)$ with
+\[
+ Q_x(E)=\frac{2\,\norm{\psi^0}\,\norm{\psi^x}^3}{\abs{V_0-c_0}\,\abs{V_x-c_x}} .
+\]
+\end{lemma}
+
+\begin{proof}
+(a) The solution $u$ is unique, and $u$, $\psi^x$, $c_x$ and $D_x$ do not depend on $V_x$. We put $u(x)=0$. On $\mathcal H_x$ let $V_x\ne c_x$ and $\zeta=\psi^x(0)/(V_x-c_x)$. We have $(H-E)u=\delta_0+\zeta'\delta_x$ with some number $\zeta'$. Since $u(x)=0$, symmetry gives $0=\ip u{(H-E)\psi^x}=\ip{(H-E)u}{\psi^x}=\psi^x(0)+\zeta'$, and so $\zeta'=-\psi^x(0)$. Hence $\varphi=u+\zeta\psi^x$ solves $(H-E)\varphi=\delta_0$. This equation has at most one solution $\varphi$, and it does not depend on $x$. In this proof let $s_x=\varphi(x)^2/\norm\varphi^2$, and $s_x=0$ if there is no solution. Then $\sum_xs_x\le1$. We have $\varphi(x)=\zeta$ and $\norm\varphi^2\le2\norm u^2+2\zeta^2a_x$. If $\abs{V_x-c_x}\le h=\abs{\psi^x(0)}\sqrt{a_x}/\norm u$, then $\norm u^2\le\zeta^2a_x$ and $s_x\ge1/(4a_x)$. For $0\le t\le1-\sigma$ the interval $[c_x-t,c_x+t]$ lies in $[-1,1]$ and has probability $t$. So given all other site energies the event $\abs{V_x-c_x}\le h$ has probability at least $\min(h,1-\sigma)\ge(1-\sigma)\min(h,1)$. Therefore $\E s_x\ge\frac14(1-\sigma)\E[\one_{\mathcal H_x}D_x(E)]$, and the claim follows by summation.
+
+(b) Now $\varphi=\psi^0/(V_0-c_0)$ solves $(H-E)\varphi=\delta_0$, and $u=\varphi-\varphi(x)\psi^x$ vanishes at $x$ and solves $(H^{\{x\}}-E)u=\delta_0$. So $\mathcal H_x$ occurs and $\varphi(x)=\psi^x(0)/(V_x-c_x)$ as before. Since $E$ is not an eigenvalue, $(H-E-\iu h)^{-1}\delta_0=(H-E-\iu h)^{-1}(H-E)\varphi$ tends to $\varphi$, and $G_E(0,x)=\varphi(x)$. Furthermore $\norm u\le\norm\varphi+\abs{\varphi(x)}\sqrt{a_x}\le2\sqrt{a_x}\norm\varphi$ and $\abs{\psi^x(0)}\le\sqrt{a_x}$. With $\abs{V_0-c_0}\le2$ the definition of $D_x$ gives
+\[
+ \abs{\psi^x(0)}\le D_x(E)\max\bigl(\abs{\psi^x(0)}a_x,\norm u\sqrt{a_x}\bigr)\le D_x(E)\,\frac{2\norm{\psi^0}\,a_x^{3/2}}{\abs{V_0-c_0}} .\qedhere
+\]
+\end{proof}
+
+\subsection{A point far from the real axis}\label{sec:far}
+
+Suppose that $H$ has almost surely only pure point spectrum in $I$ and that $\mathcal L<\infty$. We shall derive a contradiction. Let $v_x(z)=P_z(\mathcal I_x)$. This is a harmonic function of $z\in\Half$ with the boundary values $\one_{\mathcal I_x}$. Let $m_2=\int p(E)^2dE>0$. By \eqref{eq:average} $p=0$ almost everywhere outside $[-\Lambda,\Lambda]$ and $m_2\le\int p\,dE\le2$. For $\eta\ge\max(\Lambda,4c_T\abs\lambda)$ let
+\[
+ z_0=\iu\eta,\qquad\theta=\frac{m_2}{16\pi\eta},\qquad q=\frac{m_2}{32\Lambda} .
+\]
+The density of $P_{z_0}$ is at most $1/(\pi\eta)$ and on $[-\Lambda,\Lambda]$ at least $1/(2\pi\eta)$. For almost every fixed $E\in I$ the number $C_0(E)$ becomes $C_x(E)$ if the potential $V_y$ is replaced by $V_{x+y}$. Since shifts are mixing, the probability of $E\in\mathcal I_x$ tends to $p(E)^2$ as $\abs x\to\infty$, and $\E v_x(z_0)\to\int p^2dP_{z_0}\ge8\theta$. On the other hand $v_x(z_0)\le2\Lambda/(\pi\eta)=\theta/q$. So for large $\abs x$ we have $4\theta\le\E v_x(z_0)\le2\theta+(\theta/q)\,\P(v_x(z_0)\ge2\theta)$ and therefore
+\[
+ \P\bigl(v_x(z_0)\ge2\theta\bigr)\ge2q .
+\]
+Let $\mathcal X$ be the set of all $x\ne0$ with $\abs x^3\abs{\Kd(x)}\ge\frac12$. For $x\in\mathcal X$ the number $\abs x^3\abs{\lambda\Kd(x)g_0g_x}$ in Lemma~\ref{lem:complex}(b) is at least $\abs\lambda/(4\eta^2)$. By this lemma and Markov's inequality the probability of $X_x(z_0)<\abs\lambda/(8\eta^2)$ is at most $C\abs\lambda/\eta$ with an absolute constant $C$. The number $q$ does not depend on $\eta$. So we can now fix $\eta$ so large that this probability is at most $q$. This also fixes $\theta$. Then there is $r_1$ such that the event
+\[
+ \mathcal F_x:\quad v_x(z_0)\ge2\theta,\qquad X_x(z_0)\ge\frac{\abs\lambda}{8\eta^2}
+\]
+has probability at least $q$ for all $x\in\mathcal X$ with $\abs x\ge r_1$.
+
+\subsection{A random path in the upper half-plane}\label{sec:exit}
+
+Fix $x\ne0$ and a potential with $v_x(z_0)\ge2\theta$ for which the almost sure statements of Lemma~\ref{lem:boundary} hold and the set of all $E\in I$ with $\abs{C_0(E)}=\sigma$ or $\abs{C_x(E)}=\sigma$ is a null set. By \eqref{eq:average} almost every potential has the last property. Let $\Omega=\{z\in\Half:v_x(z)>\theta\}$. Since $v_x(z)\le P_z([-\Lambda,\Lambda])$, this open set is contained in a ball that depends only on $\Lambda$ and $\theta$. Starting from $z_0$, let $z_{n+1}$ be uniformly distributed on the circle around $z_n$ whose radius is half the distance from $z_n$ to $\mathbb C\setminus\Omega$. We write $\P^*$ for the law of these random points and $\E^*$ for the mean over them. The path is kept in $\Omega$ because we have an upper bound for $\log X_x$ on the real axis only at energies in $\mathcal I_x$, and $v_x(z)$ is the weight of $\mathcal I_x$ as it is seen from $z$. The sequence is a bounded martingale and converges. Its limit $Z$ lies on the boundary of $\Omega$, because the steps tend to zero. Let $Y=\Im Z\ge0$. We define a further random number $E'$. If $Y=0$ let $E'=Z$, and if $Y>0$ let $E'$ have the law $P_Z$ given the path. If $u(z)=\int\phi\,dP_z$ with a bounded Borel function $\phi$, then
+\begin{equation}\label{eq:mart}
+ u(z_n)=\E^*[\phi(E')\mid z_0,\dots,z_n] .
+\end{equation}
+For continuous $\phi$ with equal limits at $\pm\infty$ this follows from the mean value property and dominated convergence, and the general case follows from this one. So $E'$ has the law $P_{z_0}$. It follows that $u(z_n)$ tends to $u(Z)$ if $Y>0$, and by martingale convergence to $\phi(E')$ almost surely on $\{Y=0\}$. In particular $v_x(z_n)$ tends to $\one_{\mathcal I_x}(E')$ if $Y=0$. Since $v_x(z_n)>\theta$, this means that $E'\in\mathcal I_x$ almost surely on $\{Y=0\}$. If $Y>0$, then $v_x(Z)=\theta$. Taking means we get $v_x(z_0)=\P^*(Y=0)+\theta\,\P^*(Y>0)$ and hence
+\begin{equation}\label{eq:prob}
+ \P^*(Y=0)\ge\theta .
+\end{equation}
+
+We have $4G_z(0,x)=F_+(z)-F_-(z)$ with $F_\pm(z)=\ip{\delta_0\pm\delta_x}{(H-z)^{-1}(\delta_0\pm\delta_x)}$, and $F_\pm$ map $\Half$ into itself. For a function $F$ of this kind we have $\abs F^{1/2}\le\sqrt2\,\Re\bigl((-\iu F)^{1/2}\bigr)$, and the right-hand side is harmonic. Hence
+\begin{equation}\label{eq:half}
+ \E^*\abs{F(z_n)}^{1/2}\le\sqrt2\,\abs{F(z_0)}^{1/2}\quad\text{for all }n .
+\end{equation}
+Moreover $(F-\iu)/(F+\iu)$ is bounded and analytic. So it is the Poisson integral of its boundary values, and these differ from $1$ almost everywhere. By what was said after \eqref{eq:mart} $F(z_n)$ tends to the boundary value $F(E')$ almost surely on $\{Y=0\}$. We write $X_x(Z)$ for the boundary value $X_x(E')$ in this case.
+
+\begin{lemma}\label{lem:exit}
+For $x$ and the potential as above we have
+\begin{gather}
+ \log X_x(z_0)\le\E^*\log X_x(Z),\label{eq:log-mean}\\
+ \E^*\bigl[\one_{\{Y>0\}}\log^+\tfrac1Y\bigr]\le C+\frac2\theta\sum_{y\in\{0,x\}}\int_{\mathcal I_x}\log A_y\,dP_{z_0},\label{eq:height}
+\end{gather}
+where $C$ depends only on $\Lambda$, $\eta$, $\theta$, $\sigma$ and $I$.
+\end{lemma}
+
+\begin{proof}
+The function $\log\abs{G_z(0,x)}$ is subharmonic, and so $\log X_x(z_0)\le\E^*\log X_x(z_n)$ for all $n$. By \eqref{eq:half} the means $\E^*X_x(z_n)^{1/2}$ are bounded, and the positive parts of $\log X_x(z_n)$ are uniformly integrable. Let $n\to\infty$ and use Fatou's lemma for the negative parts. This proves \eqref{eq:log-mean}.
+
+For \eqref{eq:height} let $Y>0$. For $y\in\{0,x\}$ the function $u_y(z)=P_{C_y(z)}([-\sigma,\sigma])$ is harmonic, bounded by $1$, and has at almost every $E\in I$ the boundary value $1$ or $0$ according to whether $\abs{C_y(E)}\le\sigma$ or not. For $E\notin I$, where $C_y(E)$ need not be real, we use only $0\le u_y\le1$. So $u_y(Z)\ge v_x(Z)=\theta$ and $1-u_y(Z)\ge P_Z(\{E\in I:\abs{C_y(E)}>\sigma\})$. Adding the last inequality for $y=0$ and $y=x$ we get $2-u_0(Z)-u_x(Z)\ge P_Z(I)-\theta$. We have $\theta\le\frac1{8\pi}$, because $m_2\le2$ and $\eta\ge1$. If $P_Z(I)>\frac12$, the right-hand side is therefore larger than $\frac25$, and $u_y(Z)<\frac45$ for $y=0$ or for $y=x$. Since also $P_Z(I)\ge v_x(Z)=\theta$, one of three cases occurs. Either $\theta\le P_Z(I)\le\frac12$, or $\theta\le u_y(Z)\le\frac45$ for $y=0$, or this holds for $y=x$.
+
+In the first case \eqref{eq:triangle} gives $Y\ge c\,\abs{Z-a_1}\abs{Z-a_2}$ with $c>0$. The functions $-\log\abs{z-a_i}$ are harmonic, bounded from below on $\Omega$, and at most $\log(1/\eta)$ at $z_0$. By Fatou's lemma the exits of this kind contribute at most a constant to the left-hand side of \eqref{eq:height}.
+
+In the other cases \eqref{eq:triangle}, applied to $C_y(Z)$ and the interval $(-\sigma,\sigma)$, gives $\gamma:=\Im C_y(Z)\ge c\,\abs{f(Z)}$ with $f=C_y^2-\sigma^2$. The function $f$ has no zeros in $\Half$, and $\log^+\abs f\le2\log(1+\abs{C_y})\le2\abs{C_y}^{1/2}\le\Phi$ with the positive harmonic function $\Phi=2\sqrt2\,\Re\bigl((-\iu C_y)^{1/2}\bigr)$. So $\Phi-\log\abs f$ is harmonic and at least $\log^+(1/\abs f)$. By Fatou's lemma $\E^*\bigl[\one_{\{Y>0\}}\log^+(1/\abs{f(Z)})\bigr]$ is at most $\Phi(z_0)-\log\abs{f(z_0)}$, and this is at most a constant, since $\abs{f(z_0)}\ge(\Im C_y(z_0))^2\ge\eta^2$ and $\abs{C_y(z_0)}\le\eta+\Lambda^2/\eta$ by \eqref{eq:CA}. By \eqref{eq:CA} $1/Y=A_y(Z)/\gamma$. It remains to compare $A_y(Z)$ with the values of $A_y$ on the real axis. Let $a=4/(\pi\theta)$. Then $P_Z(\{\abs{E-\Re Z}>aY\})\le2/(\pi a)=\theta/2$, and so the set of all $E\in\mathcal I_x$ with $\abs{E-\Re Z}\le aY$ has $P_Z$-measure at least $\theta/2$. For such $E$ and all real $s$ we have $(s-E)^2\le2(s-\Re Z)^2+2a^2Y^2\le2a^2\abs{s-Z}^2$, and \eqref{eq:CA} gives $A_y(Z)\le2a^2A_y(E)$. Since $\log A_y\ge0$, we conclude
+\[
+ \log A_y(Z)\le\log(2a^2)+\frac2\theta\int_{\mathcal I_x}\log A_y\,dP_Z .
+\]
+Take the mean over the path and recall that $E'$ has the law $P_{z_0}$.
+\end{proof}
+
+\subsection{The contradiction}
+
+Let $x\in\mathcal X$ with $\abs x\ge r_1$. On $\mathcal F_x$ the left-hand side of \eqref{eq:log-mean} is at least $\log(\abs\lambda/(8\eta^2))$. We integrate \eqref{eq:log-mean} over $\mathcal F_x$ and get
+\begin{equation}\label{eq:final}
+ -C\le\E\,\E^*\bigl[\one_{\{Y>0\}}\log^+X_x(Z)\bigr]+\E\,\one_{\mathcal F_x}\E^*\bigl[\one_{\{Y=0\}}\log X_x(E')\bigr],
+\end{equation}
+where the first mean extends over the potentials with $v_x(z_0)\ge2\theta$. If $Y>0$, then $\log^+X_x(Z)\le\log^+B_x+7\log^+(1/Y)$ with the variable $B_x$ of Lemma~\ref{lem:complex}(a) for a suitable $\ro$. The density of $P_{z_0}$ is at most $1$. So by Lemma~\ref{lem:complex}(a), \eqref{eq:height} and stationarity the first term is at most $C(1+\mathcal L)$.
+
+By what was shown after \eqref{eq:mart} we have $\P^*(Y=0,\,E'\in B)\le P_{z_0}(B\cap\mathcal I_x)$ for all Borel sets $B$. By Lemma~\ref{lem:boundary} the assumptions of Lemma~\ref{lem:axis}(b) are satisfied for almost every $E\in\mathcal I_x$, since for fixed $E$ the numbers $c_0=C_0(E)$ and $c_x=C_x(E)$ are independent of $V_0$ and $V_x$, respectively. We obtain $\log X_x(E')\le\log(\abs x^3D_x(E'))+\log^+Q_x(E')$. For every $c\in\R$ the mean of $\log^+(1/\abs{V_0-c})$ is at most $1$. The set $\mathcal I_x$ depends on $V_0$ and on $V_x$. But $C_y(E)$ is defined and real for almost every $E\in I$. So in the terms with $V_y-C_y(E)$ we first replace $\mathcal I_x$ by $I$ and then average over $V_y$ for fixed $E$. Hence the second logarithm contributes at most
+\[
+ \E\int_{\mathcal I_x}\log^+Q_x\,dP_{z_0}\le\log2+2+\tfrac12\mathcal L+\tfrac32\mathcal L .
+\]
+For the first logarithm let $m_x=\E\,\one_{\mathcal F_x}\P^*(Y=0)$ and $t_x=\abs x^3\,\E\int_{\mathcal I_x}D_x\,dP_{z_0}$. Jensen's inequality gives
+\[
+ \E\,\one_{\mathcal F_x}\E^*\bigl[\one_{\{Y=0\}}\log(\abs x^3D_x(E'))\bigr]\le m_x\log\frac{t_x}{m_x} .
+\]
+Altogether $-C(1+\mathcal L)\le m_x\log(t_x/m_x)$ for all $x\in\mathcal X$ with $\abs x\ge r_1$, and $q\theta\le m_x\le1$ by \eqref{eq:prob}. It follows that
+\[
+ t_x\ge q\theta\exp\Bigl(-\frac{C(1+\mathcal L)}{q\theta}\Bigr)\qquad\text{for all }x\in\mathcal X\text{ with }\abs x\ge r_1 .
+\]
+But $\sum_{x\ne0}\abs x^{-3}t_x\le4/(1-\sigma)$ by Lemma~\ref{lem:axis}(a), while $\sum_{x\in\mathcal X}\abs x^{-3}=\infty$. This contradiction proves Proposition~\ref{prop:entropy}.\qed
+
+\section{Remarks}\label{sec:remarks}
+
+In a finite sample the absence of localization may be invisible. For the kernel \eqref{eq:signs} with $r=d$ the sum in the proof of Theorem~\ref{thm:main} diverges only like a logarithm. If $\lambda$ is small, the sites within distance $L$ contribute a multiple of $\abs\lambda\log L$, and for the changed dipole law \eqref{eq:perturbed} only a multiple of $\abs{\lambda\kappa}\log\log L$. The proof does not tell how large a sample must be. But these sums suggest that a strongly disordered sample with $\log L$ small compared with $1/\abs\lambda$ may well look localized. Logan and Wolynes \cite{LW} found something similar for dipoles at low density, where the excitation moves so slowly that it appears localized in many experiments.
+
+The count of resonances in Lemma~\ref{lem:axis}(a) holds for uniform site energies and every real and even kernel in $\ell^2(\Z^d)$, whatever the type of the spectrum is. For the dipole law a lower bound for the Green function at real energies is missing. Suppose that the dipole operator has almost surely pure point spectrum, and let $I$ be a bounded open interval that contains the spectrum. Draw $x$ uniformly from the shell $R\le\abs x<2R$ and $E$ uniformly from $I$, independently of each other and of the potential. Then by Lemmas~\ref{lem:boundary} and~\ref{lem:axis} there is a sequence $R\to\infty$ along which $R^3\log R\,\abs{G_E(0,x)}$ tends to zero in probability on the event $E\in\mathcal I_x$ that both sites can be resonant at the energy $E$. But outside a thin neighbourhood of a cone the modulus of the direct hop is at least a constant times $R^{-3}$. For the kernel \eqref{eq:signs} with $r=d$ and random signs the reversal of one sign rules out a convergence of this kind. Suppose, as in Section~\ref{sec:setting}, that an eigenvalue occurs with positive probability for this kernel. Then for large $\abs x$ the probability that $x$ is good in the sense defined there is bounded below (Lemma~\ref{lem:four}), for every good $x$ with $\abs x\ge r_0$ one of the two effective amplitudes has a modulus of at least $\frac12\abs\lambda\abs x^{-d}$ (Lemma~\ref{lem:amplitude}), and the reversal does not change the law of the signs. A proof that the convergence does not take place for the dipole kernel at arbitrarily small $\lambda$ would show that $H$ does not have pure point spectrum for these $\lambda$, and this would settle Problem PC-90744.
+
+Theorems~\ref{thm:dipole} and~\ref{thm:size} hold, for uniform site energies, for every kernel $\Xi(n/\abs n)\abs n^{-d}$ on $\Z^d$, $d\ge2$, where $\Xi$ is a real smooth even function on the unit sphere with mean zero that does not vanish identically. Since $\lambda$ is arbitrary, we may assume that the maximum of $\abs\Xi$ is $1$. Then only the exponents in the proof change with the dimension, and the absolute constants depend on $d$ and $\Xi$. The isotropic kernel $\abs n^{-d}$ is excluded, because the hopping operator is then unbounded and the comparison in Lemma~\ref{lem:complex}(b) breaks down. For this kernel in three dimensions Burin and Maksimov \cite{BM} expect localized states, except at high energies if the density of the site energies decays faster than $\abs E^{-2}$. They attribute the difference between this kernel and the dipole law to the mean over the directions, which vanishes for dipoles.
+
+The proof of Theorem~\ref{thm:main} uses the density of the site energies in Lemma~\ref{lem:good} and in the definition of $\mathcal A(\gamma,h_0)$. We do not know whether the theorem holds for energies that take only two values.
+
+The size of the hops and the invariance of the law under shifts do not exclude localization by themselves. To see this let the $V_x$ be independent and uniform on $[-1,1]$, and let $A$ be the convolution on $\Z^3$ with the odd kernel $n_1\abs n^{-4}$, $n\ne0$. By the proof of Lemma~\ref{lem:symbol} $A$ is bounded, and $e^A$ is orthogonal. The symbol of $A$ is smooth away from $\vartheta=0$, and near $\vartheta=0$ it is the sum of $\iu\pi^2\vartheta_1/\abs\vartheta$ and a smooth function. Hence $e^A$ is the convolution with a kernel $U(n)$ that agrees up to $O(\abs n^{-4})$ with a function that is continuous for $n\ne0$, homogeneous of degree $-3$ and not identically zero. The law of $H=e^{-A}Ve^A$ is invariant under shifts, and for $x\ne y$ we have
+\[
+ \E H(x,y)^2=\tfrac13\sum_{z\in\Z^3}U(z-x)^2U(z-y)^2 .
+\]
+This is at most $C\abs{x-y}^{-6}$. It is at least $c\abs{x-y}^{-6}$ with $c>0$ if $\abs{x-y}$ is large and $x-y$ lies in a suitable open cone. So the hops of $H$ do not decay faster than those of the dipole law. But the vectors $e^{-A}\delta_x$ form a complete set of eigenvectors, and all of them have the same finite size. Our theorems do not apply to $H$, because its site energies $H(x,x)$ are not independent of each other. The covariance of $H(x,x)$ and $H(y,y)$ is equal to $\E H(x,y)^2$.
+
+\bigskip
+
+\noindent\emph{Note.} The proofs were found, written and checked with the AI systems Claude Opus 5.6 and GPT-6.3 Astra. No human expert has checked them yet.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{Ab} Y. Sultan Abylkairov, \emph{Partial: in a pure point phase at $r=d=3$, averaged moments of $|y|^3|G_z(0,y)|$ of order $s<1$ diverge as $\mathrm{Im}\,z\to0$}, Physics Commons, issue 6291 (24 December 2026), \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/6291}. Proof in \url{https://github.com/sultan11th/physics-commons-research}, folder pc-90744, commit b0e18c6.
+\bibitem{AM} M. Aizenman and S. Molchanov, \emph{Localization at large disorder and at extreme energies: an elementary derivation}, Comm. Math. Phys. \textbf{157} (1993), 245--278.
+\bibitem{AW} M. Aizenman and S. Warzel, \emph{Boosted Simon--Wolff spectral criterion and resonant delocalization}, Comm. Pure Appl. Math. \textbf{69} (2016), 2195--2218, arXiv:1412.3681.
+\bibitem{And} P. W. Anderson, \emph{Absence of diffusion in certain random lattices}, Phys. Rev. \textbf{109} (1958), 1492--1505.
+\bibitem{Be} J. Beck, \emph{Roth's estimate of the discrepancy of integer sequences is nearly sharp}, Combinatorica \textbf{1} (1981), 319--325.
+\bibitem{BM} A. L. Burin and L. A. Maksimov, \emph{Localization and delocalization of particles in disordered lattice with tunneling amplitude with $R^{-3}$ decay}, JETP Lett. \textbf{50} (1989), 338--341.
+\bibitem{CXK} J. T. Cantin, T. Xu and R. V. Krems, \emph{Effect of the anisotropy of long-range hopping on localization in three-dimensional lattices}, Phys. Rev. B \textbf{98} (2018), 014204, arXiv:1604.01493.
+\bibitem{DKSS} X. Deng, V. E. Kravtsov, G. V. Shlyapnikov and L. Santos, \emph{Duality in power-law localization in disordered one-dimensional systems}, Phys. Rev. Lett. \textbf{120} (2018), 110602, arXiv:1706.04088.
+\bibitem{FYY} J. Fan, F. Yang and J. Yin, \emph{Localization lengths of power-law random band matrices}, arXiv:2604.12248.
+\bibitem{HMR} P. D. Hislop, R. Matos and C. Rojas-Molina, \emph{Poisson eigenvalue statistics and dynamical delocalization for fractional and long-range Anderson models}, arXiv:2609.33084.
+\bibitem{JS} H. Jiang and Y. Shi, \emph{Localization for Anderson models with power-law hopping at non-subcritical decay exponents}, arXiv:2612.05335.
+\bibitem{L1} L. S. Levitov, \emph{Absence of localization of vibrational modes due to dipole-dipole interaction}, Europhys. Lett. \textbf{9} (1989), 83--86.
+\bibitem{L2} L. S. Levitov, \emph{Delocalization of vibrational modes caused by electric dipole interaction}, Phys. Rev. Lett. \textbf{64} (1990), 547--550.
+\bibitem{L3} L. S. Levitov, \emph{Critical Hamiltonians with long range hopping}, Ann. Phys. (Leipzig) \textbf{8} (1999), 697--706, arXiv:cond-mat/9908178.
+\bibitem{LSZ} S. Liu, Y. Shi and Z. Zhang, \emph{Absolutely continuous spectrum for the Anderson--Bernoulli model at large disorder and quantum percolation in high dimensions}, Hexagon preprint 2612.03331, \url{https://hexagonmath.org/2612.03331}.
+\bibitem{LW} D. E. Logan and P. G. Wolynes, \emph{Localizability and dephasing of dipolar excitons in topologically disordered systems}, J. Chem. Phys. \textbf{87} (1987), 7199--7207.
+\bibitem{MFD} A. D. Mirlin, Y. V. Fyodorov, F.-M. Dittes, J. Quezada and T. H. Seligman, \emph{Transition from localized to extended eigenstates in the ensemble of power-law random banded matrices}, Phys. Rev. E \textbf{54} (1996), 3221--3230, arXiv:cond-mat/9604163.
+\bibitem{NKK} P. A. Nosov, I. M. Khaymovich and V. E. Kravtsov, \emph{Correlation-induced localization}, Phys. Rev. B \textbf{99} (2019), 104203, arXiv:1810.01492.
+\bibitem{OAI} OpenAI, \emph{Absolutely continuous spectrum for weak-disorder Anderson models in dimensions at least three}, preprint (23 September 2026), \url{https://github.com/openai/math}, folder preprints.
+\bibitem{PC} Physics Commons, Problem PC-90744, \emph{Anderson's marginal case: pure point spectrum for the 3D dipolar Anderson model at strong disorder?}, proposed by Y. Ma (23 December 2026), \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/5754}.
+\bibitem{RMS} A. Rodr\'iguez, V. A. Malyshev, G. Sierra, M. A. Mart\'in-Delgado, J. Rodr\'iguez-Laguna and F. Dom\'inguez-Adame, \emph{Anderson transition in low-dimensional disordered systems driven by long-range nonrandom hopping}, Phys. Rev. Lett. \textbf{90} (2003), 027404, arXiv:cond-mat/0204496.
+\bibitem{SW} B. Simon and T. Wolff, \emph{Singular continuous spectrum under rank one perturbations and localization for random Hamiltonians}, Comm. Pure Appl. Math. \textbf{39} (1986), 75--90.
+\bibitem{vSW} P. von Soosten and S. Warzel, \emph{Delocalization and continuous spectrum for ultrametric random operators}, Ann. Henri Poincar\'e \textbf{20} (2019), 2877--2898, arXiv:1811.10517.
+\bibitem{Sp} J. Spencer, \emph{Six standard deviations suffice}, Trans. Amer. Math. Soc. \textbf{289} (1985), 679--706.
+\bibitem{YLG} N. Y. Yao, C. R. Laumann, S. Gopalakrishnan, M. Knap, M. M\"uller, E. A. Demler and M. D. Lukin, \emph{Many-body localization in dipolar systems}, Phys. Rev. Lett. \textbf{113} (2014), 243002, arXiv:1311.7151.
+\end{thebibliography}
+
+\end{document}
