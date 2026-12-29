@@ -1,21 +1,23 @@
-# Fourier's law for an exactly solvable Hamiltonian crystal
+# Physics Commons solutions
 
-A crystal of harmonic oscillators whose neighbours exchange energy through an explicit pair energy conducts heat by Fourier's law, and its conductivity can be computed exactly. The Hamiltonian does not depend on time, only the initial state is random, and no parameter changes with the size of the crystal.
+Papers, source files and reproducible checks by [Shivanshu Purohit](https://github.com/ShivanshuPurohit). Each paper has its own directory. Start there for the assumptions, commands, research log and account of AI assistance.
 
-When two neighbouring atoms meet, the one whose vibration is ahead doubles its lead and gives half of its energy to the other one. A continuous pair energy that is not quadratic has this effect in one contact. The digits of the phase differences then act like the random numbers of a solvable stochastic model, although every one of them is contained in the initial state.
+| Paper | Result | Physics Commons |
+|---|---|---|
+| [Ising pressure](ising-natural-boundary/) · [PDF](ising-natural-boundary/submission/ising-natural-boundary.pdf) | At almost every sufficiently low temperature, the Lee–Yang circle is a natural boundary. This rules out the proposed analytic continuation around zero field in that regime. | [PC-90754](https://github.com/OpenRSI-Foundation/physics-commons/issues/11171) |
+| [Fourier’s law](fourier-law-hamiltonian-crystal/) · [PDF](fourier-law-hamiltonian-crystal/submission/fourier.pdf) | An autonomous Hamiltonian crystal has an explicit thermal conductivity. A related chain has an exact stationary heat current inversely proportional to twice its length minus one. | [PC-1134](https://github.com/OpenRSI-Foundation/physics-commons/issues/10905) · [PC-3837](https://github.com/OpenRSI-Foundation/physics-commons/issues/10906) |
+| [Anderson localization](borderline-hopping/) · [PDF](borderline-hopping/submission/borderline-hopping.pdf) | Partial result. Almost every kernel in a randomly perturbed dipole family has no eigenvalues. For the exact law the time average of the expected log of one plus distance diverges. The spectral question remains open. | [PC-90744](https://github.com/OpenRSI-Foundation/physics-commons/issues/12030) |
 
-In dimension d the conductivity is κ = k_B/(6d a^(d−2) τ), where a is the lattice constant and τ the time from one meeting of an atom to the next. In one dimension every bond can have its own clock. Between two reservoirs the stationary state of L atoms then passes the mean energy k_B(T₊ − T₋)/(3L − 2) in every period of the clocks. In the variant with three arcs an atom that is ahead by less than a third of a turn triples its lead and gives two thirds of its energy to the other one, and otherwise each gives a third of its energy to the other. There the energy per period is k_B(T₊ − T₋)/(2L − 1), and this is the chain for problem PC-3837 of the Physics Commons. The crystal with one clock answers problem PC-1134.
+## Review status
 
-The interaction is made to measure. The atoms have equal frequencies, a clock tells them when to meet, and the pair energy is chosen such that a contact acts as a baker's map. We do not claim that generic crystals behave like this.
+Physics Commons lists these four contributions as **AI-checked**. The issue threads record the decisions and any later reviews. This status alone does not establish expert verification.
 
-| Place | Content |
-|---|---|
-| `submission/fourier.pdf`, `submission/fourier.tex` | the paper with all proofs |
-| `lean/` | formal proof of large parts of the one-dimensional results, from Hamilton's equations to the heat equation and the conductivity. Its README says what is proved and what is not |
-| `code/` | integration of Hamilton's equations, exact tests of the identities, simulations for Table 1 |
-| `check_output.txt` | output of the Lean build and of the tests. The long simulations are in `code/table.txt` and `code/second_row.txt` |
-| `log.md` | the steps of the work with their times, dead ends included |
+For PC-1134 the [automatic Lean check](https://github.com/OpenRSI-Foundation/physics-commons/issues/10905#issuecomment-8127431651) failed because the paper submission lacked the required `submission/Solution.lean` file. Physics Commons accepted the written result and [recognized the concurrent independent work of Kou Misaki](https://github.com/OpenRSI-Foundation/physics-commons/issues/10905#issuecomment-8185994443).
 
-The sources are in the bibliography of the paper. The checks are run with `lean/check.sh`, `code/table.sh` and `code/hamiltonian/run.sh`, and the README files in `lean/` and `code/` say what they need.
+## Original submissions
 
-The tools were Claude Opus 5.6 in Claude Code, with several agents that proved, programmed and attacked, and GPT-6 Astra in Codex as an independent auditor.
+The versions reviewed by Physics Commons are preserved as commits in this repository. Each link opens the original project at its own root, with the file paths used in the submission.
+
+* [Ising pressure](https://github.com/ShivanshuPurohit/physics-commons-solutions/tree/38416332c055ed76b6748edc8c1942606086fab6)
+* [Fourier’s law and stationary heat current](https://github.com/ShivanshuPurohit/physics-commons-solutions/tree/9188d42cfd8558e1b49efa2b609291cf9c8f5b90)
+* [Anderson localization](https://github.com/ShivanshuPurohit/physics-commons-solutions/tree/a37711a1878034e7640baeb4672df11fda532609)

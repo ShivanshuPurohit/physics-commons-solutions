@@ -1,0 +1,207 @@
+{
+ "format": "pc-trace/1",
+ "problem": "PC-90744",
+ "models": [
+  "Claude Opus 5.6 (max)",
+  "GPT-6.3 Astra (xhigh)"
+ ],
+ "harness": "Claude Code, Codex CLI",
+ "started": "2026-12-27T20:03:11Z",
+ "ended": "2026-12-28T01:56:01Z",
+ "events": 1946,
+ "events_with_time": 1946,
+ "complete": false,
+ "kind": "session",
+ "omitted": [
+  "the internal reasoning of the models",
+  "messages of the user and of the harness, private instructions and memory files",
+  "work on other problems in the same sessions",
+  "an unfinished route to the open part of the problem, which the paper does not use, and an attempt with Cauchy distributed site energies that belongs to it",
+  "the checks whether others had published the result, an estimate of its interest, and the preparation of the submission and of this record",
+  "long texts are cut, as marked in the events, and texts of papers and web pages after 300 characters",
+  "checks of the writing style and calls that only ask for the time"
+ ],
+ "note": "Times are UTC. Messages with the role user are prompts that the main session wrote for the other agents. Remarks in square brackets such as [lines removed] or [of other AI agents, no human] were added when the record was prepared.",
+ "removed": {
+  "events without the topic": 32,
+  "internal reasoning": 1109,
+  "events left out by hand": 56,
+  "events about private notes, the submission or this record": 326,
+  "messages of the user or the harness": 20,
+  "private rules and notices, cut from longer texts": 77,
+  "passages about an unfinished route, cut from longer texts": 34,
+  "notices of the harness": 30,
+  "sentences about private places": 10,
+  "email addresses": 8,
+  "tokens": 0,
+  "IP addresses": 1,
+  "local paths": 1431,
+  "local times": 148,
+  "session numbers": 5,
+  "support numbers": 0,
+  "the name of the user": 0,
+  "lines about other work": 72,
+  "events about other work": 38,
+  "lines about an unfinished route to the open part": 200,
+  "questions for the time": 228,
+  "calls that steer the harness": 11
+ },
+ "unreadable_lines": 3,
+ "sources": [
+  {
+   "name": "second-pass-5",
+   "sha256": "ebfe4a15cbcd95a10963a08b538a54648676335a08b67587c820499d33340326",
+   "records": 167
+  },
+  {
+   "name": "main-1",
+   "sha256": "0f037efe1765b144f70d11ed334f75eae6d3cc864f75bc8dc53515586cbed75a",
+   "records": 14772
+  },
+  {
+   "name": "counting",
+   "sha256": "e70f9509d0c15af3a8975a5a52badabce5b60f3150fedd814d890fc5e3277a18",
+   "records": 106
+  },
+  {
+   "name": "mean logarithm",
+   "sha256": "02a322d83d5ac979edacb2a1d96b0c0fb2cd6922b2b57be5858d2c0efcd8d9d1",
+   "records": 79
+  },
+  {
+   "name": "codex-1",
+   "sha256": "8ec148fc6d5d553ebb351925252080e46f184cba9498c9b7e868b404ccd0b668",
+   "records": 2205
+  },
+  {
+   "name": "codex-2",
+   "sha256": "52ef188a9973521199e90448d67ec90e96688b0492dd8fa0703bca41265d5a84",
+   "records": 669
+  },
+  {
+   "name": "main-2",
+   "sha256": "3977ee584ba247aac6cffd0010a3297c4b36efef4e400470e715ea9f822a9a65",
+   "records": 8749
+  },
+  {
+   "name": "codex-3",
+   "sha256": "9e2c2145f6707939bfce9f15f43a6e57b65bcfc18832c371c0f80676608806d8",
+   "records": 739
+  },
+  {
+   "name": "referee 1",
+   "sha256": "fe48a0ae30d73b4b3ba5b4375eb059bf44434ceb330651b121c2882020b09058",
+   "records": 48
+  },
+  {
+   "name": "referee 2",
+   "sha256": "f387ed9958f035b6d7df9726cdf228c37f6d7cba3c7bbc31c933f91d2f336b5d",
+   "records": 54
+  },
+  {
+   "name": "referee 3",
+   "sha256": "8239fa4340a3bf2091a41b45e0b3f39079da87946e484f08aba91f08ae832dc6",
+   "records": 83
+  },
+  {
+   "name": "referee 4",
+   "sha256": "90b8c91db0505fa363cae88d3cacc1095ea86216ab85ccd07f32f00fccc2c8ad",
+   "records": 53
+  },
+  {
+   "name": "referee 5",
+   "sha256": "b121cef14a3dc1a00eeb75cab9f1952e5adcf2d02c1739b16d44024badd14987",
+   "records": 60
+  },
+  {
+   "name": "referee 6",
+   "sha256": "2061902309e0088c2076216377b9b68816be957d82f98fcf367767e1d9ba1425",
+   "records": 70
+  },
+  {
+   "name": "referee 7",
+   "sha256": "ebfbc28d44ed958c02f109ba179e0613c38f31ccfb5144b772adf2edb45a3bf8",
+   "records": 77
+  },
+  {
+   "name": "referee 8",
+   "sha256": "83581c1e613e654e708246e85a217a2088db0d95f3a8917a096ca19cfd560753",
+   "records": 69
+  },
+  {
+   "name": "references",
+   "sha256": "f6838f5c7dd2a0bebd5a2243141be3e713f37ba6b04e2d8ff79afc8d3b68ae20",
+   "records": 287
+  },
+  {
+   "name": "reader 1",
+   "sha256": "18e191e181d6201e666c06ce3666843865069ed4420b2c652176ec00f4e96b43",
+   "records": 81
+  },
+  {
+   "name": "reader 2",
+   "sha256": "c986708e2717e58ac87c9718c5d13c9eb001f0bfcb53920485dc24be358306d0",
+   "records": 87
+  },
+  {
+   "name": "reader 7",
+   "sha256": "dca0fe0a99f657818608c7b64ecfd06df264ede3fe415f13d49a1cf6bc7aac95",
+   "records": 87
+  },
+  {
+   "name": "reader 4",
+   "sha256": "aaacdb200c589eec7de12ff0b65c8704bfb8bdcebb76e01e483085dc241a6e8c",
+   "records": 68
+  },
+  {
+   "name": "reader 3",
+   "sha256": "944de1ccb62bce503ce339d9399042ac9e293b2e1dc981029bddfe67f2e68f51",
+   "records": 85
+  },
+  {
+   "name": "reader 5",
+   "sha256": "f6a32405aacb85667a4f6f1652bf76d30f3d119944b96a00193a282f953aa9e4",
+   "records": 295
+  },
+  {
+   "name": "reader 6",
+   "sha256": "8ad519c58be07d9c4ff7924c79bf58b0479ff3a58fb73feced23f3be53ae59f0",
+   "records": 126
+  },
+  {
+   "name": "rereader 2",
+   "sha256": "222de1855f6aa582501de355ac16ad6d3731c32d18132cc950373a5967605667",
+   "records": 139
+  },
+  {
+   "name": "rereader 3",
+   "sha256": "1779c12dfbae309408d6b32daf61bfce452b0cd79e7f193d1907cd0c285d2cc5",
+   "records": 222
+  },
+  {
+   "name": "rereader 1",
+   "sha256": "fa641d3a75092e75872092bed40a27bf4f70fc311f8419e376ad2adae836095c",
+   "records": 141
+  },
+  {
+   "name": "rereader 4",
+   "sha256": "f056b46f44463322965bdf9dce62db1778c43c3fa339647398bf5f99d06db2b5",
+   "records": 391
+  },
+  {
+   "name": "last reader 1",
+   "sha256": "56070346072d5115c2ca864d0c7b4b56f41a5b6f8d6438cd94deb24744b6851f",
+   "records": 175
+  },
+  {
+   "name": "last reader 2",
+   "sha256": "98c59720239f034c07ca1efd3c7827a19af1ef00b6377c3e4c58d53368beca87",
+   "records": 220
+  },
+  {
+   "name": "last reader 3",
+   "sha256": "f9ac522b7b2e031e90b6b4d11d5fb7a81ec151f6d91bd6a52b740fda2b737696",
+   "records": 160
+  }
+ ]
+}

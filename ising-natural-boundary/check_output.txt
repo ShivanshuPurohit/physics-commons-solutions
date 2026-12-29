@@ -1,0 +1,307 @@
+Output of the programs in code/, run on 27 December 2026 at 22:51 UTC with Python 3.12.4.
+
+==============================================================================
+$ python3 geometry.py
+==============================================================================
+
+Bit operations against the definitions, random sets in d = 2, 3, 4  (1 s)
+  (bits) PASS 1853
+
+All 387 islands in the box 3 x 3  (1 s)
+  (a) PASS 387   (b) PASS 75078   (c) PASS 1   (d) PASS 387   (e) PASS 387   (e+) PASS 387   (f) PASS 511
+  among the pairs in (b): 102 separated, 1 nested
+  largest |I(V)|/|dV| = 0.667, |O(V)|/|dV| = 2.000, |I(V°)|/|dV| = 0.083
+
+All 36603 islands in the box 4 x 4  (2 s)
+  (a) PASS 36603   (b) PASS 669908106   (c) PASS 447   (d) PASS 36603   (e) PASS 36603   (e+) PASS 36603   (f) PASS 65535
+  among the pairs in (b): 19686 separated, 593 nested
+  largest |I(V)|/|dV| = 0.750, |O(V)|/|dV| = 2.000, |I(V°)|/|dV| = 0.250
+
+All 504578 islands in the box 5 x 4  (15 s)
+  (a) PASS 504578   (b) PASS 127299731331   (c) PASS 8856   (d) PASS 504578   (e) PASS 504578   (e+) PASS 504578   (f) PASS 1048575
+  among the pairs in (b): 341159 separated, 12955 nested
+  largest |I(V)|/|dV| = 0.818, |O(V)|/|dV| = 2.000, |I(V°)|/|dV| = 0.333
+
+All 3746 islands in the box 2 x 2 x 3  (15 s)
+  (a) PASS 3746   (b) PASS 7018131   (d) PASS 3746   (e) PASS 3746   (e+) PASS 3746   (f) PASS 4095
+  among the pairs in (b): 345 separated (120 of them with unit cubes that meet), 0 nested
+  largest |I(V)|/|dV| = 0.375, |O(V)|/|dV| = 3.000, |I(V°)|/|dV| = 0.000
+
+All 236328 islands in the box 3 x 3 x 2  (24 s)
+  (a) PASS 236328   (b) PASS 27925579956   (d) PASS 236328   (e) PASS 236328   (e+) PASS 236328   (f) PASS 262143
+  among the pairs in (b): 22842 separated (10500 of them with unit cubes that meet), 0 nested
+  largest |I(V)|/|dV| = 0.429, |O(V)|/|dV| = 3.000, |I(V°)|/|dV| = 0.000
+
+All 65536 islands in the box 5 x 5 that contain the *-neighbours of a middle site  (24 s)
+  (a) PASS 65536   (c) PASS 65536   (d) PASS 65536   (e) PASS 65536   (e+) PASS 65536   (f) PASS 131072
+  largest |I(V)|/|dV| = 0.833, |O(V)|/|dV| = 1.333, |I(V°)|/|dV| = 0.400
+
+All 131072 islands in the box 4 x 3 x 3 that contain the *-neighbours of a middle site  (25 s)
+  (a) PASS 131072   (c) PASS 131072   (d) PASS 131072   (e) PASS 131072   (e+) PASS 131072   (f) PASS 262144
+  largest |I(V)|/|dV| = 0.515, |O(V)|/|dV| = 1.667, |I(V°)|/|dV| = 0.030
+
+Random islands in the box 9 x 9  (26 s)
+  (a) PASS 36000   (b) PASS 150625   (c) PASS 15825   (d) PASS 36000   (e) PASS 36000   (e+) PASS 36000   (f) PASS 36000
+  among the pairs in (b): 40580 separated, 18601 nested
+  largest |I(V)|/|dV| = 0.935, |O(V)|/|dV| = 2.000, |I(V°)|/|dV| = 0.705
+
+Random islands in the box 5 x 5 x 5  (29 s)
+  (a) PASS 36000   (b) PASS 141822   (c) PASS 12373   (d) PASS 36000   (e) PASS 36000   (e+) PASS 36000   (f) PASS 36000
+  among the pairs in (b): 26533 separated (16867 of them with unit cubes that meet), 12518 nested
+  largest |I(V)|/|dV| = 0.696, |O(V)|/|dV| = 3.000, |I(V°)|/|dV| = 0.173
+
+Random islands in the box 4 x 4 x 4 x 4  (29 s)
+  (a) PASS 2400   (b) PASS 9253   (c) PASS 694   (d) PASS 2400   (e) PASS 2400   (e+) PASS 2400   (f) PASS 2400
+  among the pairs in (b): 1625 separated (1402 of them with unit cubes that meet), 694 nested
+  largest |I(V)|/|dV| = 0.475, |O(V)|/|dV| = 4.000, |I(V°)|/|dV| = 0.031
+
+Controls with a wrong adjacency, where the items named must fail
+  PASS  nearest neighbours in place of *-neighbours, 3 x 3
+        (b) fails for [(1, 1)] [(2, 2)]
+        (f) fails for [(1, 2), (2, 1), (2, 3), (3, 2)]
+  PASS  26 neighbours in place of the 18 *-neighbours, 2 x 2 x 2
+        (a) fails for [(1, 2, 2), (2, 1, 1)]
+        (b) fails for [(1, 1, 1)] [(2, 2, 2)]
+
+PASS: 0 failed items, 29 s
+exit status 0
+
+==============================================================================
+$ python3 identities.py
+==============================================================================
+
+3 x 3: 9 sites, 387 islands, 1 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 3
+  PASS  (d) n = 0, ..., 3, s = +1, -1
+
+3 x 4: 12 sites, 2611 islands, 15 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 4
+  PASS  (d) n = 0, ..., 4, s = +1, -1
+
+4 x 4: 16 sites, 36603 islands, 447 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 4
+  PASS  (d) n = 0, ..., 4, s = +1, -1
+
+L: 12 sites, 2093 islands, 0 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 4
+  PASS  (d) n = 0, ..., 4, s = +1, -1
+
+L with a 3 x 3 block: 11 sites, 1186 islands, 4 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 4
+  PASS  (d) n = 0, ..., 4, s = +1, -1
+
+U: 13 sites, 1957 islands, 0 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 5
+  PASS  (d) n = 0, ..., 5, s = +1, -1
+
+ring open at a corner: 7 sites, 75 islands, 0 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 3
+  PASS  (d) n = 0, ..., 3, s = +1, -1
+
+two squares that touch at a corner: 8 sites, 94 islands, 0 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 4
+  PASS  (d) n = 0, ..., 4, s = +1, -1
+
+two squares at distance two: 8 sites, 30 islands, 0 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 5
+  PASS  (d) n = 0, ..., 5, s = +1, -1
+
+3 x 3 block and three single sites: 12 sites, 759 islands, 3 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 5
+  PASS  (d) n = 0, ..., 5, s = +1, -1
+
+2 x 2 x 3: 12 sites, 3746 islands, 0 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 3
+  PASS  (d) n = 0, ..., 3, s = +1, -1
+
+3 x 3 x 2: 18 sites, 236328 islands, 0 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 3
+
+a site with its 18 *-neighbours: 19 sites, 490541 islands, 1 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 3
+
+two cubes that touch along an edge: 16 sites, 28664 islands, 0 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 4
+  PASS  (d) n = 0, ..., 4, s = +1, -1
+
+two cubes that touch at a vertex: 16 sites, 502 islands, 0 with V° not empty
+  PASS  (complement) is *-connected
+  PASS  (a) s = +1, -1
+  PASS  (b) s = +1, -1
+  PASS  (c) n = 0, ..., 4
+  PASS  (d) n = 0, ..., 4, s = +1, -1
+
+ring: 8 sites, 131 islands, 0 with V° not empty
+  PASS  (complement) is *-connected: false, as it must be for this control
+  PASS  (a) s = +1, -1: false, as it must be for this control
+  PASS  (d) n = 0, ..., 3, s = +1, -1
+
+the 18 *-neighbours of a site: 18 sites, 228397 islands, 0 with V° not empty
+  PASS  (complement) is *-connected: false, as it must be for this control
+  PASS  (a) s = +1, -1: false, as it must be for this control
+
+PASS: 0 failed items, 34 s
+exit status 0
+
+==============================================================================
+$ python3 counting.py
+==============================================================================
+
+Islands in d = 2: m = |dV|, number up to translation, N(m), N(m)/3^(m-1), N_0(m)
+     4       1        2   7.4e-02        1
+     6       2        6   2.5e-02        4
+     8       9       36   1.6e-02       26
+    10      36      180   9.1e-03      148
+    12     170     1020   5.8e-03      908
+    14     832     5824   3.7e-03     5600
+    16    4301    34408   2.4e-03    35270
+    18   23012   207108   1.6e-03   224876
+  PASS  (a) m <= 18
+  PASS  (a+) m <= 18
+  PASS  (a) growth site by site and all subsets of boxes give the same numbers, m <= 16
+
+Islands in d = 3: m = |dV|, number up to translation, N(m), N(m)/(12e)^m, N_0(m)
+     6       1        2   1.7e-09        1
+    10       3       10   7.3e-15        6
+    12       6       24   1.7e-17       12
+    14      15       70   4.5e-20       45
+    16      51      272   1.7e-22      156
+    18     133      798   4.6e-25      482
+    20     426     2840   1.5e-27     1752
+    22    1248     9152   4.6e-30     5574
+    24    3892    31136   1.5e-32    19500
+    26   12087   104754   4.7e-35    65478
+    28   37734   352184   1.5e-37   222420
+  PASS  (a) m <= 28
+  PASS  (a+) m <= 28
+  PASS  (a) growth site by site and all subsets of boxes give the same numbers, m <= 16
+  PASS  (a) N(m) is m/d times the number up to translation
+
+The series for d = 2
+  PASS  (b) W(b) has no power of x below 2 order(b)
+  PASS  (b) P_m(1) agrees with Onsager's formula, m <= 40
+  PASS  (b) deg P_m <= (m/4)^2, m <= 40
+  PASS  (b) P_{4s} has degree s^2 and leading coefficient 1, s = 1, ..., 10
+        P_4 = 1 z^1
+        P_6 = 2 z^2
+        P_8 = 1 z^4 + 6 z^3 - 5/2 z^2
+        P_10 = 2 z^6 + 8 z^5 + 18 z^4 - 16 z^3
+        P_12 = 1 z^9 + 6 z^8 + 22 z^7 + 40 z^6 + 43 z^5 - 85 z^4 + 31/3 z^3
+
+The series for d = 3
+  PASS  (b) W(b) has no power of x below 2 order(b)
+  PASS  (b) deg P_m <= (m/6)^(3/2), m <= 30
+  PASS  (b) P_6 and P_24 have the degrees 1 and 8 and the leading coefficient 1
+
+The constants
+  PASS  (c) the closed forms of B and B_d agree with their partial sums
+  PASS  (c) d = 2: B < 1/280
+             B < 0.0034181 = 1/292.6
+  PASS  (c) d = 2: 4/280 < a and 4B <= a
+             4B < 0.01367
+  PASS  (c) d = 2: 1/2 + 54/280 < 1
+             and 1/2 + 54B < 0.6846
+  PASS  (c) d = 2, ..., 50: B_d <= 1/29000
+             the largest is B_2 = 1/30216.4
+  PASS  (c) d = 2, ..., 50: 1/d + 6(d-1)(1+2d^2) B_d < 1
+             the largest value is 0.50179 at d = 2
+  PASS  (c) d = 2, ..., 50: 1/(1500(d-1)) <= w/(2e)
+             with 1418.89 in place of 1500 equality holds at d = 2
+  PASS  (c) d > 50: B_{d+1}/B_d = (30d+31)/(256(30d+1)) < 1/170, and (d-1)(1+2d^2) grows at most by 38/9 per step
+             so B_d, 1/d + 6(d-1)(1+2d^2) B_d and a decrease in d, and d = 2 is the worst case
+  PASS  (c) the sum over n of n(n+1) 2 * 4^-(n+1) is 16/27 <= 3/5, and (3/5)/280 < 1/400
+  PASS  (d) the sum over j of j^(1/2) 16^-(j^(1/2)) is at most 784/3375 < 1
+  PASS  (d) d = 2, ..., 50: (0.9 + 4B)/(2d) + 12 d^2 (d-1) B <= 1
+             the largest value is 0.4000 at d = 2
+  PASS  (d) 2d log 2 - 1/(d-1) >= 1 for d = 2, that is e^2 <= 16, and hence for d > 2
+  PASS  (d) 2B <= 1 and 1/0.45 <= 3
+
+PASS: 0 failed items, 18 s
+exit status 0
+
+==============================================================================
+$ python3 series.py
+==============================================================================
+m =  4  degree  1  bound  1.00  leading coefficient 1  P_m(1) = 1 as in Onsager's solution  PASS
+m =  6  degree  2  bound  2.25  leading coefficient 2  P_m(1) = 2 as in Onsager's solution  PASS
+m =  8  degree  4  bound  4.00  leading coefficient 1  P_m(1) = 9/2 as in Onsager's solution  PASS
+m = 10  degree  6  bound  6.25  leading coefficient 2  P_m(1) = 12 as in Onsager's solution  PASS
+m = 12  degree  9  bound  9.00  leading coefficient 1  P_m(1) = 112/3 as in Onsager's solution  PASS
+m = 14  degree 12  bound 12.25  leading coefficient 2  P_m(1) = 130 as in Onsager's solution  PASS
+m = 16  degree 16  bound 16.00  leading coefficient 1  P_m(1) = 1961/4 as in Onsager's solution  PASS
+exit status 0
+
+==============================================================================
+$ python3 strength.py
+==============================================================================
+PASS n=2 s=2 k=0: highest frequency 4, amplitude 1 * exp(-4/2)
+PASS n=2 s=3 k=0: highest frequency 9, amplitude 1 * exp(-9/2)
+PASS n=2 s=2 k=1: highest frequency 4, amplitude -8 * exp(-4/2)
+PASS n=2 s=3 k=1: highest frequency 9, amplitude -18 * exp(-9/2)
+PASS n=2 s=2 k=5: highest frequency 4, amplitude -4096/15 * exp(-4/2)
+PASS n=2 s=3 k=5: highest frequency 9, amplitude -78732/5 * exp(-9/2)
+PASS n=2 s=2 k=8: highest frequency 4, amplitude 131072/315 * exp(-4/2)
+PASS n=2 s=3 k=8: highest frequency 9, amplitude 9565938/35 * exp(-9/2)
+PASS n=2 s=2 k=12: highest frequency 4, amplitude 67108864/467775 * exp(-4/2)
+PASS n=2 s=3 k=12: highest frequency 9, amplitude 4649045868/1925 * exp(-9/2)
+PASS n=3 s=2 k=0: highest frequency 4, amplitude 1 * exp(-4/3)
+PASS n=3 s=3 k=0: highest frequency 9, amplitude 1 * exp(-9/3)
+PASS n=3 s=2 k=1: highest frequency 4, amplitude -8 * exp(-4/3)
+PASS n=3 s=3 k=1: highest frequency 9, amplitude -18 * exp(-9/3)
+PASS n=3 s=2 k=5: highest frequency 4, amplitude -4096/15 * exp(-4/3)
+PASS n=3 s=3 k=5: highest frequency 9, amplitude -78732/5 * exp(-9/3)
+PASS n=3 s=2 k=8: highest frequency 4, amplitude 131072/315 * exp(-4/3)
+PASS n=3 s=3 k=8: highest frequency 9, amplitude 9565938/35 * exp(-9/3)
+PASS n=3 s=2 k=12: highest frequency 4, amplitude 67108864/467775 * exp(-4/3)
+PASS n=3 s=3 k=12: highest frequency 9, amplitude 4649045868/1925 * exp(-9/3)
+exit status 0
+
+==============================================================================
+$ python3 figure.py
+==============================================================================
+real    x = 0.3: |Re h| <= 0.0000, distance from the curve <= 2.7e-15, |D - i pi (2k+1)/64| <= 9.0e-06
+complex x = (0.2763+0.1168j): |Re h| <= 0.0083, distance from the curve <= 4.6e-06, |D - i pi (2k+1)/64| <= 1.0e-05
+PASS
+exit status 0

@@ -1,0 +1,831 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,tikz}
+\usetikzlibrary{decorations.pathmorphing}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ro}{\varrho}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\Half}{\mathbb H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\V}{\mathcal V}
+\newcommand{\inn}[1]{#1^{\circ}}
+\newcommand{\Capa}{\operatorname{cap}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\title{The Lee--Yang circle is a natural boundary\\ for the Ising model at almost every low temperature}
+\author{Shivanshu Purohit\\[2pt]{\small Independent researcher}}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Since Langer's work of 1967 the free energy of a metastable magnet has often been defined by continuing the free energy of the stable state analytically around the point of zero field, through complex values of the field. We prove that at almost every low temperature the nearest-neighbour Ising model on $\Z^d$, $d\ge2$, has no such continuation. At these temperatures the whole imaginary axis is a natural boundary of the pressure, which is a holomorphic function of the complex field $h$ for $\Re h>0$. In two dimensions this holds for all inverse temperatures $\beta>2$ outside a set of logarithmic capacity zero, which has Hausdorff dimension zero. At low temperature all derivatives of the pressure extend continuously to the axis, and the $k$th one is at most of the order $(k!)^{d/(d-1)}$, up to factors $C^k$. At almost every low temperature this order is reached on every interval of the axis for infinitely many $k$. Isakov found it at zero field in 1984. In the language of the lattice gas, the pressure of the vapour cannot be continued past the condensation point at these temperatures, along any path in the complex plane of the activity. The proof rests on the facts that the surface of a droplet is an integer and that no droplet has a larger volume than the cube with the same surface. It uses a version of Pirogov--Sinai theory in which the temperature and the field are both complex, and the two-constants theorem, which carries a supposed continuation from many real temperatures to a complex neighbourhood of zero temperature. The lifetime of a metastable state is a property of the dynamics and is not affected.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The question}
+
+Reverse the field on a cold magnet and it keeps pointing the wrong way for a while. A vapour that is slightly too dense behaves in the same way before it condenses. In mean-field theories the free energy of such a metastable state is found by following the formula for the stable state through the transition point. Andreev \cite{An}, Fisher \cite{Fi} and Langer \cite{La} argued with droplet models that this is not possible for short-range forces, because the free energy has a very weak singularity at the transition. Langer continued the free energy beyond the singularity, through complex values of the field, and took the result for the free energy of the metastable state. Its small imaginary part is connected with the rate of decay \cite{La,La69}. This picture has been used ever since.
+
+For the Ising model Isakov \cite{Is84} proved in 1984 that the singularity at zero field exists at low temperature. Whether one can go around it was left open. Newman and Schulman conjectured in 1977 that a continuation exists \cite{NS}, and the question has been asked in print at least since 2001 \cite{McC,FP04a,Pf,SaSo}. The textbook of Friedli and Velenik \cite[Section 3.10.9]{FV} describes two scenarios for the Ising model. In the first one the pressure has a continuation across some interval of the imaginary axis, in the second one the axis is a natural boundary, and the book leaves open which of them occurs. We show that it is the second one at almost every low temperature (Figure~\ref{fig}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.05]
+\fill[black!8] (0,-1.75) rectangle (3.3,1.75);
+\draw[->] (-3.3,0)--(3.6,0) node[right] {\small $\Re h$};
+\draw[line width=1.6pt] (0,-1.75)--(0,1.75) node[above] {\small $\Im h$};
+\fill (0,0) circle (2.2pt) node[below left] {\small $0$};
+\draw[->,densely dashed,line width=.7pt] (1.15,0) arc (0:86:1.15);
+\draw[->,densely dashed,line width=.7pt,black!45] (0,1.15) arc (90:176:1.15);
+\node at (1.75,-1.05) {\small $p_\beta$ holomorphic};
+\node at (-1.75,-.55) {\small metastable};
+\node at (-1.75,-.95) {\small state};
+\end{tikzpicture}
+\caption{The plane of the complex magnetic field $h$. The pressure of the stable state is holomorphic in the shaded half-plane. Langer's definition of a metastable free energy follows the dashed path around zero field. By Theorem~\ref{thm:main} the path is blocked, at almost every low temperature, wherever it meets the imaginary axis.}\label{fig}
+\end{figure}
+
+\subsection{The result}
+
+For a finite set $\Lambda\subset\Z^d$ let
+\[
+ Z_\Lambda(\beta,h)=\sum_{\sigma\in\{-1,1\}^\Lambda}\exp\Bigl(\beta\sum_{\{u,v\}}\sigma_u\sigma_v+h\sum_{v}\sigma_v\Bigr),
+\]
+where the first sum in the exponent runs over the pairs of nearest neighbours in $\Lambda$ and the second one over the sites of $\Lambda$. The field $h$ contains the factor $\beta$. For real $h$ the limit of $|\Lambda|^{-1}\log Z_\Lambda(\beta,h)$ along cubes is the pressure $p_\beta(h)$. By the theorem of Lee and Yang \cite{LY} the function $p_\beta$ on $(0,\infty)$ extends to a holomorphic function on the half-plane $\Half=\{h\in\C:\Re h>0\}$, which we also call $p_\beta$. We say that $p_\beta$ has a continuation across a point $\iu\theta$, $\theta\in\R$, if there are an open disc $D$ about $\iu\theta$ and a holomorphic function on $D$ that agrees with $p_\beta$ on $D\cap\Half$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$, and let $x_0=e^{-4}$ if $d=2$ and $x_0=1/(1500(d-1))$ if $d\ge3$. There is a set $X\subset(0,x_0)$ of logarithmic capacity zero such that for every $\beta$ with $e^{-2\beta}\in(0,x_0)\setminus X$ the function $p_\beta$ has no continuation across any point of the imaginary axis.
+\end{theorem}
+
+In two dimensions the condition $e^{-2\beta}<x_0$ means $\beta>2$, that is, temperatures below about $22\%$ of the critical one. In three dimensions it holds for $\beta>4.01$, below about $5.5\%$ of the critical temperature. We have not tried to make $x_0$ as large as possible. For $X$ we take the set of all $x\in(0,x_0)$ for which $p_\beta$ with $e^{-2\beta}=x$ has a continuation across some point of the imaginary axis. It is a countable union of compact sets of capacity zero. The corresponding set of $\beta$ has the same property, because $x\mapsto-\frac12\log x$ is a Lipschitz map on compact subsets of $(0,x_0)$. Sets of this kind have Hausdorff dimension zero and Lebesgue measure zero and contain no interval. In particular there are arbitrarily large $\beta$ to which the theorem applies.
+
+\begin{corollary}\label{cor:slit}
+Let $\beta$ be as in Theorem~\ref{thm:main}, and let $\delta>0$. There is no holomorphic function on the slit disc $\{h\in\C:|h|<\delta\}\setminus(-\delta,0]$ that agrees with $p_\beta$ for $\Re h>0$.
+\end{corollary}
+
+Indeed such a function would be a continuation across $\iu\delta/2$. For $d=2$ this settles problem PC-90754 of the Physics Commons \cite{PC} in the negative. The problem asks to prove or disprove that there is a number $\beta_0$ above the critical inverse temperature such that for every $\beta\ge\beta_0$ there are a $\delta>0$ and a holomorphic function on the slit disc that agrees with $p_\beta$ for $\Re h>0$. This is false, because for arbitrarily large $\beta$, and in fact for almost all $\beta>2$, there is no such $\delta$.
+
+The theorem can be said in two other ways. The first one concerns the zeros. Up to a factor without zeros $Z_\Lambda(\beta,h)$ is a polynomial of degree $|\Lambda|$ in $z=e^{-2h}$. By \cite{LY} its zeros lie on the unit circle, and their normalized distribution converges along cubes to a probability measure $\mu_\beta$ on the circle. For all temperatures with $e^{-2\beta}<x_0$ this measure has an infinitely differentiable density, and $p_\beta$ has a continuation across $\iu\theta$ if and only if the density is real-analytic near the point $e^{-2\iu\theta}$. The smoothness is a result of Isakov \cite[Corollary 1]{Is87}. We prove both statements in Section~\ref{sec:smooth}. So at almost every low temperature the density of the Lee--Yang zeros is a smooth function that is real-analytic on no arc.
+
+The second one concerns the lattice gas. Let each site of $\Z^d$ carry at most one particle, let each pair of particles on neighbouring sites have the energy $-J<0$, and let $\zeta$ be the activity and $b$ the inverse temperature. Let $P$ be the pressure of the gas times $b$, the limit of $|\Lambda|^{-1}\log\sum_{A\subset\Lambda}\zeta^{|A|}e^{bJn(A)}$, where $n(A)$ is the number of pairs of neighbouring sites in $A$. At low temperature the gas condenses at $\zeta_c=e^{-dbJ}$. The function $P$ is holomorphic for $|\zeta|<\zeta_c$, where it is the sum of its Mayer series.
+
+\begin{corollary}\label{cor:gas}
+If $e^{-bJ/2}\in(0,x_0)\setminus X$, the circle $|\zeta|=\zeta_c$ is a natural boundary of $P$.
+\end{corollary}
+
+At these temperatures the pressure of the supersaturated vapour in this model can therefore not be found by continuing the pressure of the vapour, whatever path one takes around $\zeta_c$. The proof of the corollary is a change of variables and is given at the end of Section~\ref{sec:real}.
+
+The singularities on the axis are weak, because $p_\beta$ and all its derivatives extend continuously to the closed half-plane if $e^{-2\beta}<x_0$ (Proposition~\ref{prop:smooth}). No finite number of derivatives shows the natural boundary. At zero field Isakov \cite{Is84} found that the one-sided derivatives of order $k$ grow like $(k!)^{d/(d-1)}$, up to factors $C^k$. The next theorem says that at almost every low temperature this order of growth is reached on every interval of the axis. Let $p_\beta^{(k)}(\iu\theta)$ be the limit of the $k$th derivative from the right.
+
+\begin{theorem}\label{thm:strength}
+Let $d\ge2$, and let $x_0$ be as in Theorem~\ref{thm:main}. There is a set $Y\subset(0,x_0)$ of logarithmic capacity zero with the following property. If $e^{-2\beta}\in(0,x_0)\setminus Y$ and $\Theta\subset\R$ is a nonempty open interval, there is a number $C>0$ such that
+\[
+ \sup_{\theta\in\Theta}|p_\beta^{(k)}(\iu\theta)|\ge C^{-k}\,(k!)^{d/(d-1)}\qquad\text{for infinitely many }k .
+\]
+\end{theorem}
+
+This is the exact order of growth, because $|p_\beta^{(k)}(\iu\theta)|\le3^k(k!)^{d/(d-1)}$ for all $k\ge2$ and $\theta\in\R$ if $e^{-2\beta}<x_0$ (Proposition~\ref{prop:smooth}). If $p_\beta$ had a continuation across a point of the axis, the derivatives near this point would be bounded by $C^kk!$. So Theorem~\ref{thm:strength} contains Theorem~\ref{thm:main}, up to the choice of the exceptional set. We prove Theorem~\ref{thm:main} first and separately, because its proof is simpler.
+
+\subsection{What the theorem does not say}\label{sec:notsay}
+
+The theorem says that exceptional temperatures are rare, and it does not decide whether a given temperature is one of them. The two properties of the pressure from which we derive it allow exceptions (Section~\ref{sec:exc}). Nothing is said about temperatures near the critical one, and nothing about the scaling limit there, the field theory in which Fonseca and Zamolodchikov \cite{FZ} found strong numerical evidence for a continuation in the whole plane without the negative real axis.
+
+The lifetime of a metastable state can be defined and computed from the dynamics. Schonmann and Shlosman \cite{SS} determined how it grows as the field tends to zero in the two-dimensional Ising model, at all temperatures below the critical one, and they do not need an analytic continuation for this. Metastable free energies that are defined by a restriction on the size of droplets are not affected either. What fails, at almost every low temperature, is the definition of such a quantity as an analytic continuation of the exact pressure. An approximate continuation does exist. If $e^{-2\beta}<x_0$, the proof of Proposition~\ref{prop:smooth} gives for every small $t>0$ a function that is holomorphic for $\Re h>-t$, differs there from $d\beta+h$ by at most $\frac1{280}$, and agrees with the pressure for $\Re h>0$ up to an error of at most $\exp(-c/t^{d-1})$, where $c>0$ depends only on $d$. By the three-lines theorem two functions with these properties differ for $\Re h\ge-t/2$ by at most $\exp(-c/(2t^{d-1}))$. In the theory of nucleation the decay rate of the metastable state in a field of strength $t$ has the same form, and in two dimensions this is proved in \cite{SS}.
+
+\subsection{Earlier work}\label{sec:earlier}
+
+Isakov \cite{Is84} showed that for $d\ge2$ and low temperature the one-sided derivatives of the pressure at $h=0$ grow like $(k!)^{d/(d-1)}$, up to factors $C^k$. His theorem concerns the point $h=0$, as is stated in \cite[Remark 2.4]{BLR}. In \cite[Section 5]{KR} it is quoted in the form that there is no continuation through any point of the unit circle, but no result of that paper depends on this. Theorem~\ref{thm:main} proves this form at almost every low temperature. Friedli and Pfister \cite{FP04b} extended Isakov's theorem to a large class of two-phase models.
+
+McCoy \cite{McC} suggested that natural boundaries occur at transitions of this kind. Basuev \cite[p.~99 of the Russian original]{Bas} supposed that in low-temperature models with several phases all boundary points of the region of analyticity are essential singularities of the pressure. Friedli and Pfister call the continuation around the singularity an open problem \cite{FP04a}, and so do Pfister \cite[Section 6]{Pf} and the textbook \cite{FV}. Salas and Sokal \cite[Section 7]{SaSo} ask for a rigorous answer in the low-temperature Ising model at imaginary field. Singularities on the boundary of the region in which a phase is stable were expected in \cite{BBCKK}. On the other side, Newman and Schulman \cite{NS} conjectured a continuation of the free energy of the Ising model from properties of its transfer matrix, the branch cut has been called widely accepted for the two-dimensional model \cite{Ru}, and numerical work was interpreted in this way \cite{GRN}. For droplets that do not interact, the continuation exists if their weights depend on the size in a sufficiently regular way \cite{Pe}.
+
+Several steps of our proof have predecessors. In his second paper Isakov \cite{Is87} studied lattice gases with complex temperature and complex chemical potential, and proved contour estimates up to the coexistence line for all complex inverse temperatures whose real part is above a fixed bound. Truncated phases with complex weights were treated by Borgs and Imbrie \cite{BI}. We give a complete proof of the estimates in Section~\ref{sec:complex}, because we need explicit constants and functions that are holomorphic in the temperature and the field together. That the coefficients of the droplet expansion have a leading term given by cubes was used by Luo and Tian \cite{LT,LT2}, Ma \cite{Ma} and Helminen \cite{He} to show that the pressure satisfies no algebraic differential equation. The idea to derive a common bound from a set of parameters of positive capacity and to continue with an inequality for polynomials appears in the work of P\'erez-Marco \cite{PM} on normal forms.
+
+\subsection{Idea of the proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=stealth,x=230cm,y=1.75cm]
+\draw[->] (-.0125,0)--(.0135,0) node[right] {\small $\Re h$};
+\draw[->] (0,-1.75)--(0,1.85) node[above] {\small $\Im h$};
+\foreach \a in {-.01,.01}{\draw (\a,.04)--(\a,-.04) node[below] {\scriptsize $\a$};}
+\draw (.0003,1.5708)--(-.0003,1.5708) node[left] {\scriptsize $\frac\pi2$};
+\draw (.0003,-1.5708)--(-.0003,-1.5708) node[left] {\scriptsize $-\frac\pi2$};
+\draw[line width=.5pt,black!55] plot[smooth] coordinates {
+(0.0000,-1.571)(0.0005,-1.532)(0.0010,-1.492)(0.0015,-1.453)(0.0020,-1.414)(0.0024,-1.374)(0.0029,-1.335)
+(0.0034,-1.296)(0.0039,-1.257)(0.0043,-1.217)(0.0048,-1.178)(0.0052,-1.139)(0.0056,-1.100)(0.0060,-1.060)
+(0.0064,-1.021)(0.0067,-0.982)(0.0071,-0.943)(0.0074,-0.903)(0.0076,-0.864)(0.0079,-0.825)(0.0080,-0.785)
+(0.0082,-0.746)(0.0083,-0.707)(0.0083,-0.668)(0.0083,-0.628)(0.0082,-0.589)(0.0081,-0.550)(0.0079,-0.510)
+(0.0076,-0.471)(0.0073,-0.432)(0.0068,-0.393)(0.0063,-0.353)(0.0058,-0.314)(0.0051,-0.275)(0.0044,-0.236)
+(0.0037,-0.196)(0.0030,-0.157)(0.0022,-0.118)(0.0015,-0.079)(0.0007,-0.039)(0.0000,0.000)(-0.0007,0.039)
+(-0.0015,0.079)(-0.0022,0.118)(-0.0030,0.157)(-0.0037,0.196)(-0.0044,0.236)(-0.0051,0.275)(-0.0058,0.314)
+(-0.0063,0.353)(-0.0068,0.393)(-0.0073,0.432)(-0.0076,0.471)(-0.0079,0.510)(-0.0081,0.550)(-0.0082,0.589)
+(-0.0083,0.628)(-0.0083,0.668)(-0.0083,0.707)(-0.0082,0.746)(-0.0080,0.785)(-0.0079,0.825)(-0.0076,0.864)
+(-0.0074,0.903)(-0.0071,0.943)(-0.0067,0.982)(-0.0064,1.021)(-0.0060,1.060)(-0.0056,1.100)(-0.0052,1.139)
+(-0.0048,1.178)(-0.0043,1.217)(-0.0039,1.257)(-0.0034,1.296)(-0.0029,1.335)(-0.0024,1.374)(-0.0020,1.414)
+(-0.0015,1.453)(-0.0010,1.492)(-0.0005,1.532)(0.0000,1.571)};
+\foreach \p in {{(0.0000,-1.546)},{(0.0000,-1.498)},{(0.0000,-1.450)},{(0.0000,-1.401)},{(0.0000,-1.353)},{(0.0000,-1.304)},{(0.0000,-1.256)},%
+{(0.0000,-1.207)},{(0.0000,-1.158)},{(0.0000,-1.110)},{(0.0000,-1.061)},{(0.0000,-1.013)},{(0.0000,-0.964)},{(0.0000,-0.915)},%
+{(0.0000,-0.866)},{(0.0000,-0.818)},{(0.0000,-0.769)},{(0.0000,-0.720)},{(0.0000,-0.671)},{(0.0000,-0.622)},{(0.0000,-0.573)},%
+{(0.0000,-0.523)},{(0.0000,-0.474)},{(0.0000,-0.425)},{(0.0000,-0.375)},{(0.0000,-0.326)},{(0.0000,-0.276)},{(0.0000,-0.226)},%
+{(0.0000,-0.176)},{(0.0000,-0.126)},{(0.0000,-0.075)},{(0.0000,-0.025)},{(0.0000,0.025)},{(0.0000,0.075)},{(0.0000,0.126)},%
+{(0.0000,0.176)},{(0.0000,0.226)},{(0.0000,0.276)},{(0.0000,0.326)},{(0.0000,0.375)},{(0.0000,0.425)},{(0.0000,0.474)},%
+{(0.0000,0.523)},{(0.0000,0.573)},{(0.0000,0.622)},{(0.0000,0.671)},{(0.0000,0.720)},{(0.0000,0.769)},{(0.0000,0.818)},%
+{(0.0000,0.866)},{(0.0000,0.915)},{(0.0000,0.964)},{(0.0000,1.013)},{(0.0000,1.061)},{(0.0000,1.110)},{(0.0000,1.158)},%
+{(0.0000,1.207)},{(0.0000,1.256)},{(0.0000,1.304)},{(0.0000,1.353)},{(0.0000,1.401)},{(0.0000,1.450)},{(0.0000,1.498)},%
+{(0.0000,1.546)}}{\draw[line width=.3pt,fill=white] \p circle (1.1pt);}
+\foreach \p in {{(0.0003,-1.546)},{(0.0009,-1.497)},{(0.0015,-1.448)},{(0.0021,-1.399)},{(0.0027,-1.350)},{(0.0033,-1.301)},{(0.0039,-1.252)},%
+{(0.0045,-1.203)},{(0.0050,-1.154)},{(0.0056,-1.105)},{(0.0061,-1.056)},{(0.0065,-1.007)},{(0.0070,-0.958)},{(0.0073,-0.908)},%
+{(0.0077,-0.859)},{(0.0079,-0.810)},{(0.0081,-0.761)},{(0.0083,-0.712)},{(0.0083,-0.662)},{(0.0083,-0.613)},{(0.0081,-0.564)},%
+{(0.0079,-0.514)},{(0.0076,-0.465)},{(0.0071,-0.416)},{(0.0065,-0.367)},{(0.0058,-0.318)},{(0.0050,-0.269)},{(0.0042,-0.220)},%
+{(0.0032,-0.171)},{(0.0023,-0.122)},{(0.0014,-0.073)},{(0.0005,-0.024)},{(-0.0005,0.024)},{(-0.0014,0.073)},{(-0.0023,0.122)},%
+{(-0.0032,0.171)},{(-0.0042,0.220)},{(-0.0050,0.269)},{(-0.0058,0.318)},{(-0.0065,0.367)},{(-0.0071,0.416)},{(-0.0076,0.465)},%
+{(-0.0079,0.514)},{(-0.0081,0.564)},{(-0.0083,0.613)},{(-0.0083,0.662)},{(-0.0083,0.712)},{(-0.0081,0.761)},{(-0.0079,0.810)},%
+{(-0.0077,0.859)},{(-0.0073,0.908)},{(-0.0070,0.958)},{(-0.0065,1.007)},{(-0.0061,1.056)},{(-0.0056,1.105)},{(-0.0050,1.154)},%
+{(-0.0045,1.203)},{(-0.0039,1.252)},{(-0.0033,1.301)},{(-0.0027,1.350)},{(-0.0021,1.399)},{(-0.0015,1.448)},{(-0.0009,1.497)},%
+{(-0.0003,1.546)}}{\fill \p circle (1pt);}
+\end{tikzpicture}
+\caption{The $64$ zeros of the partition function on the $8\times8$ torus in the plane of $h$, computed exactly. At $x=0.3$ they lie on the imaginary axis (circles). At the complex temperature $x=0.3\,e^{0.4\iu}$ they lie on a curve (dots). The line is the curve on which the free energies of the two phases have the same real part, computed from the droplet polynomials up to $x^{16}$, and no zero is farther from it than $5\cdot10^{-6}$. Isakov gives the first terms of a series for this curve in \cite[p.~437]{Is87}. The horizontal scale is stretched. The values of $x$ are larger than $x_0$, so that the effect can be seen.}\label{fig:zeros}
+\end{figure}
+
+
+Put $x=e^{-2\beta}$ and $z=e^{-2h}$. A droplet of $V$ reversed spins with a surface of $m$ bonds has the weight $x^mz^V$. The surface $m$ is an integer, and $V\le(m/2d)^{d/(d-1)}$ with equality for cubes. Hence for fixed $|z|<1$ and small $x$ the function $p_\beta(h)-d\beta-h$ is a power series in $x$, and the coefficient of $x^m$ is a polynomial in $z$. For $m=2ds^{d-1}$ this polynomial has the degree $s^d$, which is much larger than $m$ (Section~\ref{sec:droplets}).
+
+Suppose now that this function had a bounded extension, holomorphic in both variables, to all $x$ in a complex disc about $0$ and all $z$ in a neighbourhood of some point of the unit circle $|z|=1$. Then Cauchy's estimate in the variable $x$ would bound the polynomials by $C^m$ on a set that is larger than the unit disc in the sense of capacity. A polynomial of degree $s^d$ with leading coefficient at least $1$ grows on such a set like $\kappa^{s^d}$ with some $\kappa>1$, and this is a contradiction (Section~\ref{sec:end}).
+
+The work lies in the passage from the temperatures at which a continuation is supposed to exist, which form a set of real numbers, to a complex disc about $x=0$. For complex $x$ the free energies of the plus and the minus phase have the same real part on a curve that in general leaves the imaginary axis (Figure~\ref{fig:zeros}). In Section~\ref{sec:complex} we stay close to this curve on the side of the plus phase. For every $n\ge2$ there is a function $h_n(x)$ that is holomorphic in the disc $|x|<x_0$, the same disc for all $n$, such that $h_n(x)$ has a distance of about $1/(2n)$ from the curve and the pressure is holomorphic in $h$ up to the distance $1/(4n)$ from $h_n(x)$. If the temperatures with a continuation do not form a set of capacity zero, then for a set of them that is still large enough the second distance is at least some $\eta>0$ that does not depend on $n$. The two-constants theorem interpolates between the two bounds. For all complex $x$ in a smaller disc the radius of convergence about $h_n(x)$ is at least of the order $n^{-(1-\omega)}\eta^\omega$ with some $\omega>0$ that does not depend on $n$. For large $n$ this is much more than $1/n$, and so the pressure continues across the curve for all these $x$ (Section~\ref{sec:disc}). In several complex variables it is well known that holomorphic extension propagates along complex curves in the boundary of a domain \cite{HT}. The curves on which the two phases differ by a constant phase factor play this role here. In \cite{HT} the function extends to a full neighbourhood of one point of the curve. We only have extensions in $h$ at a set of real temperatures, and the two-constants theorem takes the place of this assumption.
+
+The proof of Theorem~\ref{thm:strength} uses the same two bounds, but there $n$ and the order $k$ of the derivative tend to infinity together. A bound on the derivatives that is better than expected at real temperatures then becomes a bound on the coefficient of $x^k$ in the $k$th derivative at $h_n(x)$. As a function of $\Im h$ this coefficient is a trigonometric polynomial, and the largest droplet gives its highest frequency an amplitude that is too large for the bound (Section~\ref{sec:strength}).
+
+\section{Droplets}\label{sec:droplets}
+
+\subsection{Notation}
+
+A bond is a pair of nearest neighbours of $\Z^d$. For a finite set $W\subset\Z^d$ let $\partial W$ be the set of bonds with exactly one end in $W$, and let $|\partial W|$ be their number. Put $x=e^{-2\beta}$ and $z=e^{-2h}$ and define the polynomials
+\begin{equation}\label{Z}
+ Z_+(W;x,z)=\sum_{A\subset W}x^{|\partial A|}z^{|A|},\qquad
+ Z_-(W;x,z)=\sum_{A\subset W}x^{|\partial A|}z^{|W|-|A|}=z^{|W|}Z_+(W;x,1/z).
+\end{equation}
+The first one is the partition function in $W$ with plus spins outside, divided by the weight of the configuration without minus spins. Here $A$ is the set of the minus spins. In the second one the spins outside are minus and $A$ is the set of the plus spins. In both of them $z$ counts the minus spins in $W$. We set $Z_\pm(\varnothing)=1$ and often leave out the arguments $x$ and $z$.
+
+\subsection{Polymer expansions}
+
+We use the theorem of Koteck\'y and Preiss from 1986 in the form that Ueltschi gives to it \cite[Theorem 1]{Ue}. Let $\mathcal P$ be a countable set, whose elements are called polymers, with a symmetric relation of incompatibility, and let every polymer be incompatible with itself. Give each polymer $P$ a complex weight $K(P)$. For a finite set $\mathcal Q\subset\mathcal P$ let $\Xi(\mathcal Q)$ be the sum of $\prod_{P\in\mathcal R}K(P)$ over all sets $\mathcal R\subset\mathcal Q$ of pairwise compatible polymers. Suppose that there are numbers $v(P)\ge|K(P)|$ and $a(P)\ge0$ such that
+\begin{equation}\label{KP}
+ \sum_{P'}v(P')\,e^{a(P')}\le a(P)\qquad\text{for all }P,
+\end{equation}
+where the sum runs over the polymers $P'$ that are incompatible with $P$. Then $\Xi(\mathcal Q)\ne0$ and
+\begin{equation}\label{cluster}
+ \log\Xi(\mathcal Q)=\sum_{\Gamma\text{ in }\mathcal Q}\Phi(\Gamma),\qquad
+ \sum_{\Gamma\ni P}|\Phi(\Gamma)|\le v(P)\,e^{a(P)} .
+\end{equation}
+The sums run over clusters. A cluster $\Gamma$ is a finite nonempty family of polymers, repetitions allowed, that cannot be divided into two nonempty parts such that every polymer of the first part is compatible with every polymer of the second one. Its weight $\Phi(\Gamma)$ is the product of the weights of its members times a number that depends only on which of its members are equal and which are incompatible, and this number is $1$ if $\Gamma$ has one member. The first equation in \eqref{cluster} defines the branch of the logarithm. It is continuous in the weights and vanishes when all weights vanish. The second bound remains true if every factor $|K(P)|$ in $|\Phi(\Gamma)|$ is replaced by $v(P)$. The theorem is usually stated for finite sets of polymers. Since the bounds do not depend on the set, they hold for countable sets as well.
+
+In this paper polymers are finite nonempty subsets of $\Z^d$, and the weights are invariant under translations. The support $S(\Gamma)$ is the union of the members of $\Gamma$. We order $\Z^d$ lexicographically and write $\min S$ for the first site of a finite set $S$. The contribution of the clusters per site is
+\begin{equation}\label{f}
+ f=\sum_{\Gamma:\,\min S(\Gamma)=0}\Phi(\Gamma).
+\end{equation}
+
+\subsection{The droplet polynomials}
+
+\begin{lemma}\label{lem:iso}
+Every finite set $A\subset\Z^d$ satisfies $|A|\le(|\partial A|/2d)^{d/(d-1)}$.
+\end{lemma}
+
+\begin{proof}
+Let $\pi_iA$ be the projection of $A$ along the $i$th coordinate axis. A line that is parallel to this axis and meets $A$ contains at least two bonds of $\partial A$, so $|\partial A|\ge2\sum_i|\pi_iA|$. The inequality of Loomis and Whitney says that $|A|^{d-1}\le\prod_i|\pi_iA|$. For a proof let $(X_1,\dots,X_d)$ be uniformly distributed on $A\ne\varnothing$. The entropy of the variables $X_j$ with $j\ne i$ is at most $\log|\pi_iA|$, and it is at least $\sum_{j\ne i}H(X_j\mid X_1,\dots,X_{j-1})$, because conditioning on more variables does not raise an entropy. The sum of these lower bounds over $i$ is $(d-1)\sum_jH(X_j\mid X_1,\dots,X_{j-1})=(d-1)\log|A|$. With the inequality between the arithmetic and the geometric mean we get $|\partial A|\ge2d\,|A|^{(d-1)/d}$.
+\end{proof}
+
+\begin{lemma}\label{lem:droplet}
+There are polynomials $P_1,P_2,\dots$, and for every $r\in(0,1)$ there is a number $\ro(r)>0$, such that the series
+\begin{equation}\label{F0}
+ F_0(x,z)=\sum_{m\ge1}x^mP_m(z)
+\end{equation}
+converges to a bounded holomorphic function on $\{|x|<\ro(r)\}\times\{|z|<r\}$ and
+\begin{equation}\label{limF0}
+ F_0(x,z)=\lim_\Lambda|\Lambda|^{-1}\log Z_+(\Lambda;x,z)\qquad(0<x<\ro(r),\ 0<z<r)
+\end{equation}
+along cubes $\Lambda$. If $P_m$ is not zero, its degree is at most $(m/2d)^{d/(d-1)}$. For $m=2ds^{d-1}$, $s\in\N$, the degree is $s^d$ and the leading coefficient is a positive integer.
+\end{lemma}
+
+\begin{proof}
+A droplet is a finite nonempty set $P\subset\Z^d$ that is connected through bonds. A finite set $A$ is the union of its connected components $P_1,\dots,P_k$, and $|\partial A|=\sum_i|\partial P_i|$. Therefore $Z_+(W)$ is the polymer sum of the droplets in $W$ with the weights $x^{|\partial P|}z^{|P|}$, where two droplets are compatible if they are disjoint and no bond joins them.
+
+Let $|x|\le\ro$ and $|z|\le r$. We check \eqref{KP} with $v(P)=\ro^{|\partial P|}r^{|P|}$ and $a(P)=c|P|$, where $c=\frac12\log(1/r)$. Then $v(P)e^{a(P)}=\ro^{|\partial P|}r^{|P|/2}$. Choose $p$ with $\sqrt r<p<1$ and let the sites of $\Z^d$ be occupied independently with probability $p$. The connected component of the origin in the set of occupied sites is equal to $P$ with the probability $p^{|P|}(1-p)^{j(P)}$, where $j(P)\le|\partial P|$ is the number of sites outside $P$ with a neighbour in $P$. These probabilities add up to at most $1$. Since $|\partial P|\ge2d$, we have for $\ro\le1-p$
+\[
+ \sum_{P\ni0}\ro^{|\partial P|}r^{|P|/2}\le\Bigl(\frac{\ro}{1-p}\Bigr)^{2d}\sum_{P\ni0}(1-p)^{|\partial P|}p^{|P|}\le\Bigl(\frac{\ro}{1-p}\Bigr)^{2d}.
+\]
+A droplet that is incompatible with $P$ contains one of the at most $(2d+1)|P|$ sites that belong to $P$ or have a neighbour in $P$. So \eqref{KP} holds if $(2d+1)(\ro/(1-p))^{2d}\le c$, and we choose $\ro=\ro(r)$ accordingly.
+
+Let $F_0$ be the sum \eqref{f} for these weights. By \eqref{cluster} the sum of $|\Phi(\Gamma)|$ over all clusters whose support contains a given site is at most $c$. In particular $|F_0|\le c$, and $F_0$ is holomorphic. For a cube $\Lambda$ the number $|\Lambda|F_0$ is the sum of $\Phi(\Gamma)$ over the clusters with $\min S(\Gamma)\in\Lambda$, and $\log Z_+(\Lambda)$ is the sum over the clusters in $\Lambda$. The clusters that appear only in the first sum have a connected support that meets $\Lambda$ and its complement. They contain one of the sites of $\Lambda$ with a neighbour outside, and the number of these sites divided by $|\Lambda|$ tends to zero. This proves \eqref{limF0}, where the logarithm is real because the weights are positive.
+
+Let $m$ be the sum of $|\partial P_i|$ over the members of a cluster. For given $m$ there are only finitely many clusters with $\min S(\Gamma)=0$, because each member has $|\partial P_i|\ge2d$ and at most $(m/2d)^{d/(d-1)}$ sites and the support is connected. Their weights are multiples of $x^mz^V$ with
+\[
+ V=\sum_i|P_i|\le\sum_i\Bigl(\frac{|\partial P_i|}{2d}\Bigr)^{d/(d-1)}\le\Bigl(\frac m{2d}\Bigr)^{d/(d-1)} .
+\]
+This gives \eqref{F0} with polynomials $P_m$ and the bound for their degrees. The second inequality is strict if the cluster has two or more members. For $m=2ds^{d-1}$ the bound is $s^d$. It can only be reached by a single droplet, whose weight is $x^mz^{s^d}$ with the factor $1$, and it is reached by the cube of side $s$.
+\end{proof}
+
+\section{Islands}\label{sec:islands}
+
+The radius $\ro(r)$ in Lemma~\ref{lem:droplet} tends to zero as $r\to1$. At a fixed temperature the lemma therefore says nothing about $z$ near the unit circle. In this section we write the partition functions in terms of larger units, whose inner parts are summed over.
+
+\subsection{Geometry}
+
+A unit square is a two-dimensional face of a cube of the lattice. It has four sites as corners and four bonds as sides. Two different sites are called $*$-adjacent if they are corners of a common unit square. So every site has $2d^2$ $*$-neighbours, and nearest neighbours are $*$-adjacent. A set of sites is $*$-connected if any two of its sites are joined by a path of successively $*$-adjacent sites in the set. Two different bonds are linked if they are sides of a common unit square. Every bond lies in $2(d-1)$ unit squares and is linked to $6(d-1)$ other bonds.
+
+An \emph{island} is a finite nonempty set $V\subset\Z^d$ such that $V$ and its complement are both $*$-connected. For a finite set $W$ let $I(W)$ be the set of sites of $W$ that have a $*$-neighbour outside $W$, let $O(W)$ be the set of sites outside $W$ that have a $*$-neighbour in $W$, and put $\inn W=W\setminus I(W)$. Let $\ell(W)$ be the longest side of the smallest box that contains $W$, counted in sites, and $\ell(\varnothing)=0$.
+
+\begin{lemma}\label{lem:island}
+Let $V$ be an island.
+\begin{enumerate}
+\item[(a)] Any two bonds of $\partial V$ are joined by a chain of successively linked bonds of $\partial V$.
+\item[(b)] $|I(V)|\le3(d-1)|\partial V|$ and $|O(V)|\le3(d-1)|\partial V|$.
+\item[(c)] $|V|\le\ell(V)|\partial V|/(2d)$ and $|\partial V|\ge2(d-1)\ell(V)+2$.
+\item[(d)] The complement of $\inn V$ is $*$-connected, $\ell(\inn V)\le\ell(V)-2$ if $\inn V\ne\varnothing$, and $|I(\inn V)|\le2d^2|I(V)|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $E$ be the set of all bonds of $\partial V$ that can be reached from a given one by such chains. A unit square contains an even number of bonds of $\partial V$, and if one of them is in $E$ all of them are. So every unit square contains an even number of bonds of $E$. A closed lattice path can be contracted to a point by steps that replace sides of a unit square by its other sides or remove a step and its reversal. It therefore passes through $E$ an even number of times. Hence there is a set $U\subset\Z^d$ such that $E$ consists of the bonds with exactly one end in $U$. Consider two corners of a unit square that both lie in $V$. If the square contains no bond of $E$, both corners are in $U$ or both are not. If it contains a bond of $E$, then its sides in $E$ are exactly its sides in $\partial V$. Hence $U$ and $V$ divide its corners into the same two parts, and again both corners are in $U$ or both are not. Since $V$ is $*$-connected, $V\subset U$ or $V\cap U=\varnothing$. The same holds for the complement of $V$. As $E$ is not empty, $U$ is $V$ or its complement, and $E=\partial V$.
+
+(b) A site of $I(V)$ or $O(V)$ is a corner of a unit square that has corners inside and outside $V$. Such a square contains at least two bonds of $\partial V$, and every bond lies in $2(d-1)$ squares, so there are at most $(d-1)|\partial V|$ such squares. At most three corners of each lie in $V$, and at most three outside.
+
+(c) A line that is parallel to the $i$th axis and meets $V$ contains at least two bonds of $\partial V$ and at most $\ell(V)$ sites of $V$. So there are at least $|V|/\ell(V)$ such lines for each $i$, and $|\partial V|\ge2d|V|/\ell(V)$. Since $V$ is $*$-connected, its projection to each axis is an interval. Take an axis $j$ for which this interval has the length $\ell(V)$. For each of the $d-1$ indices $i\ne j$ at least $\ell(V)$ lines parallel to the $i$th axis meet $V$, and for $i=j$ there is at least one.
+
+(d) Every site of $I(V)$ has a $*$-neighbour in the complement of $V$, which is $*$-connected. This gives the first statement. The sites of $V$ on the faces of its smallest box belong to $I(V)$, hence the second one. A site of $I(\inn V)$ has a $*$-neighbour outside $\inn V$, and this neighbour lies in $V$ and therefore in $I(V)$.
+\end{proof}
+
+Two sets of sites are \emph{separated} if they are disjoint and no site of one is $*$-adjacent to a site of the other. Two islands $V,V'$ are \emph{compatible} if they are separated or $V\subset\inn{V'}$ or $V'\subset\inn V$.
+
+\begin{lemma}\label{lem:compat}
+If two islands $V$ and $V'$ are not compatible, some unit square contains a bond of $\partial V$ and a bond of $\partial V'$. In particular $V'$ contains a corner of a unit square that contains a bond of $\partial V$, and $V\cup V'$ is $*$-connected.
+\end{lemma}
+
+\begin{proof}
+Suppose that there is no such square. If a unit square contains a bond of $\partial V$, then all its corners lie in $V'$ or none does. By Lemma~\ref{lem:island}(a) the same alternative holds for all these squares. So the ends of the bonds of $\partial V$ are all in $V'$ or all outside, and the same is true with $V$ and $V'$ exchanged. Let $s$ be a site of $V\cup V'$ with the largest first coordinate. By symmetry we may assume $s\in V$. The next site in the first direction belongs neither to $V$ nor to $V'$, so it is the end of a bond of $\partial V$ and not in $V'$. Hence no end of a bond of $\partial V$ lies in $V'$, and no unit square that contains a bond of $\partial V$ has a corner in $V'$.
+
+If $V'$ had sites inside and outside $V$, it would contain a site of $V$ and a site outside $V$ that are $*$-adjacent. Their unit square contains a bond of $\partial V$ and has corners in $V'$, which is impossible. So $V'\cap V=\varnothing$ or $V'\subset V$. In the first case $V$ and $V'$ are separated, since a unit square with corners in both of them contains bonds of $\partial V$. In the second case no site of $V'$ has a $*$-neighbour outside $V$, for the same reason, and $V'\subset\inn V$. In both cases $V$ and $V'$ are compatible.
+
+For the last statement, a unit square that contains bonds of both boundaries has corners in $V$ and in $V'$.
+\end{proof}
+
+\begin{lemma}\label{lem:outside}
+The complement of the union of finitely many pairwise separated islands $V_1,\dots,V_k$ is $*$-connected.
+\end{lemma}
+
+\begin{proof}
+Join two sites of the complement by a lattice path. Suppose that it meets $V_1$. It enters $V_1$ for the first time and leaves it for the last time through bonds of $\partial V_1$. By Lemma~\ref{lem:island}(a) these bonds are joined by a chain of linked bonds of $\partial V_1$, and the outer ends of two linked bonds are equal or $*$-adjacent. So the part of the path between the two bonds can be replaced by a $*$-path in $O(V_1)$. The set $O(V_1)$ does not meet any $V_i$, because the islands are separated. The new steps stay in $O(V_1)$, so the new path still enters and leaves the other islands through bonds. We treat $V_2,\dots,V_k$ in the same way.
+\end{proof}
+
+\subsection{The partition functions as sums over islands}
+
+It is convenient to normalize $Q_+(W)=Z_+(W;x,z)$ and $Q_-(W)=z^{-|W|}Z_-(W;x,z)$, so that $Q_-(W)$ is $Q_+(W)$ with $1/z$ in place of $z$.
+
+\begin{lemma}\label{lem:outer}
+Let $W$ be a finite set with $*$-connected complement and let $\sigma\in\{+,-\}$. Then
+\begin{equation}\label{outer}
+ Q_\sigma(W)=\sum_{\V}\prod_{V\in\V}x^{|\partial V|}z^{\sigma|V|}Q_{-\sigma}(\inn V),
+\end{equation}
+where $\V$ runs over all sets of pairwise separated islands contained in $W$, including the empty set.
+\end{lemma}
+
+\begin{proof}
+We may take $\sigma=+$. Let $A\subset W$ be the set of the minus sites, and call all other sites of $\Z^d$ plus. The complement of $W$ is contained in one $*$-connected component $E$ of the set of plus sites. Let $V_1,\dots,V_k$ be the $*$-connected components of the complement of $E$. They are contained in $W$ and pairwise separated. Since $\Z^d$ is $*$-connected, each of them is $*$-adjacent to $E$. So the complement of $V_i$, which consists of $E$ and the other components, is $*$-connected, and $V_i$ is an island. A site of $I(V_i)$ has a $*$-neighbour outside $V_i$, and this neighbour lies in $E$. Hence the site is minus, because otherwise it would belong to $E$.
+
+Conversely, let $V_1,\dots,V_k\subset W$ be pairwise separated islands. Let the sites of all $I(V_i)$ be minus and the sites outside $\bigcup_iV_i$ plus, and choose the signs in $\bigcup_i\inn{V_i}$ freely. By Lemma~\ref{lem:outside} the set $E=\Z^d\setminus\bigcup_iV_i$ is $*$-connected. Its $*$-neighbours belong to the sets $I(V_i)$ and are minus. So $E$ is the component considered above, and $V_1,\dots,V_k$ are the islands of this configuration.
+
+Fix the islands and sum over the signs in the sets $\inn{V_i}$. The bonds of $\partial V_i$ join minus sites to plus sites. All other bonds between sites of different sign lie inside some $V_i$, and the sites of $V_i\setminus\inn{V_i}$ are minus. So the sum is $\prod_ix^{|\partial V_i|}z^{|I(V_i)|}Z_-(\inn{V_i})$, and $z^{|I(V)|}Z_-(\inn V)=z^{|V|}Q_-(\inn V)$.
+\end{proof}
+
+If $Q_\sigma(\inn V)\ne0$ we define the weight
+\begin{equation}\label{K}
+ K_\sigma(V)=x^{|\partial V|}z^{\sigma|V|}\,\frac{Q_{-\sigma}(\inn V)}{Q_\sigma(\inn V)},\qquad\text{so that}\qquad
+ K_+(V)=x^{|\partial V|}z^{|I(V)|}\,\frac{Z_-(\inn V)}{Z_+(\inn V)} .
+\end{equation}
+The second expression for $K_+(V)$ also makes sense at $z=0$, and there it vanishes. For an integer $n\ge0$ and a finite set $U$ let $\Xi^{(n)}_\sigma(U)$ be the sum of $\prod_{V\in\mathcal G}K_\sigma(V)$ over all sets $\mathcal G$ of pairwise compatible islands $V\subset U$ with $\ell(V)\le n$.
+
+\begin{lemma}\label{lem:gas}
+Suppose that $Q_\sigma(\inn V)\ne0$ for all islands $V\subset U$ with $\ell(V)\le n$. Then
+\begin{equation}\label{gasb}
+ \Xi^{(n)}_\sigma(U)=\sum_\V\prod_{V\in\V}x^{|\partial V|}z^{\sigma|V|}Q_{-\sigma}(\inn V),
+\end{equation}
+where $\V$ runs over all sets of pairwise separated islands $V\subset U$ with $\ell(V)\le n$. If the complement of $U$ is $*$-connected and $\ell(U)\le n$, then $\Xi_\sigma^{(n)}(U)=Q_\sigma(U)$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $\ell(U)$. The case $U=\varnothing$ is trivial. In a set of pairwise compatible islands the maximal ones are pairwise separated, and each of the others is contained in $\inn V$ for exactly one maximal $V$. Conversely, sets of pairwise compatible islands in the sets $\inn V$ can be combined freely. Hence $\Xi^{(n)}_\sigma(U)$ is the sum over $\V$ of $\prod_{V\in\V}K_\sigma(V)\,\Xi^{(n)}_\sigma(\inn V)$. By Lemma~\ref{lem:island}(d) the complement of $\inn V$ is $*$-connected and $\ell(\inn V)<\ell(V)\le\min(n,\ell(U))$. So $\Xi_\sigma^{(n)}(\inn V)=Q_\sigma(\inn V)$ by induction, and this cancels the denominator of $K_\sigma(V)$. That is \eqref{gasb}. The last statement follows from \eqref{outer}, since all islands $V\subset U$ have $\ell(V)\le\ell(U)$.
+\end{proof}
+
+\subsection{Counting islands}
+
+\begin{lemma}\label{lem:count}
+Let $m\ge2d$. The number of islands $V$ with $0\in V$ and $|\partial V|=m$ is at most $\frac m2(6(d-1)e)^m$. For $d=2$ it is at most $\frac{m-2}2\,3^{m-1}$.
+\end{lemma}
+
+\begin{proof}
+Follow the first axis from the origin in the positive direction. The first bond on this half-line that leaves $V$ is one of its first $\ell(V)$ bonds, and $\ell(V)\le(m-2)/2$ by Lemma~\ref{lem:island}(c). So there are at most $(m-2)/2$ candidates for this bond. The finite set $V$ is determined by $\partial V$. Hence we have to count the sets $\partial V$ of $m$ bonds that contain a given bond.
+
+By Lemma~\ref{lem:island}(a) such a set is connected in the graph whose vertices are the bonds and whose edges are the pairs of linked bonds. All vertices of this graph have the degree $\Delta=6(d-1)$. Occupy the vertices independently with probability $1/\Delta$. A connected set of $m\ge2$ vertices has at most $\Delta m-2(m-1)\le(\Delta-1)m$ neighbours outside, so it is the component of the given vertex with a probability of at least $\Delta^{-m}(1-1/\Delta)^{(\Delta-1)m}\ge(\Delta e)^{-m}$. The number of these sets is therefore at most $(\Delta e)^m$.
+
+For $d=2$ consider the edges of the dual lattice that cross the bonds of $\partial V$. They form a connected graph in which every vertex has an even degree, because every unit square contains an even number of bonds of $\partial V$. So there is a closed walk that uses each of these $m$ edges once. Let it start with the given edge in a given direction. Then there are at most three possibilities for each of the other $m-1$ steps.
+\end{proof}
+
+We now fix the constants. Let $x_0$ be as in Theorem~\ref{thm:main} and put
+\begin{equation}\label{const}
+ w=2e\,x_0,\qquad B=\begin{cases}1/280&(d=2)\\ \sum_{m\ge2d}\frac m2\,16^{-m}&(d\ge3)\end{cases},\qquad \alpha=4(d-1)B .
+\end{equation}
+Then
+\begin{equation}\label{sumB}
+ \sum_{V\ni0}(we^\alpha)^{|\partial V|}\le B,\qquad B\le\frac1{280},\qquad \frac1d+6(d-1)(1+2d^2)B\le1 .
+\end{equation}
+For $d=2$ the numbers $|\partial V|$ are even and at least $4$. With $y=3we^\alpha=6e^{-3+1/70}<0.3031$ the sum in \eqref{sumB} is by Lemma~\ref{lem:count} at most
+\[
+ \frac13\sum_{k\ge2}(k-1)y^{2k}=\frac{y^4}{3(1-y^2)^2}<0.00342<\frac1{280},
+\]
+and $\frac12+\frac{54}{280}<1$. For $d\ge3$ we have $B=256^{-d}\bigl(\frac{16d}{15}+\frac8{225}\bigr)\le1.2\,d\,256^{-d}$. This gives the last two bounds and $\alpha<10^{-5}$. Hence $6(d-1)e\cdot we^\alpha=\frac{12e^2}{1500}e^\alpha<\frac1{16}$, and the first bound follows from Lemma~\ref{lem:count}.
+
+\begin{lemma}\label{lem:expansion}
+Let $K(V)$ be complex weights of the islands, invariant under translations, with $|K(V)|\le(wq)^{|\partial V|}$ for some $q\in[0,1]$. For finite $U\subset\Z^d$ let $\Xi(U)$ be the sum of $\prod_{V\in\mathcal G}K(V)$ over all sets $\mathcal G$ of pairwise compatible islands in $U$. Then $\Xi(U)\ne0$. With $\log\Xi(U)$ from \eqref{cluster} and $f$ from \eqref{f} we have
+\begin{equation}\label{bulk}
+ |f|\le B,\qquad \bigl|\log\Xi(U)-|U|f\bigr|\le B\,|I(U)| .
+\end{equation}
+Let $f^{(n)}$ be the sum \eqref{f} for the weights that agree with $K(V)$ if $\ell(V)\le n$ and vanish otherwise. Then
+\begin{equation}\label{cut}
+ |f-f^{(n)}|\le B\,q^{2n+4},\qquad |f^{(m)}-f^{(n)}|\le B\,q^{2n+4}\quad(m\ge n).
+\end{equation}
+If the weights are holomorphic functions of some parameters, so is $f$, and if they are continuous, so is $f$.
+\end{lemma}
+
+\begin{proof}
+We check \eqref{KP} with $v(V)=w^{|\partial V|}$ and $a(V)=\alpha|\partial V|$. By Lemma~\ref{lem:compat} an island that is incompatible with $V$ contains a corner of one of the unit squares that contain bonds of $\partial V$. There are at most $(d-1)|\partial V|$ such squares, with at most $4(d-1)|\partial V|$ corners. By \eqref{sumB} the left-hand side of \eqref{KP} is at most $4(d-1)|\partial V|B=a(V)$.
+
+The support of a cluster is $*$-connected by Lemma~\ref{lem:compat}. By \eqref{cluster} and \eqref{sumB} the sum of $|\Phi(\Gamma)|$ over all clusters whose support contains a given site is at most $B$. This gives $|f|\le B$. The number $|U|f$ is the sum of $\Phi(\Gamma)$ over the clusters with $\min S(\Gamma)\in U$. If such a cluster is not contained in $U$, its support contains a site of $I(U)$, because it is $*$-connected and meets $U$ and the complement of $U$. This proves \eqref{bulk}. The clusters that contribute to the differences in \eqref{cut} have a member with $\ell(V)\ge n+1$, and $|\partial V|\ge2n+4$ by Lemma~\ref{lem:island}(c). Since $|K(V)|\le q^{|\partial V|}v(V)$ and $q\le1$, the weight of such a cluster is at most $q^{2n+4}$ times the same expression with $v(V)$ in place of $|K(V)|$, and the sum of the latter over the clusters with $\min S(\Gamma)=0$ is at most $B$. The last statement follows from the uniform convergence of the series.
+\end{proof}
+
+\section{Real temperatures}\label{sec:real}
+
+\begin{lemma}\label{lem:LY}
+Let $0<x<1$ and $|z|<1$. Then $Z_+(W;x,z)\ne0$ and $|Z_-(W;x,z)|\le|Z_+(W;x,z)|$ for every finite set $W$.
+\end{lemma}
+
+\begin{proof}
+For $A\subset W$ let $e(A)$ be the number of bonds between $A$ and $W\setminus A$. By the theorem of Lee and Yang \cite{LY}, in the form with one variable for each site \cite{Rue}, the polynomial $\sum_{A\subset W}x^{e(A)}\prod_{v\in A}z_v$ has no zero with $|z_v|<1$ for all $v$. If $v$ has $k_v$ neighbours outside $W$, we put $z_v=x^{k_v}z$ and get the first statement. The coefficient of $z^{|W|}$ in $Z_+(W;x,z)$ is $x^{|\partial W|}\ne0$. Hence $Z_+(W;x,z)=\prod_j(1-w_jz)$ with $|W|$ factors and $|w_j|\le1$. Since the coefficients are real, the numbers $w_j$ are the numbers $\bar w_j$ in some order, and $Z_-(W;x,z)=\prod_j(z-w_j)=\prod_j(z-\bar w_j)$ by \eqref{Z}. The second statement follows from
+\[
+ |1-w_jz|^2-|z-\bar w_j|^2=(1-|z|^2)(1-|w_j|^2)\ge0 .\qedhere
+\]
+\end{proof}
+
+By this lemma and \eqref{K} the weights of all islands satisfy $|K_+(V)|\le x^{|\partial V|}$ for $0<x<1$ and $|z|<1$. For $0<x<w$ we can therefore apply Lemma~\ref{lem:expansion} to the weights $K_+(V)$ of all islands. Let $F(x,z)$ be the number $f$ that belongs to them. The function $F$ is continuous on $(0,w)\times\{|z|<1\}$ and holomorphic in $z$.
+
+\begin{lemma}\label{lem:pressure}
+For $e^{-2\beta}=x\in(0,w)$ we have
+\begin{equation}\label{pressure}
+ p_\beta(h)=d\beta+h+F(x,e^{-2h})\qquad(\Re h>0).
+\end{equation}
+For $0<z<1$ the numbers $|\Lambda|^{-1}\log Z_+(\Lambda;x,z)$ tend to $F(x,z)$ along cubes $\Lambda$. Moreover $F(x,z)=F_0(x,z)$ for $0<x<\min(w,\ro(r))$ and $|z|<r$, for every $r\in(0,1)$.
+\end{lemma}
+
+\begin{proof}
+Let $0<z<1$ and let $\Lambda$ be a cube. The weights $K_+(V)$ are positive, and $Z_+(\Lambda)=\Xi_+^{(n)}(\Lambda)$ for $n\ge\ell(\Lambda)$ by Lemma~\ref{lem:gas}. By \eqref{bulk} the real number $|\Lambda|^{-1}\log Z_+(\Lambda;x,z)$ tends to $F(x,z)$. With \eqref{limF0} this proves the last statement for $0<z<r$, and hence for $|z|<r$. For real $h>0$ the partition function with plus spins outside $\Lambda$ is
+\[
+ \exp\bigl(\beta(b(\Lambda)+|\partial\Lambda|)+h|\Lambda|\bigr)\,Z_+(\Lambda;x,e^{-2h}),
+\]
+where $b(\Lambda)$ is the number of bonds in $\Lambda$. It differs from $Z_\Lambda(\beta,h)$ by a factor between $e^{-\beta|\partial\Lambda|}$ and $e^{\beta|\partial\Lambda|}$. Since $b(\Lambda)/|\Lambda|\to d$ and $|\partial\Lambda|/|\Lambda|\to0$, we get \eqref{pressure} for real $h>0$, and both sides are holomorphic for $\Re h>0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gas} from Theorem~\ref{thm:main}]
+Put $x=e^{-bJ/2}$. A finite set $A$ satisfies $|\partial A|=2d|A|-2n(A)$, hence $\zeta^{|A|}e^{bJn(A)}=x^{|\partial A|}(\zeta x^{-2d})^{|A|}$. So the partition function of the gas in $\Lambda$ is $Z_+(\Lambda;x,\zeta/\zeta_c)$ with $\zeta_c=x^{2d}=e^{-dbJ}$, and $P(\zeta)=F(x,\zeta/\zeta_c)$ for $0<\zeta<\zeta_c$ and thus for $|\zeta|<\zeta_c$. By \eqref{pressure} a continuation of $P$ across a point of the circle $|\zeta|=\zeta_c$ would give a continuation of $p_\beta$ with $e^{-2\beta}=x$ across a point of the imaginary axis.
+\end{proof}
+
+\section{Complex temperatures}\label{sec:complex}
+
+From now on $x$ is a complex number with $|x|<x_0$ and $h$ is a complex number, with $z=e^{-2h}$. We put
+\begin{equation}\label{q}
+ q=\frac{|x|}{2x_0}<\frac12,\qquad\text{so that}\quad e|x|=wq,\qquad \delta_n=2Bq^{2n+2}\le2B\,4^{-(n+1)} .
+\end{equation}
+Then
+\begin{equation}\label{deltas}
+ \sum_{n\ge1}\delta_n\le\frac B6,\qquad\sum_{n\ge1}n(n+1)\delta_n\le\frac35B<\frac1{400} .
+\end{equation}
+
+\subsection{Two truncated phases}
+
+For $n\ge0$ let $f_\sigma^{(n)}=f_\sigma^{(n)}(x,h)$ be the number $f$ of Lemma~\ref{lem:expansion} for the weights that are equal to $K_\sigma(V)$ if $\ell(V)\le n$ and vanish otherwise, wherever these weights are defined and satisfy the assumption of the lemma. In particular $f_\sigma^{(0)}=0$. Put
+\[
+ D_n=-2h+f_-^{(n)}-f_+^{(n)},\qquad D_0=-2h .
+\]
+This is the pressure of the minus phase minus the pressure of the plus phase if only islands of size at most $n$ are allowed. The plus phase is favoured where $\Re D_n<0$. Let $\Sigma_n=\{u\in\C:|\Re u|<2/n\}$ and define
+\begin{equation}\label{G}
+ G_1=\{(x,h):|x|<x_0,\ D_0\in\Sigma_1\},\qquad G_{n+1}=\{(x,h)\in G_n:\ D_n(x,h)\in\Sigma_{n+1}\}.
+\end{equation}
+We write $G_n(x)$ for the set of all $h$ with $(x,h)\in G_n$. The next proposition shows in particular that $D_n$ is defined on $G_n$, so that \eqref{G} makes sense.
+
+\begin{proposition}\label{prop:A}
+Let $n\ge1$.
+\begin{enumerate}
+\item[(a)] On $G_n$ the weights $K_+(V)$ and $K_-(V)$ of all islands $V$ with $\ell(V)\le n$ are defined, that is, $Q_\pm(\inn V)\ne0$, and their moduli are at most $(e|x|)^{|\partial V|}$. The functions $f_\pm^{(n)}$ and $D_n$ are holomorphic on the open set $G_n$, and $|D_n-D_{n-1}|\le\delta_n$.
+\item[(b)] For $|x|<x_0$ the function $D_n(x,\cdot)$ maps $G_{n+1}(x)$ bijectively onto $\Sigma_{n+1}$. The inverse $H_n(x,u)$ is holomorphic on $\{|x|<x_0\}\times\Sigma_{n+1}$ and satisfies
+\begin{equation}\label{H}
+ \bigl|\partial_uH_n(x,u)+\tfrac12\bigr|\le\tfrac1{20},\qquad \bigl|H_n(x,u)+\tfrac u2\bigr|\le\tfrac B{12} .
+\end{equation}
+\end{enumerate}
+Part (b) also holds for $n=0$, with $H_0(x,u)=-u/2$.
+\end{proposition}
+
+\begin{proof}
+The statement for $n=0$ is clear. Let $n\ge1$ and suppose that (b) holds for $n-1$ and, if $n\ge2$, that (a) holds for $n-1$.
+
+(a) Let $(x,h)\in G_n$. Since $G_n\subset G_{n-1}$ for $n\ge2$, the bounds hold for islands with $\ell(V)\le n-1$. Let $\ell(V)=n$ and put $W=\inn V$. By Lemma~\ref{lem:island}(d) the complement of $W$ is $*$-connected and $\ell(W)<n$. By Lemma~\ref{lem:gas} with $n-1$ in place of $n$ and by \eqref{bulk},
+\[
+ Q_\sigma(W)\ne0,\qquad \bigl|\log|Q_\sigma(W)|-|W|\Re f^{(n-1)}_\sigma\bigr|\le B|I(W)| .
+\]
+So $K_\pm(V)$ is defined. For $x=0$ all weights vanish. For $x\ne0$ we get with $|W|=|V|-|I(V)|$
+\begin{align*}
+ \log\bigl(|x|^{-|\partial V|}|K_\pm(V)|\bigr)
+ &\le\pm\bigl(|V|\Re(-2h)+|W|\Re(f_-^{(n-1)}-f_+^{(n-1)})\bigr)+2B|I(W)|\\
+ &=\pm\bigl(|V|\Re D_{n-1}-|I(V)|\Re(f_-^{(n-1)}-f_+^{(n-1)})\bigr)+2B|I(W)|\\
+ &\le\tfrac2n|V|+2B|I(V)|+2B|I(\inn V)|\\
+ &\le\Bigl(\tfrac1d+6(d-1)(1+2d^2)B\Bigr)|\partial V|\le|\partial V|
+\end{align*}
+by the definition of $G_n$, Lemma~\ref{lem:island} and \eqref{sumB}. This proves the bounds for $K_\pm(V)$. The weights are quotients of polynomials in $x$, $e^{2h}$ and $e^{-2h}$ without zeros in the denominator, so Lemma~\ref{lem:expansion} shows that $f_\pm^{(n)}$ and $D_n$ are holomorphic. By \eqref{cut} each of the two differences in $D_n-D_{n-1}$ is at most $Bq^{2n+2}$.
+
+(b) Fix $x$. By assumption $u=D_{n-1}(x,h)$ is a coordinate on $G_n(x)$ with values in $\Sigma_n$, and $h=H_{n-1}(x,u)$. In this coordinate $D_n=u+r_n(u)$ with a holomorphic function $r_n$ on $\Sigma_n$ that satisfies $|r_n|\le\delta_n$. Let $u'\in\Sigma_{n+1}$. Since $2\delta_n<\frac2n-\frac2{n+1}$ by \eqref{deltas}, the disc $|u-u'|\le2\delta_n$ is contained in $\Sigma_n$. If $\delta_n>0$, Rouch\'e's theorem shows that the equation $u+r_n(u)=u'$ has exactly one solution in this disc, and it has none elsewhere because $|u-u'|=|r_n(u)|\le\delta_n$ for every solution. For $\delta_n=0$ this is trivial. So $D_n(x,\cdot)$ is a bijection from $G_{n+1}(x)$ onto $\Sigma_{n+1}$. The function $r_n$ depends holomorphically on $x$ as well, because $D_n$ is holomorphic on $G_n$ and $H_{n-1}$ on $\{|x|<x_0\}\times\Sigma_n$. The solution is unique and a simple zero, so by the implicit function theorem it is a holomorphic function of $(x,u')$.
+
+The distance of the solution $u$ from the boundary of $\Sigma_n$ is at least $\frac2{n(n+1)}-\delta_n\ge\frac1{n(n+1)}$, so $|r_n'(u)|\le n(n+1)\delta_n$ by Cauchy's estimate. By the chain rule $-2\,\partial_uH_n$ is the product of the factors $(1+r_k')^{-1}$ over $k\le n$, each taken at the solution found in step $k$, where $|r_k'|\le k(k+1)\delta_k$. By \eqref{deltas} the sum of these numbers is below $1/400$, which gives the first bound in \eqref{H}. For $h=H_n(x,u)$ we have $u=D_n(x,h)=-2h+\sum_{k\le n}(D_k-D_{k-1})$, and \eqref{deltas} gives the second one.
+\end{proof}
+
+\subsection{The stable phase}
+
+In the region
+\[
+ S_n=\bigl\{(x,h)\in G_n:\ \Re D_n(x,h)<-\tfrac1{4n}\bigr\}\qquad(n\ge1)
+\]
+the plus phase is stable, and there we can admit islands of all sizes.
+
+\begin{proposition}\label{prop:B}
+On $S_n$ the weight $K_+(V)$ of every island is defined and satisfies $|K_+(V)|\le(e|x|)^{|\partial V|}$. The number $f$ that belongs to the weights $K_+(V)$ of all islands is a holomorphic function $\F(x,h)$ on $S_n$ with $|\F|\le B$. If $x$ is real and positive and $\Re h>0$, then $\F(x,h)=F(x,e^{-2h})$.
+\end{proposition}
+
+\begin{proof}
+Fix a point of $S_n$. We show by induction on $M\ge n$ that the weights $K_+(V)$ with $\ell(V)\le M$ are defined and satisfy the bound. For $M=n$ this is Proposition~\ref{prop:A}. Assume it for $M$. Then $f=f_+^{(M)}$ is defined at the fixed point. Put $g=f_-^{(n)}$. By \eqref{cut} we have $|f-f_+^{(n)}|\le Bq^{2n+4}<\frac1{20n}$, hence
+\begin{equation}\label{gap}
+ \Re(-2h+g-f)\le\Re D_n+\frac1{20n}<-\frac1{5n} .
+\end{equation}
+We claim that every finite set $W$ with $*$-connected complement and $\ell(W)\le M$ satisfies
+\begin{equation}\label{ratio}
+ |Z_-(W)|\le e^{2B|I(W)|}\,|Z_+(W)| .
+\end{equation}
+By Lemmas~\ref{lem:gas} and~\ref{lem:expansion}, $Z_+(W)=\Xi_+^{(M)}(W)\ne0$. Multiply \eqref{outer} for $\sigma=-$ by $z^{|W|}$ and collect the islands with $\ell(V)>n$ in a set $\B$. Let $R$ be the set of the sites of $W$ that belong to no $V\in\B$, and let $R'$ be the set of those sites of $R$ that are not $*$-adjacent to a site of any $V\in\B$. The other islands form an arbitrary set of pairwise separated islands $V\subset R'$ with $\ell(V)\le n$. By \eqref{gasb} the sum over them is $\Xi_-^{(n)}(R')$, and
+\begin{equation}\label{big}
+ Z_-(W)=\sum_\B z^{|R|}\,\Xi_-^{(n)}(R')\prod_{V\in\B}x^{|\partial V|}Z_+(\inn V),
+\end{equation}
+where $\B$ runs over all sets of pairwise separated islands $V\subset W$ with $\ell(V)>n$, including the empty set. By \eqref{bulk}
+\[
+ |\Xi_-^{(n)}(R')|\le e^{|R'|\Re g+B|I(R')|},\quad |Z_+(\inn V)|\le e^{|\inn V|\Re f+B|I(\inn V)|},\quad |Z_+(W)|\ge e^{|W|\Re f-B|I(W)|}.
+\]
+Since $|W|=|R|+\sum_{V\in\B}(|\inn V|+|I(V)|)$ and $|f|,|g|\le B$, the modulus of a term of \eqref{big} divided by $|Z_+(W)|$ is at most $\prod_{V\in\B}|x|^{|\partial V|}$ times the exponential of
+\begin{equation}\label{expo}
+ |R|\Re(-2h+g-f)+B\Bigl(|R\setminus R'|+|I(R')|+|I(W)|+\sum_{V\in\B}\bigl(|I(V)|+|I(\inn V)|\bigr)\Bigr).
+\end{equation}
+The set $R\setminus R'$ is contained in the union of the sets $O(V)$. A site of $I(R')$ has a $*$-neighbour outside $R'$. By the definition of $R'$ this neighbour lies in no island of $\B$, so it lies outside $W$ or in $R\setminus R'$. Hence $|I(R')|\le|I(W)|+2d^2\sum_{V\in\B}|O(V)|$. With Lemma~\ref{lem:island} the bracket in \eqref{expo} is at most $2|I(W)|+6(d-1)(1+2d^2)\sum_{V\in\B}|\partial V|$. By \eqref{sumB} and \eqref{gap} we obtain
+\begin{equation}\label{T}
+ \frac{|Z_-(W)|}{|Z_+(W)|}\le e^{2B|I(W)|}\,\sum_\B e^{-|R|/(5n)}\prod_{V\in\B}(e|x|)^{|\partial V|} .
+\end{equation}
+We show that the last sum is at most $1$. For a finite set $U$ put
+\[
+ T(U)=\sum_\B e^{-|U_\B|/(5n)}\prod_{V\in\B}(e|x|)^{|\partial V|},
+\]
+where $\B$ runs over all sets of pairwise disjoint islands $V\subset U$ with $\ell(V)>n$ and $U_\B$ is the set of the sites of $U$ that belong to no $V\in\B$. Separated islands are disjoint and all terms are positive, so the sum in \eqref{T} is at most $T(W)$. Moreover $T(\varnothing)=1$. Let $U\ne\varnothing$, choose a site $v\in U$, and suppose that $T(U')\le1$ for all smaller sets $U'$. The site $v$ belongs to no island of $\B$ or to exactly one, hence
+\[
+ T(U)=e^{-1/(5n)}\,T(U\setminus\{v\})+\sum_{V}(e|x|)^{|\partial V|}\,T(U\setminus V)\le e^{-1/(5n)}+Bq^{2n+4}\le1 ,
+\]
+where the sum runs over the islands $V\subset U$ with $v\in V$ and $\ell(V)>n$. Here we used $e|x|=wq$, \eqref{sumB}, the bound $|\partial V|\ge2n+4$ from Lemma~\ref{lem:island}(c), and $Bq^{2n+4}\le\frac1{10n}\le1-e^{-1/(5n)}$. This proves \eqref{ratio}.
+
+Now let $\ell(V)=M+1$. The set $W=\inn V$ has $\ell(W)<M$, so $Z_+(W)\ne0$ and $K_+(V)$ is defined. On $S_n$ we have $\Re D_n<0$ and hence $\Re(-2h)<\Re(f_+^{(n)}-f_-^{(n)})\le2B$, that is, $|z|<e^{2B}$. With \eqref{K} and \eqref{ratio} we get
+\[
+ |K_+(V)|\le|x|^{|\partial V|}e^{2B|I(V)|+2B|I(\inn V)|}\le(e|x|)^{|\partial V|}
+\]
+by Lemma~\ref{lem:island} and \eqref{sumB}. This completes the induction. The remaining statements follow from Lemma~\ref{lem:expansion}, because for $0<x<x_0$ and $\Re h>0$ the same weights define $F(x,e^{-2h})$.
+\end{proof}
+
+\subsection{Moving centres}
+
+For $n\ge2$ and $c\in\R$ the number $-\frac1n+\iu c$ belongs to $\Sigma_{n+1}$. We define
+\begin{equation}\label{hn}
+ h_n(x)=h_{n,c}(x)=H_n\bigl(x,-\tfrac1n+\iu c\bigr)\qquad(|x|<x_0).
+\end{equation}
+
+\begin{lemma}\label{lem:centre}
+Let $n\ge2$ and $c\in\R$.
+\begin{enumerate}
+\item[(a)] The function $h_n$ is holomorphic, $h_n(0)=\frac1{2n}-\frac{\iu c}2$, and $|h_n(x)-h_n(0)|\le B/12$.
+\item[(b)] If $|x|<x_0$ and $|h-h_n(x)|\le\frac1{4n}$, then $(x,h)\in S_n$.
+\item[(c)] If $x$ is real, then $\Re h_n(x)>0$, the number $H_n(x,\iu c)$ is imaginary, and $|h_n(x)-H_n(x,\iu c)|\le\frac{0.55}n$.
+\item[(d)] If $x$ is real and $\theta\in\R$, then $\iu\theta=H_n(x,\iu c)$ for some $c\in\R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $x=0$ all weights vanish, so $D_n(0,h)=-2h$ and $H_n(0,u)=-u/2$. The rest is \eqref{H}.
+
+(b) Let $u_0=D_{n-1}(x,h_n(x))$. By Proposition~\ref{prop:A}(a) it differs from $-\frac1n+\iu c$ by at most $\delta_n$. So the disc $|u-u_0|\le\frac{0.6}n$ is contained in $\Sigma_n$. By \eqref{H} for $n-1$ the function $H_{n-1}(x,\cdot)$ differs on this disc from $h_n(x)-\frac12(u-u_0)$ by at most $\frac1{20}|u-u_0|$, so by Rouch\'e's theorem its image contains the disc of radius $0.45\cdot\frac{0.6}n>\frac1{4n}$ about $h_n(x)$. If $|h-h_n(x)|\le\frac1{4n}$, then $h\in G_n(x)$, and $\Re D_n(x,h)\le-\frac{0.4}n+2\delta_n<-\frac1{4n}$.
+
+(c), (d) Let $x$ be real. If $h$ is replaced by $-\bar h$, then $z$ is replaced by $1/\bar z$, and $K_\pm(V)$ by the complex conjugate of $K_\mp(V)$. So $D_n(x,-\bar h)=-\overline{D_n(x,h)}$, and the sets $G_n(x)$ are invariant under $h\mapsto-\bar h$. In particular $D_n(x,h)$ is imaginary for imaginary $h$, and by induction all imaginary $h$ belong to all $G_n(x)$. This proves (d), with $\iu c=D_n(x,\iu\theta)$. The points $H_n(x,\iu c)$ and $-\overline{H_n(x,\iu c)}$ have the same image $\iu c$ under $D_n(x,\cdot)$, so they are equal. Integrating \eqref{H} from $\iu c$ to $-\frac1n+\iu c$ we see that $h_n(x)-H_n(x,\iu c)$ differs from $\frac1{2n}$ by at most $\frac1{20n}$.
+\end{proof}
+
+\subsection{Smoothness up to the axis}\label{sec:smooth}
+
+The next statement is not used in the proof of Theorem~\ref{thm:main}, but Section~\ref{sec:strength} needs it. It shows that the singularities on the axis are weak, and it translates the theorem into a statement about the density of zeros. That all derivatives have limits on the axis was proved by Isakov \cite[Corollary 1]{Is87}.
+
+\begin{proposition}\label{prop:smooth}
+Let $0<x<x_0$. All derivatives of the function $h\mapsto F(x,e^{-2h})$ on $\Half$ extend continuously to the closed half-plane $\Re h\ge0$, and there
+\begin{equation}\label{gevrey}
+ |\partial_h^kF(x,e^{-2h})|\le3^k(k!)^{d/(d-1)}\qquad(k\ge0).
+\end{equation}
+If $e^{-2\beta}=x$, the measure $\mu_\beta$ has the density $\ro_\beta(\theta)=\frac1\pi\Re p_\beta'(\iu\theta)$ with respect to $d\theta$, where $z=e^{-2\iu\theta}$ and $\theta$ runs through an interval of length $\pi$. This is an infinitely differentiable function on $\R$ with period $\pi$. The function $p_\beta$ has a continuation across a point $\iu\theta_0$ if and only if $\ro_\beta$ is real-analytic near $\theta_0$.
+\end{proposition}
+
+\begin{proof}
+For real $x$ we order the islands by their volume. For $v\ge1$ let $U_v$ be the strip $|\Re h|<0.45\,v^{-1/d}$. For $v\ge0$ let $f_{\pm,v}$ be the number $f$ of Lemma~\ref{lem:expansion} for the weights that are equal to $K_\pm(V)$ if $|V|\le v$ and vanish otherwise, wherever these weights are defined and satisfy the assumption of the lemma. In particular $f_{\pm,0}=0$. We show by induction on $v\ge1$ that on $U_v$ the weights $K_\pm(V)$ of all islands with $|V|\le v$ are defined and satisfy $|K_\pm(V)|\le(ex)^{|\partial V|}$, and that the holomorphic functions $g_{\pm,v}=f_{\pm,v}-f_{\pm,v-1}$ satisfy
+\begin{equation}\label{volume}
+ |g_{\pm,v}|\le B\,2^{-2dv^{1-1/d}}\qquad\text{on }U_v .
+\end{equation}
+The second statement follows from the first one. The clusters that contribute to $g_{\pm,v}$ have a member with $|V|=v$, whose boundary has at least $2dv^{1-1/d}$ bonds by Lemma~\ref{lem:iso}, and the factor $q^{2dv^{1-1/d}}$ with $q=x/(2x_0)<\frac12$ can be taken out as in the proof of Lemma~\ref{lem:expansion}.
+
+Suppose that this is true for all $j<v$, and let $h\in U_v$. If $h$ is replaced by $-\bar h$, then $f_{\pm,j}$ is replaced by the complex conjugate of $f_{\mp,j}$, as in the proof of Lemma~\ref{lem:centre}. So the real part of $g_{-,j}-g_{+,j}$ vanishes on the imaginary axis. We claim that
+\[
+ |\Re(g_{-,j}-g_{+,j})(h)|\le4B\,2^{-2dj^{1-1/d}}\Bigl(\frac jv\Bigr)^{1/d}\qquad(1\le j<v).
+\]
+If $(j/v)^{1/d}>\frac12$, this follows from \eqref{volume}. Otherwise the points of the segment from $\iu\Im h$ to $h$, whose length is less than $0.45\,v^{-1/d}$, have at least the distance $0.225\,j^{-1/d}$ from the boundary of $U_j$, and the claim follows from Cauchy's estimate for the derivative. Since $j^{1/d}2^{-2dj^{1-1/d}}\le\sqrt j\,16^{-\sqrt j}$ and the sum of these numbers over $j\ge1$ is less than $1$, we obtain
+\[
+ |\Re(f_{-,v-1}-f_{+,v-1})|\le4B\,v^{-1/d}\qquad\text{on }U_v .
+\]
+Now let $V$ be an island with $|V|=v$, and put $W=\inn V$. The complement of $W$ is $*$-connected, and all islands in $W$ have a volume below $v$, so the cutoff at the volume $v-1$ does not change the sums over islands in $W$. By Lemmas~\ref{lem:gas} and~\ref{lem:expansion} we have $Q_\pm(W)\ne0$, and $\log|Q_\pm(W)|$ differs from $|W|\Re f_{\pm,v-1}$ by at most $B|I(W)|$. So $K_\pm(V)$ is defined on $U_v$, and
+\begin{align*}
+ \log\bigl(x^{-|\partial V|}|K_\pm(V)|\bigr)&\le2v|\Re h|+|W|\,|\Re(f_{-,v-1}-f_{+,v-1})|+2B|I(W)|\\
+ &\le(0.9+4B)\,v^{1-1/d}+2B|I(\inn V)| .
+\end{align*}
+Here $v^{1-1/d}\le|\partial V|/(2d)$ by Lemma~\ref{lem:iso} and $|I(\inn V)|\le6d^2(d-1)|\partial V|$ by Lemma~\ref{lem:island}. Since $0.9+4B\le1$, the right-hand side is at most $\bigl(\frac1{2d}+12d^2(d-1)B\bigr)|\partial V|$, which is at most $|\partial V|$ by \eqref{sumB}. The induction is complete.
+
+For $\Re h>0$ we have $|K_+(V)|\le x^{|\partial V|}$ by Lemma~\ref{lem:LY}. So $g_{+,v}$ is holomorphic for $\Re h>-0.45\,v^{-1/d}$, and \eqref{volume} holds in this half-plane. For $\Re h>0$ the sum of the functions $g_{+,v}$ over $v\ge1$ is $F(x,e^{-2h})$, because the clusters with a member of a volume above $v$ contribute at most $B\,2^{-2dv^{1-1/d}}$. Since $v^{k/d}=(v^{k(1-1/d)})^{1/(d-1)}\le(k!\,\exp v^{1-1/d})^{1/(d-1)}$ and $2d\log2-\frac1{d-1}\ge1$, Cauchy's estimate gives
+\[
+ |\partial_h^kg_{+,v}(h)|\le k!\,\Bigl(\frac{v^{1/d}}{0.45}\Bigr)^kB\,2^{-2dv^{1-1/d}}\le B\,0.45^{-k}\,(k!)^{d/(d-1)}\,e^{-\sqrt v}\qquad(\Re h\ge0,\ k\ge0).
+\]
+The sum of $e^{-\sqrt v}$ over $v\ge1$ is at most $\int_0^\infty e^{-\sqrt y}\,dy=2$. So the series of the $k$th derivatives converges uniformly for $\Re h\ge0$, and its sum is at most $2B\,0.45^{-k}(k!)^{d/(d-1)}$. Since $2B<1$ and $1/0.45<3$, this proves the first statement and \eqref{gevrey}.
+
+The proof also gives the approximate continuation of Section~\ref{sec:notsay}. For $0<t\le0.45$ let $N$ be the integer part of $(0.45/t)^d$. The function $f_{+,N}$ is holomorphic for $\Re h>-t$, and its modulus is at most $B$ there by \eqref{bulk}. For $\Re h>0$ it differs from $F(x,e^{-2h})$ by at most $B\,2^{-2d(N+1)^{1-1/d}}\le B\exp(-c/t^{d-1})$ with $c=2d\,(0.45)^{d-1}\log2$.
+
+The function $|\Lambda|^{-1}\log Z_\Lambda(\beta,h)$ has the derivative $\int\frac{1+ze^{2\iu\theta}}{1-ze^{2\iu\theta}}\,d\mu(\theta)$ with respect to $h$, where $\mu$ is the distribution of the zeros $e^{-2\iu\theta}$ of $Z_\Lambda$. In the limit this gives $p_\beta'(h)$ with $\mu=\mu_\beta$. So $\Re p_\beta'$ is the Poisson integral of $\mu_\beta$. By the first statement it extends continuously to the axis, and therefore $\mu_\beta$ has a continuous density, which is $\frac1\pi$ times the boundary values. These are infinitely differentiable functions of $\theta$, because all derivatives of $p_\beta$ extend continuously to the axis.
+
+If $p_\beta$ has a continuation across $\iu\theta_0$, its derivative is holomorphic near this point, and $\ro_\beta$ is real-analytic near $\theta_0$. Conversely, if $\ro_\beta$ is real-analytic near $\theta_0$, there is a holomorphic function $g$ near $\iu\theta_0$ with $g(\iu\theta)=\pi\ro_\beta(\theta)$. The function $p_\beta'-g$ is continuous up to the axis and imaginary on it. By Schwarz's reflection principle it has a continuation across $\iu\theta_0$, and so have $p_\beta'$ and $p_\beta$.
+\end{proof}
+
+\section{From many temperatures to a disc}\label{sec:disc}
+
+\subsection{Capacity}
+
+We recall some facts from potential theory, for which we refer to \cite[Appendices A and B]{Si}. The energy of a probability measure $\mu$ with compact support in $\C$ is $I(\mu)=\iint\log\frac1{|s-t|}\,d\mu(s)\,d\mu(t)$. The logarithmic capacity of a compact set $E$ is $\Capa E=\sup_\mu e^{-I(\mu)}$, where $\mu$ runs over the probability measures on $E$, and a Borel set has capacity zero if all its compact subsets do. A countable union of Borel sets of capacity zero has capacity zero. A Borel set of capacity zero has Hausdorff dimension zero, because by Frostman's lemma a compact set of positive dimension carries a probability measure with $\mu(D(x,r))\le Cr^s$ for some $s>0$, and such a measure has finite energy. If $\Capa E>0$, there is a probability measure $\mu$ on $E$, the equilibrium measure, whose potential $\int\log\frac1{|x-t|}\,d\mu(t)$ is at most $\log(1/\Capa E)$ for all $x\in\C$. If $P$ is a polynomial of degree $k\ge1$ whose leading coefficient has a modulus of at least $1$, then
+\begin{equation}\label{BW}
+ \max_E|P|\ge(\Capa E)^k .
+\end{equation}
+
+\begin{lemma}[Two constants]\label{lem:two}
+Let $A$ be a compact subset of the disc $\{|x|<x_0\}$ with $\Capa A>0$. There is a number $\omega\in(0,1)$ with the following property. If $u$ is subharmonic on $\{|x|<x_0\}$ and there are numbers $a\le b$ with $u\le b$ everywhere and $u\le a$ on $A$, then $u(x)\le(1-\omega)b+\omega a$ for $|x|\le x_0/2$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu$ be the equilibrium measure of $A$ and put
+\[
+ G(x)=\int\log\left|\frac{x_0^2-\bar tx}{x_0(x-t)}\right|d\mu(t)\qquad(|x|<x_0).
+\]
+The integrand is the Green function of the disc. It is positive, and it tends to zero for $|x|\to x_0$, uniformly in $t\in A$. So $G$ is positive, lower semicontinuous and harmonic outside $A$, and it tends to zero at the boundary of the disc. It is bounded, say $G\le G_0$, by the property of $\mu$ mentioned above. Let $\omega\in(0,1)$ be smaller than the minimum of $G/G_0$ on $\{|x|\le x_0/2\}$, which is positive. The function $u-b+(b-a)G/G_0$ is subharmonic outside $A$. Its upper limits at the boundary of the disc are at most $0$, and so are its upper limits at the points of $A$, because $u$ is upper semicontinuous. By the maximum principle it is at most $0$ outside $A$, which gives the assertion there. On $A$ it is trivial.
+\end{proof}
+
+\subsection{A common continuation}
+
+Let $X$ be the set of all $x\in(0,x_0)$ such that $p_\beta$ with $e^{-2\beta}=x$ has a continuation across some point of the imaginary axis. By \eqref{pressure} we can replace $p_\beta(h)$ by $F(x,e^{-2h})$ in this definition. For $\theta\in\Q$, $\eta\in\Q\cap(0,1)$ and $N\in\N$ let $X(\theta,\eta,N)$ be the set of all $x\in(0,x_0)$ for which there is a holomorphic function $g$ on the disc $D(\iu\theta,\eta)$ about $\iu\theta$ with radius $\eta$ such that $|g|\le N$ and $g(h)=F(x,e^{-2h})$ for all $h$ in this disc with $\Re h>0$. Then $X$ is the union of these countably many sets, because a disc on which a continuation exists contains a smaller one with rational data on which it is bounded. The sets $X(\theta,\eta,N)$ are closed in $(0,x_0)$. Indeed, let $x_j\to x\in(0,x_0)$ with $x_j\in X(\theta,\eta,N)$ and let $g_j$ be the corresponding functions. By Montel's theorem a subsequence converges locally uniformly to a holomorphic function $g$ with $|g|\le N$, and $g(h)=F(x,e^{-2h})$ for $\Re h>0$ since $F$ is continuous. Hence $X$ is a countable union of compact sets.
+
+We assume from now on that $X$ does not have capacity zero and derive a contradiction. One of the compact sets has positive capacity. So there are $\theta,\eta,N$ and a compact set $A\subset X(\theta,\eta,N)$ with $\Capa A>0$. By Lemma~\ref{lem:centre}(a) and Cauchy's estimate the derivatives of the functions $h_{n,c}$ are bounded on a neighbourhood of the interval spanned by $A$, uniformly in $n$ and $c$. If we divide $A$ into finitely many short pieces and keep one of positive capacity, we can assume that
+\begin{equation}\label{short}
+ |h_{n,c}(x)-h_{n,c}(x')|\le\eta/8\qquad(x,x'\in A,\ n\ge2,\ c\in\R).
+\end{equation}
+Let $\omega$ be the number that Lemma~\ref{lem:two} gives for this set $A$. Everything chosen so far is independent of $n$.
+
+Fix a point $x_*\in A$. For $n\ge5/\eta$ choose $c=c_n$ according to Lemma~\ref{lem:centre}(d) such that $H_n(x_*,\iu c_n)=\iu\theta$, and let $h_n=h_{n,c_n}$. By \eqref{short} and Lemma~\ref{lem:centre}(c)
+\begin{equation}\label{near}
+ |h_n(x)-\iu\theta|\le\frac\eta8+\frac{0.55}n\le\frac\eta4\qquad(x\in A).
+\end{equation}
+By Lemma~\ref{lem:centre}(b) and Proposition~\ref{prop:B} the Taylor coefficients
+\[
+ a_k(x)=\frac1{k!}\,\partial_h^k\F(x,h)\Big|_{h=h_n(x)}\qquad(k\ge0)
+\]
+are holomorphic functions of $x$ for $|x|<x_0$, and $|a_k(x)|\le(4n)^k$ by Cauchy's estimate, since $|\F|\le B<1$. If $x\in A$, then $\Re h_n(x)>0$ and $h_n(x)\in D(\iu\theta,\eta)$. So near $h_n(x)$ the function $\F(x,h)$ is equal to $F(x,e^{-2h})$ by Proposition~\ref{prop:B} and to the function $g$ that belongs to $x$. By \eqref{near} the disc about $h_n(x)$ with radius $\eta/2$ is contained in $D(\iu\theta,\eta)$, so $|a_k(x)|\le N(2/\eta)^k$. We apply Lemma~\ref{lem:two} to $u=\log|a_k|$ with $b=\log N+k\log(4n)$ and $a=\log N+k\log(2/\eta)$, where $a\le b$ because $n\ge5/\eta$. (If $a_k$ vanishes identically, there is nothing to prove.) We get
+\begin{equation}\label{Rn}
+ |a_k(x)|\le N\,R_n^{-k}\quad(|x|\le x_0/2,\ k\ge0),\qquad R_n=\Bigl(\frac1{4n}\Bigr)^{1-\omega}\Bigl(\frac\eta2\Bigr)^\omega .
+\end{equation}
+Since $\omega>0$ does not depend on $n$, we have $nR_n\to\infty$. We fix one $n\ge5/\eta$ with $R:=R_n\ge10/n$ and put $\theta'=-c_n/2$, so that $h_n(0)=\frac1{2n}+\iu\theta'$. Choose $\xi\in(0,x_0/2)$ with $|h_n(x)-h_n(0)|\le\frac1{2n}$ for $|x|<\xi$. If $|x|<\xi$ and $|h-\iu\theta'|<R/2$, then $|h-h_n(x)|<\frac R2+\frac1n\le0.6R$. By \eqref{Rn} the series
+\begin{equation}\label{tilde}
+ \widetilde F(x,h)=\sum_{k\ge0}a_k(x)\,(h-h_n(x))^k
+\end{equation}
+converges uniformly on $\{|x|<\xi\}\times D(\iu\theta',R/2)$ to a holomorphic function with $|\widetilde F|\le3N$.
+
+\begin{lemma}\label{lem:coeff}
+For $h\in D(\iu\theta',R/2)$ and $m\ge1$ the coefficient of $x^m$ in the Taylor series of $\widetilde F(\cdot,h)$ at $x=0$ is $P_m(e^{-2h})$.
+\end{lemma}
+
+\begin{proof}
+Let $0<x<\xi$. The point $h_n(x)$ lies in the half-disc $D(\iu\theta',R/2)\cap\Half$, because $\Re h_n(x)>0$ and $|h_n(x)-\iu\theta'|\le\frac1n$. Near this point $\widetilde F(x,h)=\F(x,h)=F(x,e^{-2h})$. The first and the last of these functions are holomorphic in $h$ on the whole half-disc, so they agree there. Let $D'$ be an open disc whose closure is contained in the half-disc, and choose $r<1$ with $|e^{-2h}|<r$ for $h\in D'$. By Lemma~\ref{lem:pressure} we have $\widetilde F(x,h)=F_0(x,e^{-2h})$ for $h\in D'$ and all sufficiently small real $x>0$. For fixed $h\in D'$ both sides are holomorphic in $x$ near $0$, so their Taylor coefficients agree, and by \eqref{F0} the coefficient of $x^m$ on the right is $P_m(e^{-2h})$. The coefficients of $\widetilde F(\cdot,h)$ are holomorphic functions of $h$ on $D(\iu\theta',R/2)$, and the functions $P_m(e^{-2h})$ are entire. Since they agree on $D'$, they agree on $D(\iu\theta',R/2)$.
+\end{proof}
+
+\section{The contradiction}\label{sec:end}
+
+By Lemma~\ref{lem:coeff} and Cauchy's estimate on the circle $|x|=\xi/2$,
+\begin{equation}\label{outsidebound}
+ |P_m(e^{-2h})|\le3N\,(2/\xi)^m\qquad(|h-\iu\theta'|<R/2,\ m\ge1).
+\end{equation}
+The function $h\mapsto e^{-2h}$ maps the disc $D(\iu\theta',R/2)$ onto an open set that contains the point $e^{-2\iu\theta'}$ of the unit circle. So there is a closed disc $E_1$ of some radius $t\in(0,1)$ and a number $\tau>0$ such that $|z|\ge1+\tau$ on $E_1$ and $|P_m|\le3N(2/\xi)^m$ on $E_1$ for all $m\ge1$.
+
+\begin{lemma}\label{lem:cap}
+If $r<1$ is close enough to $1$, the set $E=\{|z|\le r\}\cup E_1$ has a capacity greater than $1$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu$ and $\nu$ be the uniform probability measures on the circle $|z|=r$ and on the boundary of $E_1$. Their energies are $\log(1/r)$ and $\log(1/t)$, and $\iint\log\frac1{|s-s'|}\,d\mu(s)\,d\nu(s')=-\int\log|s'|\,d\nu(s')\le-\log(1+\tau)$. For $0<\lambda<1$ we get
+\[
+ I\bigl((1-\lambda)\mu+\lambda\nu\bigr)\le\log\frac1r+\lambda^2\log\frac1t-2\lambda(1-\lambda)\log(1+\tau).
+\]
+Choose $\lambda$ so small that the sum of the last two terms is negative, and then $r$ so close to $1$ that the right-hand side is negative.
+\end{proof}
+
+Fix such an $r$. By Lemma~\ref{lem:droplet} and Cauchy's estimate in $x$ there are constants $C',C''$ with $|P_m(z)|\le C'(C'')^m$ for $|z|\le r$. To see this, apply the lemma with $(1+r)/2$ in place of $r$. Together with \eqref{outsidebound} we have constants $M$ and $C$ such that
+\[
+ \max_E|P_m|\le M\,C^m\qquad(m\ge1).
+\]
+For $m=2ds^{d-1}$ the polynomial $P_m$ has the degree $s^d$ and a leading coefficient of at least $1$. By \eqref{BW}
+\[
+ s^d\log\Capa E\le\log M+2ds^{d-1}\log C\qquad(s\in\N).
+\]
+Since $\log\Capa E>0$, this is false for large $s$. So $X$ has capacity zero, and Theorem~\ref{thm:main} is proved.\qed
+
+\section{The strength of the singularities}\label{sec:strength}
+
+In this section we prove Theorem~\ref{thm:strength}. Put $\gamma=d/(d-1)$ and $b_m=(m/2d)^\gamma$. Then $1<\gamma\le2$, and
+\begin{equation}\label{super}
+ b_m+b_{m'}<b_{m+m'}\qquad(m,m'\ge1).
+\end{equation}
+For $n\ge2$, $c\in\R$ and $k\ge0$ let
+\[
+ a_{n,c,k}(x)=\frac1{k!}\,\partial_h^k\F(x,h)\Big|_{h=h_{n,c}(x)}\qquad(|x|<x_0).
+\]
+As in Section~\ref{sec:disc} these are holomorphic functions, and $|a_{n,c,k}(x)|\le(4n)^k$.
+
+\subsection{Taylor coefficients at zero temperature}
+
+\begin{lemma}\label{lem:freq}
+Let $s\ge2$ be an integer and $m=2ds^{d-1}$. The coefficient of $x^m$ in the Taylor series of $a_{n,c,k}$ at $x=0$ is a finite sum $\sum_{|j|\le s^d}\lambda_je^{\iu jc}$, where the numbers $\lambda_j$ do not depend on $c$, and $|\lambda_{s^d}|\ge e^{-s^d/n}\,(2s^d)^k/k!$.
+\end{lemma}
+
+\begin{proof}
+We say that a power series $\sum_{m\ge0}x^m\phi_m$ is admissible in a variable $v$ if every $\phi_m$ is a finite linear combination of powers $v^j$ with integers $|j|\le b_m$. Then $\phi_0$ is a constant. By \eqref{super} sums and products of admissible series are admissible. So are $1/\phi$ if $\phi$ is admissible with $\phi_0=1$, and $e^\phi$ if $\phi$ is admissible with $\phi_0=0$.
+
+By Lemma~\ref{lem:iso} the polynomials $Q_\pm(W)$ are admissible in $z$ with $\phi_0=1$, and $x^{|\partial V|}z^{\pm|V|}$ is admissible in $z$. Hence the weights $K_\pm(V)$ are admissible in $z$. Their expansions start with the power $|\partial V|$ of $x$. For given $m$ there are only finitely many clusters $\Gamma$ of islands with $\min S(\Gamma)=0$ in which the sum of the numbers $|\partial V|$ is at most $m$, because the supports are $*$-connected. For $|\Re h|<1/n$ the point $(0,h)$ belongs to the open set $G_n$, and near this point the series for $f_\pm^{(n)}$ converge uniformly. So their Taylor coefficients at $x=0$ can be computed term by term, and $f_\pm^{(n)}$ is admissible in $z$ with $\phi_0=0$. Let $f_-^{(n)}-f_+^{(n)}=\sum_{m\ge1}x^m\sum_j\phi_{m,j}z^j$.
+
+Put $u=-\frac1n+\iu c$ and $H_n(x,u)=-\frac u2+\chi$. The equation $D_n(x,H_n(x,u))=u$ says that
+\[
+ 2\chi=\sum_{m\ge1}x^m\sum_j\phi_{m,j}\,e^{ju}e^{-2j\chi}.
+\]
+The coefficient of $x^m$ in $\chi$ is therefore determined by the coefficients of lower powers, and by induction $\chi$ is admissible in $e^u$ with $\phi_0=0$.
+
+By Proposition~\ref{prop:B} and Lemma~\ref{lem:pressure} we have $\F(x,h)=F_0(x,e^{-2h})$ for $h$ near $h_{n,c}(0)$ and small $x>0$, and hence for small complex $x$. Let $p_{m,j}$ be the coefficients of the polynomials $P_m$. Since $h_{n,c}(x)=-\frac u2+\chi$, we get for small $|x|$
+\[
+ a_{n,c,k}(x)=\frac1{k!}\sum_{m'\ge1}x^{m'}\sum_{0\le j\le b_{m'}}p_{m',j}(-2j)^k\,e^{ju}e^{-2j\chi}.
+\]
+In the coefficient of $x^m$ the terms with $m'<m$ only give powers $e^{lu}$ with integers $|l|\le b_{m'}+b_{m-m'}<b_m$. The terms with $m'=m$ give $\frac1{k!}\sum_jp_{m,j}(-2j)^ke^{ju}$. For $m=2ds^{d-1}$ we have $b_m=s^d$, and by Lemma~\ref{lem:droplet} the number $p_{m,s^d}$ is a positive integer. Since $|e^{s^du}|=e^{-s^d/n}$, the assertion follows.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:strength}}
+
+For $0<x<x_0$ let $F_x(h)=F(x,e^{-2h})$ for $\Re h>0$, and let $F_x^{(k)}(\iu\theta)$ be the limits of the derivatives on the axis. By \eqref{pressure} we have $p_\beta^{(k)}=F_x^{(k)}$ for $e^{-2\beta}=x$ and $k\ge2$. For $\Theta=(\theta-\eta,\theta+\eta)$ with rational $\theta$ and rational $\eta\in(0,1)$ let $Y_\Theta$ be the set of all $x\in(0,x_0)$ for which the numbers
+\[
+ \left(\frac{\sup_{\theta'\in\Theta}|F_x^{(k)}(\iu\theta')|}{(k!)^\gamma}\right)^{1/k}\qquad(k=2ds^{d-1})
+\]
+tend to zero for $s\to\infty$, and let $Y$ be the union of these countably many sets. In the rest of the proof $k$ is always a number of the form $2ds^{d-1}$ with an integer $s\ge2$. Suppose that the assertion of the theorem fails for some $\beta$ and some interval. Then the inequality holds only for finitely many $k$, whatever $C>0$ is, and the same is true for every smaller interval. So $e^{-2\beta}\in Y$, and we have to show that $Y$ has capacity zero. The numbers $F_x^{(k)}(\iu\theta')$ are continuous functions of $x$. To see this, consider the functions $g_{+,v}$ in the proof of Proposition~\ref{prop:smooth}. They are continuous in $(x,h)$ for $0<x<x_0$ and $\Re h>-0.45\,v^{-1/d}$ by Lemma~\ref{lem:expansion}. By Cauchy's formula their derivatives at $\iu\theta'$ are continuous in $x$, and the sum of these derivatives over $v$ converges uniformly in $x$, because the bound for them in that proof does not depend on $x$. Hence the suprema are lower semicontinuous functions of $x$, and the sets $Y_\Theta$ are Borel sets.
+
+Suppose that $Y$ does not have capacity zero. Then there are an interval $\Theta=(\theta-\eta,\theta+\eta)$ as above and a compact set $A_0\subset Y_\Theta$ with $\Capa A_0>0$. Let $\mu$ be the equilibrium measure of $A_0$. By Egorov's theorem there is a compact set $A\subset A_0$ with $\mu(A)>0$ on which the convergence is uniform. The restriction of $\mu$ to $A$ has finite energy, so $\Capa A>0$. Uniform convergence means that there are numbers $\eps_k\to0$, for which we may assume $\frac1k\le\eps_k\le1$, such that for all large $k$
+\begin{equation}\label{better}
+ |F_x^{(k)}(\iu\theta')|\le\eps_k^k\,(k!)^\gamma\qquad(x\in A,\ |\theta'-\theta|\le\eta).
+\end{equation}
+Dividing $A$ into short pieces we can also assume \eqref{short}, as in Section~\ref{sec:disc}. Let $\omega$ be the number from Lemma~\ref{lem:two} for this set.
+
+Now put $n=s$ for $k=2ds^{d-1}$. We write $O(k)$ for quantities whose modulus is at most a constant times $k$, where the constant does not depend on $s$, $c$ and $x$. Since $\log k!\le k\log k$ and $(\gamma-1)(d-1)=1$, we have
+\begin{equation}\label{stirling}
+ (\gamma-1)\log k!\le k\log s+O(k).
+\end{equation}
+Fix a point $x_*\in A$, choose $c_s$ with $H_s(x_*,\iu c_s)=\iu\theta$ according to Lemma~\ref{lem:centre}(d), and let $I_s$ be the interval $|c-c_s|\le\eta/4$. By \eqref{short}, \eqref{H} and Lemma~\ref{lem:centre}(c) we have for $x\in A$, $c\in I_s$ and all large $s$
+\[
+ |h_{s,c}(x)-\iu\theta|\le\frac\eta8+\frac{0.55}s+0.55\cdot\frac\eta4\le\frac\eta2,\qquad 0<\Re h_{s,c}(x)\le\frac{0.55}s .
+\]
+
+\emph{Real temperatures.} Let $x\in A$, $c\in I_s$ and $h_{s,c}(x)=t_0+\iu\tau$. On the rectangle of the points $h=t+\iu(\tau+t')$ with $0\le t\le\eta/2$ and $|t'|\le\eta/2$ consider the harmonic function
+\[
+ \psi(h)=\Bigl(1-\frac{2t}\eta\Bigr)^2-\Bigl(\frac{2t'}\eta\Bigr)^2 .
+\]
+It is at most $1$ on the side $t=0$ and at most $0$ on the other three sides, and at the point $h_{s,c}(x)$ it is at least $1-4t_0/\eta\ge1-2.2/(\eta s)$. The function $\log|F_x^{(k)}|$ is subharmonic inside the rectangle and continuous, with values in $[-\infty,\infty)$, up to its sides. On the side $t=0$, where $|\tau+t'-\theta|\le\eta$, it is at most $L=k\log\eps_k+\gamma\log k!$ by \eqref{better}, and by \eqref{gevrey} it is at most $L'=k\log3+\gamma\log k!$ everywhere. By the maximum principle $\log|F_x^{(k)}|\le L+(L'-L)(1-\psi)$ in the rectangle. Since $\eps_k\ge\frac1k$, the difference $L'-L$ is at most $k\log(3k)$, and this multiplied by $2.2/(\eta s)$ is $O(k)$. At the point $h_{s,c}(x)$ we obtain with \eqref{stirling}
+\[
+ \log|a_{s,c,k}(x)|\le k\log\eps_k+(\gamma-1)\log k!+O(k)\le k\log s+k\log\eps_k+O(k)\qquad(x\in A,\ c\in I_s).
+\]
+
+\emph{Complex temperatures.} For $|x|<x_0$ and all $c\in\R$ we have $\log|a_{s,c,k}(x)|\le k\log(4s)=k\log s+O(k)$. We use the same constant in this term $O(k)$ and in the one before. Since $\eps_k\le1$, the bound for $x\in A$ is then the smaller one, and Lemma~\ref{lem:two} gives
+\[
+ \log|a_{s,c,k}(x)|\le k\log s+\omega k\log\eps_k+O(k)\qquad(|x|\le x_0/2,\ c\in I_s).
+\]
+Let $\lambda(c)$ be the coefficient of $x^k$ in the Taylor series of $a_{s,c,k}$ at $x=0$. By Cauchy's estimate on the circle $|x|=x_0/2$ the last two bounds hold for $\log|\lambda(c)|$ as well, the first one for all $c\in\R$ and the second one for $c\in I_s$.
+
+\emph{The contradiction.} We apply Lemma~\ref{lem:freq} with $m=k$. The function $\lambda$ is a trigonometric polynomial, and the coefficient of the highest power $e^{\iu s^dc}$ has at least the modulus
+\[
+ e^{-s^{d-1}}\,\frac{(2s^d)^k}{k!}\ge e^{-k/(2d)}\Bigl(\frac{2s^d}k\Bigr)^k=e^{-k/(2d)}\Bigl(\frac sd\Bigr)^k .
+\]
+By Jensen's formula the mean of $\log|\lambda|$ over a period is at least the logarithm of this number, which is $k\log s+O(k)$. On the other hand the interval $I_s$ has the length $\eta/2<2\pi$, so
+\[
+ \frac1{2\pi}\int_0^{2\pi}\log|\lambda(c)|\,dc\le k\log s-\frac{\eta\,\omega}{4\pi}\,k\log\frac1{\eps_k}+O(k) .
+\]
+Hence $\log(1/\eps_k)$ is bounded, which contradicts $\eps_k\to0$. So $Y$ has capacity zero, and Theorem~\ref{thm:strength} is proved.\qed
+
+\medskip
+The proof shows a little more. The inequality of the theorem holds for infinitely many $k$ of the form $2ds^{d-1}$.
+
+\section{Remarks}\label{sec:remarks}
+
+\subsection{Exceptional temperatures}\label{sec:exc}
+
+The proof of Theorem~\ref{thm:main} uses two properties of the function $F$. One is the size of the droplet polynomials (Lemma~\ref{lem:droplet}). The other is the existence of the functions $h_{n,c}$ and of a holomorphic function near them that has a bound for each $n$ (Section~\ref{sec:complex}). This bound may depend on $n$, because it only changes the factor $N$ in \eqref{Rn}, and $n$ is fixed afterwards. These properties alone exclude no temperature. To see this, let $x_1,x_2,\dots$ be any sequence of points in $(0,x_0)$, for instance a dense one. Choose integers $0\le k_1\le k_2\le\dots$ that tend to infinity so slowly that $\prod_{j\le k_s}(1+x_0/x_j)\le2^s$, and put
+\[
+ \Psi(x,z)=\sum_{s\ge1}x^{2ds^{d-1}}z^{s^d}\prod_{j\le k_s}\Bigl(1-\frac x{x_j}\Bigr).
+\]
+This function is holomorphic for $|x|<x_0$ and $|z|<1$ and bounded there by $\sum_s(2x_0^{2d})^s$. The coefficient of $x^m$ is a polynomial in $z$ whose degree is at most $(m/2d)^{d/(d-1)}$, and for $m=2ds^{d-1}$ its leading term is $z^{s^d}$, because the products are equal to $1$ at $x=0$. Hence Sections~\ref{sec:disc} and~\ref{sec:end} apply to $\Psi$ with $h_{n,c}(x)=\frac1{2n}-\frac{\iu c}2$, and the unit circle is a natural boundary of $\Psi(x,\cdot)$ for all $x\in(0,x_0)$ outside a set of capacity zero. But at $x=x_j$ all terms with $k_s\ge j$ vanish, and $\Psi(x_j,\cdot)$ is a polynomial.
+
+Capacity zero is the right size for this argument, because every nonempty compact set $K\subset(0,x_0)$ of capacity zero can consist of exceptional points. To see this, choose for every $k\ge1$ a monic polynomial $t_k$ with zeros in $K$, of some degree $d_k\ge1$, such that $|t_k|\le e^{-k^2d_k}$ on $K$. For a finite set $K$ one can take the polynomial whose zeros are the points of $K$, and in general such polynomials exist by the theorem of Fekete and Szeg\H{o} \cite[Theorem B.1]{Si}. Replace the product in $\Psi$ by the power of $t_k/t_k(0)$ with the exponent $\lfloor s^d/(kd_k)\rfloor$, where $k=k(s)$ tends to infinity so slowly that $s^d\ge2kd_k$ for large $s$. For $|x|<x_0$ the $s^d$th root of the modulus of this factor is at most $(2x_0/\min K)^{1/k}$, which tends to $1$. So the new series converges for $|z|<1$, and it has a bound near the points $h_{n,c}(x)$ for each $n$. For $x\in K$, however, the $s^d$th root is at most $(e^{-k^2}/\min K)^{1/(2k)}$ for large $s$. This tends to $0$, and the series converges for all $z\in\C$.
+
+In the Ising model the single droplets give positive contributions to the coefficient of each positive power of $z$ at real temperatures, and only clusters of several droplets could cancel them. We do not know whether there are exceptional temperatures.
+
+\subsection{Droplet models}
+
+In the droplet models of \cite{An,Fi,La} the surface energy of a droplet of volume $V$ is proportional to a power $V^a$ with $0<a<1$, where $a=(d-1)/d$ for compact droplets. For every $\kappa>0$ the sum $\sum_V\exp(-\kappa V^a)z^V$ has a holomorphic continuation to $\C\setminus[1,\infty)$ by a theorem of Lindel\"of, because its coefficients are the values of a function that is bounded and holomorphic for $\Re V>0$. A further power of $V$ as a factor does not change this. The continuation does not contradict our theorem. On the lattice the surface energies are integer multiples of one unit, and for fixed $|z|<1$ and small $x$ the function $F$ is a power series in $x$. In the droplet model $\kappa$ is proportional to $\beta$, and the weight of a droplet is a power of $x$ whose exponent is a fixed multiple of $V^a$. Since these exponents are not all integers, the sum is not a power series in $x$, and the comparison of coefficients in Section~\ref{sec:end} is not possible.
+
+At the other extreme one can look at the largest droplets alone. For fixed $x\ne0$ with $|x|<1$ the series $\sum_sx^{2ds^{d-1}}z^{s^d}$ has the radius of convergence $1$, and its exponents satisfy $s^d/s\to\infty$. By Fabry's gap theorem the circle $|z|=1$ is a natural boundary of this series. Pfister credits this observation to Bricmont \cite[Section 6]{Pf}. See also \cite{Zh}, where an earlier remark of Roepstorff and Schulman from 1984 is mentioned. At a positive temperature droplets of all volumes contribute, and one could expect that this restores a continuation. The theorem says that the gaps leave a trace at almost every low temperature.
+
+\subsection{Other models}
+
+Sections~\ref{sec:disc} and~\ref{sec:end} need surface energies that are integer multiples of one unit and droplets whose volume grows faster than their surface. The estimates of Sections~\ref{sec:islands} to~\ref{sec:complex} are written for the nearest-neighbour model. They use the symmetry between the two phases and the theorem of Lee and Yang. We expect a similar result for other ferromagnetic models with two ground states that are exchanged by a symmetry, if all couplings are multiples of one unit, but we have not carried this out.
+
+\begin{thebibliography}{99}\small
+\bibitem{An} A. F. Andreev, Singularity of thermodynamic quantities at a first order phase transition point, Sov. Phys. JETP 18 (1964), 1415--1416.
+\bibitem{Bas} A. G. Basuev, Interphase Hamiltonian and first-order phase transitions: a generalization of the Lee--Yang theorem, Theor. Math. Phys. 153 (2007), 1434--1457. Russian original: Teor. Mat. Fiz. 153 (2007), 98--123.
+\bibitem{BBCKK} M. Biskup, C. Borgs, J. T. Chayes, L. J. Kleinwaks, R. Koteck\'y, Partition function zeros at first-order phase transitions: a general analysis, Commun. Math. Phys. 251 (2004), 79--131, arXiv:math-ph/0304007.
+\bibitem{BLR} P. M. Bleher, M. Lyubich, R. K. W. Roeder, Lee--Yang zeros for the DHL and 2D rational dynamics, I. Foliation of the physical cylinder, J. Math. Pures Appl. 107 (2017), 491--590, arXiv:1009.4691.
+\bibitem{BI} C. Borgs, J. Z. Imbrie, A unified approach to phase diagrams in field theory and statistical mechanics, Commun. Math. Phys. 123 (1989), 305--328.
+\bibitem{Fi} M. E. Fisher, The theory of condensation and the critical point, Physics Physique Fizika 3 (1967), 255--283.
+\bibitem{FZ} P. Fonseca, A. Zamolodchikov, Ising field theory in a magnetic field: analytic properties of the free energy, J. Stat. Phys. 110 (2003), 527--590, arXiv:hep-th/0112167.
+\bibitem{FP04a} S. Friedli, C.-E. Pfister, Rigorous analysis of singularities and absence of analytic continuation at first-order phase-transition points in lattice-spin models, Phys. Rev. Lett. 92 (2004), 015702, arXiv:cond-mat/0305462.
+\bibitem{FP04b} S. Friedli, C.-E. Pfister, On the singularity of the free energy at a first order phase transition, Commun. Math. Phys. 245 (2004), 69--103, arXiv:cond-mat/0212015.
+\bibitem{FV} S. Friedli, Y. Velenik, Statistical Mechanics of Lattice Systems: a Concrete Mathematical Introduction, Cambridge University Press, 2017.
+\bibitem{GRN} C. C. A. G\"unther, P. A. Rikvold, M. A. Novotny, Numerical transfer-matrix study of metastability in the $d=2$ Ising model, Phys. Rev. Lett. 71 (1993), 3898--3901, arXiv:cond-mat/9308019.
+\bibitem{HT} N. Hanges, F. Treves, Propagation of holomorphic extendability of CR functions, Math. Ann. 263 (1983), 157--177.
+\bibitem{He} J. Helminen, Beyond free fermions: differential transcendence of the six-vertex free energy, magnetic-field 2D Ising susceptibility, and generic AQFT observables, Hexagon 2612.07162 (2026), \url{https://hexagonmath.org/abs/2612.07162v1}.
+\bibitem{Is84} S. N. Isakov, Nonanalytic features of the first order phase transition in the Ising model, Commun. Math. Phys. 95 (1984), 427--443.
+\bibitem{Is87} S. N. Isakov, Phase diagrams and singularity at the point of a phase transition of the first kind in lattice gas models, Teor. Mat. Fiz. 71 (1987), 426--440 (in Russian). Translation: Theor. Math. Phys. 71 (1987), 638--648. Page and theorem numbers refer to the original.
+\bibitem{KR} S. R. Kaschner, R. K. W. Roeder, Superstable manifolds of invariant circles and codimension-one B\"ottcher functions, Ergodic Theory Dynam. Systems 35 (2015), 152--175, arXiv:1208.3013.
+\bibitem{La} J. S. Langer, Theory of the condensation point, Ann. Phys. 41 (1967), 108--157.
+\bibitem{La69} J. S. Langer, Statistical theory of the decay of metastable states, Ann. Phys. 54 (1969), 258--275.
+\bibitem{LY} T. D. Lee, C. N. Yang, Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model, Phys. Rev. 87 (1952), 410--419.
+\bibitem{LT} R. Luo, J. Tian, Droplets obstruct Onsager-type solutions of the Ising model in a magnetic field, arXiv:2610.20569 (2026).
+\bibitem{LT2} R. Luo, J. Tian, Galois conjugation, droplet growth, and the differential transcendence of the Ising model in nonzero field, arXiv:2611.08033 (2026).
+\bibitem{Ma} Q. Ma, Near-cubic droplets and algebraic partial differential equations for the Ising pressure, Zenodo (2026), doi:10.5281/zenodo.25516263.
+\bibitem{McC} B. M. McCoy, Do hard spheres have natural boundaries?, arXiv:cond-mat/0103556 (2001).
+\bibitem{NS} C. M. Newman, L. S. Schulman, Metastability and the analytic continuation of eigenvalues, J. Math. Phys. 18 (1977), 23--30.
+\bibitem{Pe} O. Penrose, Metastable decay rates, asymptotic expansions, and analytic continuation of thermodynamic functions, J. Stat. Phys. 78 (1995), 267--283.
+\bibitem{PM} R. P\'erez-Marco, Convergence or generic divergence of the Birkhoff normal form, Ann. of Math. 157 (2003), 557--574, arXiv:math/0009028.
+\bibitem{Pf} C.-E. Pfister, On the nature of isotherms at first order phase transitions for classical lattice models, Ensaios Mat. 9 (2005), 1--90.
+\bibitem{PC} Physics Commons, problem PC-90754, proposed by Y. Ma, 2026, \url{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-90754}.
+\bibitem{Rue} D. Ruelle, Characterization of Lee--Yang polynomials, Ann. of Math. 171 (2010), 589--603, arXiv:0811.1327.
+\bibitem{Ru} S. B. Rutkevich, Decay of the metastable phase in $d=1$ and $d=2$ Ising models, Phys. Rev. B 60 (1999), 14525--14528, arXiv:cond-mat/9904059.
+\bibitem{SaSo} J. Salas, A. D. Sokal, Transfer matrices and partition-function zeros for antiferromagnetic Potts models. V. Further results for the square-lattice chromatic polynomial, J. Stat. Phys. 135 (2009), 279--373, arXiv:0711.1738.
+\bibitem{SS} R. H. Schonmann, S. B. Shlosman, Wulff droplets and the metastable relaxation of kinetic Ising models, Commun. Math. Phys. 194 (1998), 389--462.
+\bibitem{Si} B. Simon, Equilibrium measures and capacities in spectral theory, Inverse Probl. Imaging 1 (2007), 713--772, arXiv:0711.2700.
+\bibitem{Ue} D. Ueltschi, Cluster expansions and correlation functions, Moscow Math. J. 4 (2004), 511--522, arXiv:math-ph/0304003.
+\bibitem{Zh} A. Zhang, Hard cubes and the end of the metastable state in the Ising model, Zenodo (2026), doi:10.5281/zenodo.25534806.
+\end{thebibliography}
+\end{document}
