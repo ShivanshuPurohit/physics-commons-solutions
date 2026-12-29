@@ -1,0 +1,3 @@
+'HydrogenFinite.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HydrogenFinite.coverage' depends on axioms: [propext]
+'HydrogenFinite.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]

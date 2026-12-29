@@ -1,0 +1,34 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-90676",
+  "models": [
+    "GPT-6.3 Astra"
+  ],
+  "harness": "Codex",
+  "started": "2026-12-29T13:00:50Z",
+  "ended": "2026-12-29T16:24:06Z",
+  "events": 384,
+  "events_with_time": 384,
+  "complete": false,
+  "kind": "session",
+  "unreadable_lines": 0,
+  "omitted": [
+    "Selected research events from the original Codex session. Private user messages, internal reasoning, instructions and administrative records are excluded.",
+    "Unrelated work, personal data, account and machine details, software installation, resource monitoring and release preparation are excluded.",
+    "Web pages, third-party source listings, many searches, repeated status polls, graphics, empty outputs and commands or results mixed with private data are omitted. See the paper and log for the sources and chronology.",
+    "Some calls and results are excerpted to retain the scientific portions. Long text is truncated. Intermediate assertions and constants may have been superseded. The paper, code and final evidence take precedence."
+  ],
+  "note": "Original UTC timestamps at second precision. Local paths are masked and call identifiers are local to this export. The source digest is for the session prefix through the research run, before the repository migration. The folder is a record of development, not an executable script.",
+  "removed": {
+    "local paths": 102,
+    "long passages shortened": 27,
+    "output excerpts": 3
+  },
+  "sources": [
+    {
+      "file": "research-session-prefix.jsonl",
+      "sha256": "80da7aec6b4f1c6a22591b32603aa655863fcab2d2e97810c2c0c8e026d4d784",
+      "records": 7142
+    }
+  ]
+}

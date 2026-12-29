@@ -1,0 +1,26 @@
+bdabc095b828a3dcb18861f16f6cb419b6922c3712b967b67504ae34d74ee51a  assembly.ndjson
+running lean4lean
+lean4lean 0 17.18
+running leanchecker-paranoid
+leanchecker-paranoid 0 17.47
+running nanoda_bin
+nanoda_bin 0 4.5
+running con-leche
+con-leche 0 4.01
+running con-ron
+con-ron 0 2.29
+running leanchecker
+leanchecker 0 13.97
+export-lean4lean.log
+checked 33330 declarations
+export-leanchecker-paranoid.log
+Lean default kernel accepts the solution
+export-nanoda_bin.log
+export-con-leche.log
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 33333 declarations (--verified)
+export-con-ron.log
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 33333 declarations (--verified)
+export-leanchecker.log
+Lean default kernel accepts the solution

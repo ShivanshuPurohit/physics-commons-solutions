@@ -1,0 +1,6 @@
+Stab.ltc1_new : Stab.LTC1Stmt (26085 / 10000)
+'Stab.ltc1_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+hydrogen_bound : PerParticleBound (92101 / 100000)
+'hydrogen_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+sharp_from_finite (minority : Minority) (rays : RayBounds) : SharpStability
+'sharp_from_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+clamped_bulk : FixedStmt (1841 / 4000)
+'clamped_bulk' depends on axioms: [propext, Classical.choice, Quot.sound]

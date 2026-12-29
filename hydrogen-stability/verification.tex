@@ -1,0 +1,236 @@
+\section{A single orbital}\label{app:gn}
+We include the details behind \eqref{eq:GNS} since the precision of the kinetic estimate matters for three electrons. Let $Q$ in this appendix be the positive radial decaying solution of
+\[
+                      -\Delta Q+Q=Q^{7/3}\quad\text{in }\R^3 .
+\]
+The sharp Gagliardo--Nirenberg inequality in the normalization used here reads
+\begin{equation}\label{eq:sharp}
+ \frac12\int|\nabla u|^2\ge \frac3{10}\left(\int Q^2\right)^{2/3}
+            \frac{\int|u|^{10/3}}{\left(\int|u|^2\right)^{2/3}} .
+\end{equation}
+For completeness, minimize the quotient $\norm{\nabla u}_2^2\norm{u}_2^{4/3}/\norm{u}_{10/3}^{10/3}$. Its infimum is positive by interpolation and Sobolev. By rearrangement, dilation and amplitude scaling take a minimizing sequence nonnegative radial decreasing with both $L^2$ and gradient norms one. It is compact in $L^{10/3}$ up to subsequences by local Rellich compactness and the uniform bound $u(r)^2\le3/(4\pi r^3)$ for the tail. Weak lower semicontinuity yields a minimizer. The Euler equation rescales to the equation above, with strict positivity by the strong maximum principle. Regularity, radial decay and uniqueness are standard, see \cite[\S\S3--5, especially Theorem 5.1]{Frank}. Testing with $Q$ and using the scaling identity gives $\int|\nabla Q|^2=\frac32\int Q^2$ and $\int Q^{10/3}=\frac52\int Q^2$, which give \eqref{eq:sharp}.
+
+\paragraph{Rigorous lower bound for the mass.}
+We show $\int Q^2>62$. For trial initial values $Q(0)=\alpha$, $Q'(0)=0$, set $Y=rQ$, $D=Y'$. Then
+\begin{equation}\label{eq:ode}
+ Y''=Y(1-Q^{4/3}),\qquad
+ Y'''=D(1-\tfrac73 Q^{4/3})+\tfrac43 Q^{7/3}.
+\end{equation}
+The regular initial solution depends continuously on $\alpha$ by the integral equation obtained from $(r^2Q')'=r^2(Q-Q^{7/3})$. Use the interval $[4.17,4.21]$ divided into 1024 equal parts, and time step $h=1/2048$. On $[0,h]$, while $4\le Q\le5$ one has $-50h\le Y''\le0$, so $Y(h)\in h\alpha-[0,25]h^3$ and $D(h)\in\alpha-[0,50]h^2$. The same bounds at earlier times keep $Q$ strictly inside $[4,5]$, justifying this bootstrap.
+
+The routine \file{check\_shoot} propagates these enclosures to $3$. On a step starting at $r$ with enclosures $y,d$, put
+\[
+           V=d+[-100,100][0,h],\qquad Z=y+V[0,h].
+\]
+Evaluating \eqref{eq:ode} on $Z,V,Q\in Z/(r+[0,h])$ gives intervals $g,g'$ for $Y'',Y'''$. The tests $\inf Z>0$ and $|g|<100$ justify the enclosures by continuation from the left endpoint. At the endpoint use
+\[
+ y_{\rm new}=y+hd+\tfrac12 h^2g,\qquad
+ d_{\rm new}=d+hy(1-(y/r)^{4/3})+\tfrac12 h^2g' .
+\]
+Accumulate $4\pi h Z^2$ and omit the positive integral before the first step. The lower endpoint exceeds $62.33$ throughout the initial-value range. In addition
+\[
+ 0<Y(3)<1/2,\qquad D(3)<0,\qquad
+ \begin{cases}
+ D(3)+0.95Y(3)>0&\text{at }4.17,\\
+ D(3)+Y(3)<0&\text{at }4.21 .
+ \end{cases}
+\]
+
+While $r\ge3$, $Y>0$ and $D<0$, we have $Q\le1/6$ and
+$0.95^2Y<Y''\le Y$. At the lower endpoint $D+0.95Y$ grows at least exponentially while in this region, forcing $D$ to reach zero first. At the upper endpoint $D+Y$ stays negative with exponentially growing magnitude, forcing $Y$ to hit zero first. Both first events are transverse and define disjoint open subsets of the initial-value interval. A simultaneous zero is excluded by uniqueness. Some initial value therefore stays in the region forever. It has $D+0.95Y\le0$ throughout the tail by the same comparison, hence exponential decay of $Y$ and also $D$ by \eqref{eq:ode}. This constructs a positive decaying solution. Uniqueness identifies it with the optimizer in \eqref{eq:sharp}, proving \eqref{eq:GNS}.
+
+\section{Numerical bounds on the localization costs}\label{app:prices}
+\paragraph{Derivative.}
+The function $d$ in \sect{sec:prices} is increasing and satisfies $d(x)\le\min(1,15x^2/8)$ for $x\ge0$, by differentiation on $[0,1]$. Using $S_1(r)\le1/r$ and splitting at $\sqrt{15/8}\,v$ gives
+\[
+       \int d(vS_1)^{5/2}\le(10\pi/3)(15/8)^{3/2}v^3.
+\]
+This proves \eqref{eq:d} for $v\le10^{-3}$. For $v\ge4$ the volume of the ball of radius two suffices. On the remaining range, \file{check\_D} takes successive binary64 endpoints with ratio approximately $1.002$, starting at the lower enclosure of $10^{-3}$. The derivative norm uses the larger $v$ and the denominator the smaller one. For the radial integration use the left radius with the whole shell volume, starting with the ball of radius $10^{-7}$ on which $d\le1$. The largest resulting ratio is below $1.542$.
+
+\paragraph{Convolutions.}
+Set $f_\alpha(r)=r^{1-\alpha}G(r)^\alpha=r S_1(r)^\alpha$. Polar integration and symmetry in the two distances give
+\[
+ C_\alpha(t)=\frac{4\pi}{t}\int_0^2 f_\alpha(r)
+        \int_{\max(r,t-r,t/2)}^{\min(2,t+r)} f_\alpha(s)\dd s\dd r ,
+\]
+with the inner integral zero if empty. Both $f_\alpha$ decrease. Use mesh $1/L_0$ with $L_0=2048$, and $t=i/L_0$, $i\ge48$ divisible by four. For $r\in[j,j+1]/L_0$ the inner interval is contained in
+\[
+   [\max(j,i-j-1,i/2),\ \min(2L_0,i+j+1)]/L_0.
+\]
+For $j>0$ use left endpoint bounds on both factors with prefix sums for the inner one. For every $j$ another bound uses the inner length $\le2r$, the leftmost possible $s$ in $f_\alpha$, the left endpoint in $G(r)$, and the exact integral of $2r^{2-\alpha}$ over the outer cell. This handles $j=0$ without evaluating a singular factor at zero. The routine \file{Convolution::at} takes the smaller available upper bound in each cell. The routine \file{pair\_loss} covers $[0,4]$ in steps of $4/L_0$ by \sect{sec:prices}, using the small-distance estimate when $i<48$. For $E$ the ray mesh uses the left value of the integrand times each shell volume.
+
+\section{The finite radial search}\label{app:search}
+Here are details for reproducing the proof of \eqref{eq:xc} and for auditing the pruning rules. Each search concerns a putative maximizing profile with value above $\varepsilon n_*$. All shell indices in this appendix refer to the mesh constructed in \sect{sec:exchange}.
+
+\subsection{Angular and shell averages}
+For either kernel $J$ in the proof of \eqref{eq:elastic}, at fixed level $t=z^{1/3}$ and positive radii $a',b'$, the angular mean is
+\begin{equation}\label{eq:angular}
+       \frac1{2a'b'}\int_{|a'-b'|}^{a'+b'} d\,J(t^3,S_a(d))\dd d .
+\end{equation}
+The integrand is convex, between zero and one. The routine \file{Primitive} tabulates the integral of the linear interpolant on a mesh starting at $0,10^{-8}$, increasing by a factor about $1.002$ to beyond $2a$. This is an upper bound. On $[x_i,x_{i+1}]$ let $u_i$ be the integrand value and $l_i=x_{i+1}-x_i$. A lower line through the right endpoint has slope $\sigma$ equal to the \emph{next} secant slope, or zero at the end. Hence the integrated overestimate even on part of the interval is at most $l_i(u_i-u_{i+1}+\sigma l_i)/2$. The routine sums these errors and allows for the full uncertainty of the two limits of integration using the integrand bound one.
+
+For $C-J$, the angular mean is separately concave and increasing in each inverse radius. Indeed convolution with a uniform spherical probability measure preserves the representation as a radial Newton potential. Apply Jensen twice at the mean inverse radii for an upper bound and the two endpoint chords for a lower bound. On the central shell a lower bound uses just the outer endpoint, by monotonicity. Subtract these bounds from the exact mean of $C$. For disjoint ordered shells this is the mean of $1/r$ on the outer one. On the diagonal $[l,u]$ it is
+\[
+       \frac{2}{3}\,
+       \frac{(u^5-l^5)/5-l^3(u^2-l^2)/2}{((u^3-l^3)/3)^2}.
+\]
+The routine \file{Table} thus gives enclosures of $q_{ij}$ and $H_{ij}$ at every tabulated level. It verifies inclusion when compressing the enclosures to binary32.
+
+\subsection{Exclusion by the Euler equation}
+A box consists of closed intervals for $t_i$, with endpoints on the grid of levels, and an interval for $\nu$. The levels start at zero, step by $1/512$ through $1.25$, then increase by a factor about $1.017$ through $40$. The initialization checks $P(T_0)>\tfrac32(4\pi/3)^{1/3}n_*^{2/3}T_0$ at the last level $T_0$. Since $P(t)/t$ increases, \sect{sec:critical} justifies this cap.
+
+The routines \file{order} and \file{mass} use the ordering and $\sum m_i z_i=n_*$. For example, a proposed lower value of $t_i$ gives the same lower value throughout the prefix and an upper value gives an upper value on the suffix. For the drop bound of \eqref{eq:EL}, put $v_i$ equal to the mean inverse radius, $d_i=C_{ii}$. Then
+\[
+ D_i-D_{i+1}
+   =(v_i-v_{i+1})\sum_{j<i}m_jz_j
+     +(d_i-v_{i+1})m_iz_i+(v_{i+1}-d_{i+1})m_{i+1}z_{i+1}.
+\]
+All coefficients are nonnegative, and the prefix mass can be capped at $n_*$. The routine \file{shrink} intersects these constraints with \eqref{eq:nu} and uses \eqref{eq:EL} to bound $\nu$ below by $U_i(t_i)-P(t_i)$ for all $i$ and above by the same expression whenever the lower level is positive.
+
+For a positive anchor $j$ we also have
+\[
+ P(t_i)=\pos{P(t_j)+U_i(t_i)-U_j(t_j)} .
+\]
+Monotonicity in the test levels allows their substitution by the lower or upper endpoints in the appropriate direction. For example, to bound $t_i$ from above one can test at its grid midpoint on the part of the box above that midpoint, using the upper endpoint at $j$. The lower half of the box is retained in that test. The opposite rule gives the lower bound. An absent anchor means to use $-\nu$ directly. Inversion of $P$ always rounds the admissible interval out to enclosing levels.
+
+\paragraph{The difference estimate.}
+In \file{diff} the two test levels are fixed, say $s,t$. Choose any scalar $\sigma$. For shell $d$ let $Q_{id}(z)=zq_{id}(z^{1/3})$, so $Q'_{id}(z)=H_{id}(z^{1/3})$. Write
+\begin{align*}
+ U_i(s)-U_j(t)&=\sigma n_*+\half\sum_d m_d\,L_d(z_d),\\
+ L_d(z)&=Q_{id}(z)-Q_{jd}(z)+z\{H_{id}(s)-H_{jd}(t)-2\sigma\}.
+\end{align*}
+A missing row is identically zero. For each $[l,u]$ in density, endpoint derivatives of the two concave functions separately bound $L_d'$ on the entire interval. Integrate these bounds from either endpoint and take the smaller upper bound. A further upper bound replaces $Q_{id}$ by a convex combination of its two endpoint tangents and $Q_{jd}$ by its chord. This is affine, so testing its endpoints suffices. The choice of $\sigma$ and the tangent weights only affects efficiency. In particular the factor two in the last braces is essential.
+
+\subsection{An upper bound throughout a box}
+The routine \file{score} uses any reference densities $r_i$ from the tabulated levels inside the box. In this subsection the $r_i$ are densities, not radii. Write $\delta_i=z_i-r_i$, $d=n_*-\sum_i m_i r_i$, $H_{ij}^i=H_{ij}(r_i^{1/3})$ and
+$K_{ij}=(H_{ij}^i+H_{ij}^j)/2$. Use the tangent
+$Q_{ij}(z_i)\le Q_{ij}(r_i)+H_{ij}^i\delta_i$ multiplied by the nonnegative $z_j$. For $F$ use
+\[
+ F(z_i)\ge F(r_i)+F'(r_i)\delta_i+c_i\delta_i^2 .
+\]
+Here the minimum of the second divided difference is attained at the upper density of the box because $F''$ is decreasing. Explicitly for upper cube root $s$ and reference cube root $t$ it is
+\[
+ c_i=\frac{A(s^2+(2s+t)t/3)+B(s^3+2s^2t+(4s+2t)t^2/3)}
+              {(s^2+st+t^2)^2}.
+\]
+Coordinates known to be zero are omitted. The formula at $s=t>0$ is understood by continuity.
+
+Let $G_i$ be $U_i(r_i^{1/3})-F'(r_i)$ evaluated at the reference profile. Then
+\[
+ \calJ(z)\le\calJ(r)+\sum_i m_i(G_i\delta_i-c_i\delta_i^2)
+            +\half\sum_{ij}m_i m_j K_{ij}\delta_i\delta_j .
+\]
+Subtract $a_i+a_j$ from $K_{ij}$ for any chosen shifts and add $d a_i$ to $G_i$. This is exact since $\sum m_i\delta_i=d$. For arbitrary weights $w_i>0$ apply
+$2|\delta_i\delta_j|\le\delta_i^2w_j/w_i+\delta_j^2w_i/w_j$ and subtract any multiplier $\xi$ from each linear coefficient. The upper bound becomes
+\[
+ \calJ(r)+\xi d+\sum_i m_i\max_{\delta_i}
+ \left[(G_i+d a_i-\xi)\delta_i+
+ \left(\frac{\sum_j m_j|K_{ij}-a_i-a_j|w_j}{2w_i}-c_i\right)\delta_i^2\right].
+\]
+The maxima are on the individual box intervals translated by $-r_i$. The routine \file{quad} evaluates each sign separately using the endpoints or the concave vertex. The three choices of weights and multipliers in the code all give valid bounds. No convergence claim about the floating-point choice of a reference or weights is needed.
+
+Each branch is discarded only by inconsistent necessary conditions or a verified upper bound $\le\varepsilon n_*$. Otherwise a level interval is split into two closed intervals at an interior grid level. Both children must pass. Failure to split or reaching the search limits with an unresolved box fails the verification.
+
+\section{Ray interpolation and end intervals}\label{app:rays}
+The thirteen trial files store $\mu,\theta$, the values of $h$ at $0,.13,.26,.39,.52,.65,.80,1$, and values of $g$ every $.04$ through $R_0=4.8$ with $g(0)=1$ implicit. Each function is linear between its nodes and constant thereafter. All rays in \file{Rays} use a refinement of these meshes. Each positive mesh length from $.01$ to $R_0$ receives a separate continuous piecewise linear $w$ with $w(0)=1$, $w(R)=0$. The iteration \file{flux} that chooses these nodal values is a heuristic. Verification uses just the resulting function.
+
+\paragraph{A full mesh interval.}
+On $[a,b]$ of length $l$ let $s=(r-a)/l$. In \eqref{eq:pressray}, $L$ is convex as a function of $h$, being a positive multiple of the maximum of zero and a constant minus $(10/3)\log h$. The last square divided by $1-\theta h^2$ is convex in $(w,h)$ with $h'$ fixed, by convexity of $x^2/y$ and its decrease in $y>0$. For $V=(g-w)/r$ the excess over the endpoint chord is exactly
+\[
+                 s(1-s)l\,(V(b)-V(a))/r .
+\]
+For $a>0$ add $l(V(b)-V(a))_+/(4a)$ to both endpoints. For $a=0$, $V$ is constant because $g(0)=w(0)=1$. The function $c$ is bounded below by its chord minus
+\[
+ \frac{70}{72}\,\theta K_\ell f_\lambda (h(b)-h(a))^2 h(b)^{4/3}
+\]
+by the second derivative bound. Positivity is tested after this subtraction. Thus by convexity and monotonicity of $\calP$ we may integrate the chord between the corrected endpoint pressures. Its right-hand weight is $4\pi l(a^2/2+2al/3+l^2/4)$, the left-hand weight the shell volume less this weight. The field integrals use the constant $P_r$ on each cell.
+
+\paragraph{Between two ray lengths.}
+Write the new length as $R=a+\tau l$ between consecutive mesh lengths $a,b$, $a\ge.01$. Let $w_a,w_b$ be the two fluxes. Use $(1-\tau)w_a+\tau w_b$ on $[0,a]$ and $w_b(r)-w_b(R)$ on $[a,R]$. These pieces agree at $a$ and end at zero. Convexity in $(w,w')$ bounds the common-prefix pressure by the combination of the two prefix costs. On the last segment the derivative is $w_b'$ and the value lies between $0$ and $w_b(r)$. Test these two values, keeping the derivative fixed. Use the larger endpoint upper bounds and both nonnegative chord corrections for $(g-w_b)/r$ and $g/r$, and the smaller coefficient $c(a)$. This gives a uniform pressure bound $P^*$ on that segment. If $I_b$ is the full last-segment charge for $b$, increase the longer-ray bound by
+$(4\pi b^2 l P^*-I_b)_+$ before interpolating. The actual segment has length $\tau l$.
+
+Since $D(R)$ contains the term $-P_r^2/(2R)$ up to a constant on this interval, the excess over its chord is
+\[
+       \frac{P_r^2\tau(1-\tau)l^2}{2abR}
+       \le\tau\frac{P_r^2 l^2}{2a^2 b}.
+\]
+Thus adding $P_r^2 l^2/(2a^2b)$ to the longer-ray bound also covers the field error. The maximum of the shorter bound and this increased longer bound covers the entire interval. The implementation evaluates these charges by interval arithmetic, including the subtraction of $I_b$.
+
+\paragraph{Short and long rays.}
+For $R\le r_0=.01$ take $w=0$. We have $g\le1$ up to $r_0$ by the first linear segment and its checked endpoint. Put $c_0=c(0)$. Use
+$Ax^4\le(c_0/16)x^5+(4A^2/c_0)x^3$ and the verified inequality
+\[
+ r_0\left(L(0)+4A^2/c_0+
+ \frac{\theta h'(0+)^2}{2(1-\theta h(r_0)^2)}\right)<1/8 .
+\]
+The local maximum is at most $r^{-5/2}\calP(9/8,15c_0/16)$ by scaling $x$ by $r^{-1/2}$ and allowing the additional positive fourth power in $\calP$. Its integral with the radial volume factor is bounded by $8\pi\sqrt{r_0}\calP(9/8,15c_0/16)$. Use $D(R)\le D(r_0)$.
+
+For $R\ge R_0$, use $w_{R_0}$ followed by zero. The checker verifies
+$g(R_0)_+/R_0+L(R_0)+A^2/(4c(R_0))\le\mu$, so the exterior pressure vanishes. For the field use
+\[
+                D(\infty)=D(R_0)+g(R_0)^2/(2R_0).
+\]
+The final term must be restored even though the exterior pressure vanishes. The resulting value bounds every longer ray, including the infinite one.
+
+\section{Reproduction and arithmetic}\label{app:run}
+From the supplied \file{verify} directory use a C++20 compiler with binary64 arithmetic and contraction disabled. The complete run is
+\begin{verbatim}
+clang++ -std=c++20 -O3 -ffp-contract=off check.cpp -o check
+./check
+\end{verbatim}
+The last line must report \file{VERIFIED finite-sector inequalities}. A single trial name selects a diagnostic run and cannot give this verdict. The optional \file{--negative-control} uses a normalized, explicit shell density to refute a deliberately false bound. It is a regression test. No branch of the proof depends on the success of an optimization.
+
+All read trial coefficients and floating-point auxiliary choices used as free parameters are the actual finite binary numbers. Numerical labels for $K,K_\ell,K_g$ refer to the corresponding binary64 values, checked in \file{kinetic\_inputs}. Rational bounds in the theorem and the comparison with $247/500$ use integer ratios. The routines use IEEE 754 round-to-nearest with gradual underflow and no reassociation. Basic binary64 operations and square root are widened by one adjacent value outward. The enclosure of $\pi$ uses the two adjacent binary64 endpoints surrounding it. A general root starts with a guess whose lower and upper values are verified by interval integer powers. Tiny arguments have a direct coarse enclosure. The logarithm uses $2\sum_{j\ge0}v^{2j+1}/(2j+1)$ for $v=(x-1)/(x+1)$, with positive tail bounded by $2v^{37}/(37(1-v^2))$ when $x\ge1$. Unverified transcendental calls otherwise choose free parameters, mesh points or search order only.
+
+The table below specifies the mesh budget $e$, exchange threshold $\varepsilon$ and resolution parameter $d$ for each trial. The cap $N_*$ is the largest integer up to 14 for which the verified lower endpoint of $KM$ is at least $(N_*-1)/2$. The ray mesh has step $1/(100d)$ up to $1$, twice this up to $2$ and four times this thereafter. The file headers supply the other data as $n_*,p_*,A,B,a,\lambda,k_0,K,M$. Each row is verified independently, and \file{check.cpp} combines them as in \eqref{eq:final}.
+\begin{center}\small
+\begin{tabular}{lrrr@{\hspace{28pt}}lrrr}
+\toprule
+Trial & $e$ & $\varepsilon$ & $d$ & Trial & $e$ & $\varepsilon$ & $d$\\
+\midrule
+a2 & .003  & .009  & 12 & b2 & .003  & .009  & 12\\
+a3 & .0024 & .011  & 14 & b3 & .0025 & .011  & 12\\
+a4 & .0012 & .0012 & 22 & b4 & .0016 & .002  & 20\\
+a5 & .0018 & .003  & 16 & b5 & .0018 & .0025 & 18\\
+a6 & .002  & .004  & 16 & b6 & .002  & .0022 & 18\\
+a7 & .002  & .0035 & 18 & a8 & .002  & .008  & 16\\
+a9 & .003  & .012  & 12 & & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{An independent check of the accounting.}
+The verifier rounds the five prices in \eqref{eq:final} upwards to integer millionths of a Hartree and checks the direction of rounding. In order they are $R_f$, $R_\infty$, $\mu+3/(5a)+\varepsilon-Y$, $n_*\eta$ and $P_*$. Each row also gives the tested caps on $n,p,N$. The thirteen rows are reproduced in \file{Assembly.lean}. Its theorem \file{coverage} checks in the Lean kernel, for each required pair, that some applicable row gives total cost at most $494000(N-1)$ in those units. Its theorem \file{assemble} deals with the cases of an absent species and the passage to a single constant, using Chen's definitions of the Hamiltonian and the statement.
+
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{6.2pt}
+\begin{tabular}{lrrr rrrrr}
+\toprule
+Trial & $n_*$ & $p_*$ & $N_*$ & Finite ray & Infinite ray & Electron & Averaging & Pair\\
+\midrule
+a2 & 2 & 2 & 4 & 532161 & 504067 & 210292 & 6036 & 4898\\
+b2 & 2 & 3 & 5 & 285163 & 283806 & 487709 & 6051 & 6694\\
+a3 & 3 & 3 & 6 & 580477 & 560466 & 241688 & 7266 & 5000\\
+b3 & 3 & 12 & 14 & 332249 & 326998 & 533954 & 7706 & 13619\\
+a4 & 4 & 4 & 8 & 613090 & 598342 & 251531 & 4898 & 3988\\
+b4 & 4 & 6 & 10 & 367662 & 366576 & 520111 & 6533 & 4222\\
+a5 & 5 & 5 & 10 & 612544 & 600412 & 272647 & 9133 & 3670\\
+b5 & 5 & 7 & 12 & 404744 & 400609 & 496408 & 9168 & 3542\\
+a6 & 6 & 6 & 12 & 608251 & 598027 & 291046 & 12168 & 3449\\
+b6 & 6 & 10 & 14 & 433393 & 425396 & 477786 & 12206 & 3527\\
+a7 & 7 & 7 & 14 & 601500 & 588594 & 309948 & 14206 & 3274\\
+a8 & 10 & 6 & 14 & 643264 & 624124 & 307135 & 20206 & 3422\\
+a9 & 12 & 4 & 14 & 679231 & 648966 & 311135 & 36206 & 3261\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The file \file{CheckInputs.lean} uses Chen's \file{hydrogen\_bound} directly. It also checks the type of \file{Stab.ltc1\_new}, the localized spinless estimate with coefficient $2^{2/3}(26085/10000)$, sufficient for the use of \eqref{eq:LT} on each conditional state. Both upstream theorems have been compiled locally from the pinned files of \cite{Chen}. The resulting conditional theorem \file{sharp\_from\_finite} takes two explicit inputs. The first, \file{Minority}, is the bound for one electron or for one proton with at least three electrons in the finite range. The second, \file{RayBounds}, uses \eqref{eq:final} with integer rounding only when the caps hold and the rounded price is at most $(N-1)/2$ Hartree, so the dilation of \sect{sec:kin} applies. These inputs are supplied by the arguments and interval calculations above.
+
+\paragraph{Arithmetic cross-check.}
+The standard binary64 calculation gave identical reports with Clang, GCC and FTLC. An alternate implementation, enabled with \file{HYDROGEN\_MPFR}, computes interval endpoints with MPFR directed rounding, including general roots, $\pi$ and conversion to binary64. All thirteen trials gave the same outward integer rows as the standard calculation. This cross-check shares the analytic reduction and search algorithm.
+
+\paragraph{The clamped input.}
+The separate file \file{Clamp.lean} extracts the clamped conclusion of \cite{Chen}. It uses the certified tables and \file{Stab.P9.main9} just before the step in \file{Stab.P9.final9} that restores nuclear motion. Its theorem \file{clamped\_bulk} has type \file{Stab.FixedStmt (1841 / 4000)}. Here the electron count is positive, the electronic state is normalized, smooth, compactly supported and antisymmetric including spin, and the nuclear positions are arbitrary and pairwise distinct. The zero-electron case is elementary. This check is independent of the conditional assembly for the moving problem.

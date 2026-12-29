@@ -1,0 +1,467 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,top=.98in,bottom=.97in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{162F4B}
+\definecolor{sea}{HTML}{00645F}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea,pdftitle={A strict hydrogen stability bound for electrons and protons},pdfauthor={Shivanshu Purohit}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} A strict hydrogen stability bound}
+\fancyhead[R]{\small\color{ink} Mathematical physics}
+\fancyfoot[L]{\small\color{ink} Research draft \quad / \quad 29 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\half}{\tfrac12}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\D}{\mathcal D}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\sect}[1]{\S\ref{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\pc}[2]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{#2}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea} MATHEMATICAL PHYSICS \hfill RESEARCH DRAFT \quad 29 DECEMBER 2026}
+\par\vspace{11pt}
+{\raggedright\LARGE\bfseries\color{ink}A strict hydrogen stability bound for electrons and protons\par}
+\vspace{5pt}
+\noindent\textbf{Shivanshu Purohit}\quad Independent researcher\hfill
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5287}{Physics Commons PC-90676}\par
+\vspace{6pt}
+\noindent\textbf{Abstract.}
+We give a computer-assisted argument for the stability hypothesis of Fefferman in the form of inequality (7.33) of Brydges and Martin. The proposed constant $0.494$ Hartree is less than $99\%$ of the binding energy of the hydrogen atom. The new step treats the intermediate particle numbers that separate the small systems from Chen's bulk theorem. Smearing the electrons gives two positive terms. A Fourier argument bounds the energy of charge fluctuations from below by a Yukawa energy. The remaining short-range repulsion splits into two spin classes. Opposite spins improve a conditional kinetic estimate and equal spins pay for the overlap error in that improvement. The resulting nonlocal density functional admits a radial upper bound that uses the finite electron count. A second calculation controls all lengths of the rays in the nuclear Voronoi cells. The accompanying interval verifier checks both bounds. The estimate gives an explicit interval of common chemical potentials for which the atom minimizes the energy minus chemical work among all nonempty clusters.
+
+\section{The statement and the split by particle number}\label{sec:main}
+Let $n$ electrons and $p$ protons have spin $1/2$ and masses $1$ and $M_p=1836.15$. Write $N=n+p$ and $C(x)=1/|x|$. On functions antisymmetric in each species, with both positions and spin labels permuted, consider the form
+\[
+ H_{n,p}=-\half\sum_i\Delta_{x_i}-\frac{1}{2M_p}\sum_j\Delta_{y_j}
+ +\sum_{i<j} C(x_i-x_j)+\sum_{k<l} C(y_k-y_l)-\sum_{i,k} C(x_i-y_k).
+\]
+The reduced-mass binding energy is $e_a=M_p/[2(1+M_p)]=183615/367430$.
+\begin{theorem}\label{thm:main}
+For $(n,p)\notin\{(0,0),(1,1)\}$ one has
+\[
+             H_{n,p}\ \ge\ -\frac{247}{500}(n+p-1),\qquad
+             \frac{247}{500}<\frac{99}{100}e_a .
+\]
+\end{theorem}
+This is the strict bound in \cite[\S VII.B, (7.33)]{BM}. We address the stability constant only. The result includes ions. In fact we obtain the bound with the protons fixed at arbitrary distinct positions. As a consequence, the bound on $H$ holds with any positive nuclear mass and no symmetry restriction on the positive charges. The formula for $e_a$ gives strict separation from the atom for $M_p>247/3$ and a gap larger than one percent for $M_p>494$.
+
+For comparison, \cite[(1.1), (1.4)--(1.5)]{F} uses units in which the two kinetic coefficients sum to one. Set $d=4e_a$ and pass from the present coordinates to $x'=dx$, $y'=dy$. The Coulomb terms in those units are divided by $d$. With kinetic coefficients $d/2$ and $d/(2M_p)$, the same is true of the kinetic energy. Thus the constant in those units is $0.494/d<0.99/4$. A Dirichlet box follows by extension by zero, and the spinless sector by taking all spins aligned.
+
+For $N\ge15$ we use the clamped estimate at the last step of Chen's proof \cite{Chen}. It gives $H_{\rm fixed}\ge-(1841/4000)N$. At the physical mass Chen's stated moving-particle result is $H_{n,p}\ge-(92101/100000)e_a N$. Both suffice since
+\begin{equation}\label{eq:bulk}
+ \frac{1841}{4000}\frac{15}{14}=0.493125,\qquad
+ \frac{92101}{100000}\frac{15}{14}e_a <0.49313<0.494 .
+\end{equation}
+For $N\le14$ we prove the bound directly with clamped protons. It suffices to integrate this inequality over the nuclear variables and add the nonnegative proton kinetic energy. All form computations may start on smooth compactly supported functions. Coulomb terms are form-continuous on $H^1$ by the three-dimensional Hardy inequality in a relative coordinate. The usual form-core argument therefore gives the spectral statement.
+
+If one species is absent, the form is nonnegative. If $p=1$ and $n\ge3$, the hydrogen spectrum and the Pauli principle give
+$H_{n,1}\ge -1-(n-2)/8$ after dropping the electron repulsion. This suffices. Section~\ref{sec:single} proves the $n=1$ case. The 67 remaining pairs are $(2,1)$ and $n,p\ge2$, $n+p\le14$.
+
+\paragraph{Relation to earlier work.}
+The formulation is that of \cite{Ma}. Qian \cite{Qian} treated either species count one, Damb\"ock \cite{JD} treated three through five particles, and Ma \cite{Ma2} proposed a two-proton bound. These results and \cite{Chen} leave a range of 35 pairs with $6\le N\le12$, $n\ge2$ and $p\ge3$. Our one-electron argument modifies Qian's field and uses a different finite check. We use Chen's ideas of localizing the kinetic inequality, conditioning on opposite spins, and bounding a functional on Voronoi rays. Our conditional estimate retains a finite-mass nonlocal exchange term. Its treatment by rearrangement, controlled radial averaging and exclusion of critical points is central to reaching the smaller counts. No numerical energy of a molecule enters the proof.
+
+\section{The one-electron estimate}\label{sec:single}
+For $p\ge2$, put $r_i=|x-y_i|$, $e_i=(x-y_i)/r_i$, $U=3/2$ and
+\[
+ \begin{aligned}
+ a(r)&=\big[1+(r/U)^2(1+r/3)\big]^{-1},\\
+ f(r)&=\frac{a(r)^2}{2}+\frac{1-a(r)}r-\frac{a'(r)}2
+      =\frac{a(r)^2}{2}+\frac{r}{U^2}\left[(1+r/3)a(r)+(1+r/2)a(r)^2\right].
+ \end{aligned}
+\]
+The square with vector field $\sum_i a(r_i)e_i$ gives, in forms,
+\[
+ -H_{1,p}\le\sum_i f(r_i)+\sum_{i<j}
+       \left(a(r_i)a(r_j)e_i\cdot e_j-\frac{1}{|y_i-y_j|}\right).
+\]
+Indeed $-\Delta/2\ge(\operatorname{div}F-|F|^2)/2$ for this bounded field. The boundary terms about the point singularities vanish. For $s\ge r$, $c\in[-1,1]$ and $d^2=r^2+s^2-2rsc$, set $b=a(r)a(s)c-1/d$. Then $b\le0$. For $0\le c\le1/2$ use $d\le2s$, and for $c\ge1/2$ use $d\le s$, so that $a(r)a(s)cd\le s a(s)\le U/2$. The negative cosines are immediate.
+
+The routine \file{one\_electron} verifies
+\begin{equation}\label{eq:one}
+                 f(r)+f(s)+b\le 98/100
+\end{equation}
+by the following elementary enclosure. On $[0,32]^2$, each rectangle uses one positive number $t$ and the tangent $-1/d\le-3t/2+t^3d^2/2$. The resulting function of $c$ is affine. Interval evaluation at both endpoints suffices, with bisection of the longer side if necessary. Separately $f\le9/10$ on $[0,32]$ by intervals of length $1/256$. For $r\ge32$, $a(r)\le U^2/r^2$ gives $f(r)\le U^4/(2r^4)+1/r+3U^2/(2r^3)<1/25$, so the tail follows from $b\le0$. Summing \eqref{eq:one} over pairs and dividing by $p-1$ proves $-H_{1,p}\le 49p/100$ since the pair terms are nonpositive.
+
+\section{Kinetic energy and normalization}\label{sec:kin}
+Use a fixed spin sector with $m=\lceil n/2\rceil$ up and $b=\lfloor n/2\rfloor$ down electrons. It suffices to bound that sector. The Hamiltonian commutes with the spin action. If $S_z>0$, the relation $S_+S_-=S_-S_++2S_z$ makes $S_-$ injective on this sector. Its polar isometry intertwines the forms and lowers $S_z$ by one. Spin reversal handles $S_z<0$. A fixed spin sector is represented by a spatial wave function antisymmetric within the two groups. Write $\rho$ for its total one-body number density, $\int\rho=n$, and $T$ for the electron kinetic energy, with norm one understood.
+
+\paragraph{Two kinetic constants.}
+For a spinless density matrix $0\le\gamma\le1$ of finite kinetic energy, the Lieb--Thirring inequality of Read and Schulz \cite[Theorem 2]{RS} implies
+\begin{equation}\label{eq:LT}
+  \tfrac12\operatorname{Tr}(-\Delta\gamma)\ \ge\
+    2^{2/3} K_T\int\rho_\gamma^{5/3},\qquad K_T=2.6085 .
+\end{equation}
+In fact the spectral ratio $2/\sqrt3$ gives the two-spin coefficient
+$\frac3{10}(3\pi^2\sqrt3/2)^{2/3}>K_T$. This follows by optimizing the trace bound for $-\Delta/2-V$ against $V\ge0$. Equivalently the pressure dual to $Kz^{5/3}$ is
+\begin{equation}\label{eq:pressure}
+ L_K(v)=\sup_{z\ge0}(vz-Kz^{5/3})=\frac25\left(\frac{3}{5K}\right)^{3/2}v_+^{5/2}.
+\end{equation}
+The spinless pressure is half the two-spin one. For a single orbital $u$ with $\norm{u}_2\le1$ we will also use
+\begin{equation}\label{eq:GNS}
+          \tfrac12\int|\nabla u|^2\ \ge\ \tfrac3{10}62^{2/3}\int |u|^{10/3}.
+\end{equation}
+Appendix~\ref{app:gn} proves this numerical constant. This also holds for a one-body matrix of trace one, by averaging the orbital inequalities with its eigenvalues as weights and applying Jensen to the densities. Thus for two electrons, one per spin, we can take $K_2=2.95$ without assuming a product state.
+
+\paragraph{Trials and mass constraint.}
+Each trial supplies caps $n_*,p_*,N_*$ for $n,p,N$ and a number $M$ such that
+\begin{equation}\label{eq:caps}
+ n\le n_*,\quad p\le p_*,\quad N\le N_*,\quad K M\ge(N_*-1)/2,\qquad
+ K=\begin{cases}2.95& n_*=2,\\ K_T& n_*\ge3.\end{cases}
+\end{equation}
+Adding the spin estimates by convexity gives $T\ge K\int\rho^{5/3}$. If the desired bound with $L=(247/500)(N-1)$ fails, the Coulomb energy $V_{\rm C}$ satisfies $V_{\rm C}<-L-T\le-2\sqrt{LT}$. A dilation multiplying momenta by $\alpha=\sqrt{L/T}$ and nuclear positions by $1/\alpha$ gives $\alpha^2T+\alpha V_{\rm C}<-L$ with kinetic energy $L$. Thus it suffices throughout to consider
+\begin{equation}\label{eq:M}
+                            \int\rho^{5/3}\le M .
+\end{equation}
+The same argument works for any trial bound $-L$ with $0<L\le(N-1)/2$. Thus each certified cost in this budget will give a lower bound in its own right. No existence of a ground state or of an optimal nuclear configuration is required.
+
+\section{Smearing and the conditional spin estimate}\label{sec:conditional}
+Put $\D(\rho)=\frac12\iint\rho(x)\rho(y)C(x-y)\dd x\dd y$. Smear each electron with the probability density $\chi_a$ uniform on a ball of radius $a>0$, now a fixed trial parameter. Let $W_{ee}$ denote the expectation of the electron repulsion and define
+\begin{equation}\label{eq:S}
+ S_a(r)=(C-C*\chi_a*\chi_a)(r),\qquad
+ rS_a(r)=G(r/a),\qquad G(u)=\frac{(2-u)_+^4(u^2+8u+10)}{160}.
+\end{equation}
+Indeed the intersection volume of two unit balls at distance $u\le2$ is
+$\pi(4+u)(2-u)^2/12$. Division by $(4\pi/3)^2$ gives the density of their convolution. Newton's formula gives $G$, $\D(\chi_a)=3/(5a)$ and $\int_{\R^3}S_a=4\pi a^2/5$. We abbreviate $S_a(|x-y|)$ to $S_{xy}$. Let $\nu=\sum_i\delta_{x_i}$ be the random electron measure and $\bar\nu=\rho\dd x$ its mean. Set $\mathcal V_a=\E\D(\chi_a*(\nu-\bar\nu))$. Expanding this square gives
+\begin{equation}\label{eq:ons}
+ W_{ee}=\D(\rho)+\mathcal V_a-\frac{3n}{5a}
+ -\half\iint\rho(x)\rho(y)S_{xy}\dd x\dd y
+ +\E\sum_{i<j}S_{x_ix_j}.
+\end{equation}
+The last sum will pay for the conditioning. First we recover part of the positive fluctuation term.
+
+\begin{lemma}[Fluctuation energy]\label{lem:fluct}
+For a normalized $n$-electron state of kinetic energy $T>0$,
+\begin{equation}\label{eq:yuk}
+ \mathcal V_a\ge\frac n2\D_{\sqrt{4T/3}}(\chi_a),\qquad
+ \D_\xi(f)=\half\iint f(x)f(y)\frac{e^{-\xi|x-y|}}{|x-y|}\dd x\dd y .
+\end{equation}
+Consequently, when $T\le(N_*-1)/2$, one has $\mathcal V_a\ge nY$ with
+\begin{equation}\label{eq:Y}
+ Y=\frac{9}{8a^3(N_*-1)}\pos{1-\frac{3}{2X}},\qquad X=a\sqrt{2(N_*-1)/3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a unit vector $\omega$ and $k>0$. Let $\partial_i=\omega\cdot\nabla_{x_i}$, $T_\omega=\frac12\sum_i\norm{\partial_i\psi}_2^2$, $F=\sum_i e^{ik\omega\cdot x_i}$ and $V=\E|F-\E F|^2$. Integration by parts on the full configuration space gives
+\[
+ \sum_i\int (F-\E F)e^{-ik\omega\cdot x_i}\partial_i|\psi|^2
+ =-ik\,n+ik\,\E[(F-\E F)\overline F]=-ik(n-V).
+\]
+Indeed differentiating $F$ cancels each phase. Differentiating the other factor leaves the centered second moment. Cauchy--Schwarz, first over the $n$ terms at a configuration and then in configuration space, gives
+\[
+ k^2(n-V)^2\le 4n V\sum_i\norm{\partial_i\psi}_2^2=8nT_\omega V.
+\]
+This only uses $\big|\partial_i(|\psi|^2)\big|\le2|\psi||\partial_i\psi|$. Drop $k^2V^2$ on the left after expanding and rearrange to obtain
+$V\ge(n/2)k^2/(k^2+4T_\omega)$. Writing brackets for the normalized angular mean, $\langle T_\omega\rangle=T/3$. Convexity of the reciprocal gives the same bound on the angular mean of $V$ with $T_\omega$ replaced by $T/3$.
+
+For the Fourier convention $\widehat f(q)=\int e^{iq\cdot x}f(x)\dd x$, the multiplier of the Yukawa kernel is $4\pi/(|q|^2+\xi^2)$. The Coulomb case follows by taking $\xi\downarrow0$. The ball is radial. Plancherel with the angular estimate gives
+\[
+ \mathcal V_a=\frac1\pi\int_0^\infty|\widehat\chi_a(k)|^2\langle V\rangle\dd k
+ \ \ge\ \frac n{2\pi}\int_0^\infty|\widehat\chi_a(k)|^2\frac{k^2}{k^2+4T/3}\dd k .
+\]
+This is \eqref{eq:yuk}. All measures entering the Coulomb square have been convolved with the ball, so these integrals are finite. Finally, the same intersection volume as in \eqref{eq:S} gives
+\[
+ \D_{X/a}(\chi_a)=\frac{3}{2a}\int_0^2 s\left(1-\frac{3s}4+\frac{s^3}{16}\right)e^{-Xs}\dd s
+ \ge\frac{3}{2a}\left(\frac{1}{X^2}-\frac{3}{2X^3}\right).
+\]
+For the last step drop the cubic and extend the remaining integral to infinity, where its added part is negative. Monotonicity of $\D_\xi(\chi_a)$ in $\xi$ and nonnegativity now give \eqref{eq:Y}.
+\end{proof}
+
+
+Let $r(x)=\min_j|x-y_j|$ denote the distance to a proton, $h=h(r(x))$ a positive nondecreasing Lipschitz function at most one, and $0<\theta<1$. Write $u=\sqrt\rho$. Subtract $\theta$ times the kinetic energy obtained by inserting $h(x_i)$ into the $i$th gradient, summed over $i$. The remainder is bounded below by
+\begin{equation}\label{eq:remainder}
+            \mathcal R(u)=\half\int\big(|\nabla u|^2-\theta|\nabla(hu)|^2\big).
+\end{equation}
+To see this, expand both squares. The terms with $\nabla h$ agree after taking the marginal and the remaining kinetic density dominates $|\nabla u|^2$ by Cauchy--Schwarz, with positive coefficient $1-\theta h^2$.
+
+\paragraph{Choosing the pressure.}
+Condition on all coordinates of the opposite spin and normalize the resulting state at each configuration of nonzero marginal density. Its one-body matrix $\gamma_\sigma$ is a contraction by antisymmetry. The matrix $h\gamma_\sigma h$ is still a contraction, with density $h^2\rho_{\sigma\mid{\rm opp}}$. For a group of size one the conditional orbital after multiplication by $h$ has norm at most one. The following choices depend only on the trial cap.
+\[
+\begin{array}{c|rrrr}
+ n_* & K & \beta & K_g & K_\ell\\ \hline
+ 2&2.95&1&2.95&2.95\\
+ 3&2.6085&17/20&2.552&2.73\\
+ \ge4&2.6085&1&2.6085&2.6085
+\end{array}
+\qquad m_0=(1+\beta)/2,\quad c=\beta/m_0 .
+\]
+Specifically set $\kappa=\theta K h^{10/3}$, $b_\uparrow=1$, $b_\downarrow=\beta$. The localized kinetic energy of spin $\sigma$, including $\theta$, dominates the conditional integral of
+$2^{2/3}b_\sigma^{-2/3}\kappa\,\rho_{\sigma\mid{\rm opp}}^{5/3}$. For $n_*=3$ the down group has size one, and $2^{2/3}\beta^{-2/3}K\le(3/10)62^{2/3}$ by \eqref{eq:GNS}. This is where the asymmetry helps. Alternatively one can apply the localized inequality \file{Stab.ltc1\_new} of \cite{Chen} directly to each normalized conditional wave function. Its hypotheses hold on the smooth core because $h$ is Lipschitz and differentiable almost everywhere. With $h=1$ it supplies the same spinless constant for the mass estimate.
+
+Choose $1\le\lambda\le3/2$ and set
+\[
+ V=\tfrac53\kappa(\lambda\rho/c)^{2/3},\qquad
+ \tau_\uparrow=c/2,\qquad\tau_\downarrow=1/(2m_0).
+\]
+Apply the pressure dual \eqref{eq:pressure}, with pressure $b_\sigma L_\kappa/2$, to the test potential $V(x)-\tau_\sigma\sum_{j\in{\rm opp}}S_{xx_j}$.
+On averaging, the linear terms give $\int V\rho$ minus the expectation of exactly the unlike-spin part of the last sum in \eqref{eq:ons}, since $\tau_\uparrow+\tau_\downarrow=1$. Before the decrease of pressure, the contribution is
+\begin{align}
+ V\rho-m_0L_\kappa(V)
+ &=\theta K h^{10/3}c^{-2/3}\lambda^{2/3}
+              \frac{5-2m_0^2\lambda/\beta}{3}\rho^{5/3}\notag\\
+ &\ge \theta K_\ell h^{10/3} f_\lambda\rho^{5/3},
+ \qquad f_\lambda=\lambda^{2/3}(5-2\lambda)/3. \label{eq:local}
+\end{align}
+The ratio of the coefficients needed here is smallest at $\lambda=3/2$, since $m_0^2\ge\beta$.
+
+\paragraph{The pressure gain and its overlap.}
+For $P=L_\kappa$ let $g(v)=P(V)-P(V-v)$ on $v\ge0$. Then
+\begin{equation}\label{eq:overlap}
+ g\left(\sum_j v_j\right)\ \ge\ \sum_j g(v_j)-P''(V)\sum_{j<l}v_jv_l .
+\end{equation}
+This follows by integrating $0\le P''(V-s)\le P''(V)$ over a rectangle for two summands and inducting. Concavity and $g(0)=0$ give $b_\sigma g(\tau_\sigma w)\ge\beta g(w/(2m_0))$ for either spin. For $z=\rho(x)$ and $k>0$ define
+\begin{align}
+ V_k&=\tfrac53 k(\lambda z)^{2/3},\notag\\
+ G_k(z,w)&=L_k(V_k)-L_k(V_k-w/2)
+ =\tfrac23 k(\lambda z)^{5/3}
+       \left[1-\pos{1-\frac{3w}{10k(\lambda z)^{2/3}}}^{5/2}\right],\label{eq:gain}\\
+ Q_k(z,w)&=zw-G_k(z,w).\notag
+\end{align}
+Use the continuous values at $z=0$. The common gain $\beta g(w/(2m_0))$ is $G_{\widehat k}(z,w)$ with $\widehat k=m_0c^{-2/3}\kappa$. Since $G_k$ is nondecreasing in $k$ (see \sect{sec:prices}), we can replace $\widehat k$ by
+\[
+                       k(x)=\theta K_g h(r(x))^{10/3}\le\widehat k .
+\]
+Averaging the individual gains, including the factor $1/2$ in each spin pressure, now leaves the nonlocal cost
+$\frac12\iint\rho(y)Q_{k(x)}(\rho(x),S_{xy})\dd x\dd y$ in \eqref{eq:ons}.
+
+Every pair in the error of \eqref{eq:overlap} has equal spin. Its coefficient satisfies
+\[
+ \frac{b_\sigma}{2}\tau_\sigma^2 L_\kappa''(V)
+ \le \frac{9\lambda^{1/3}\rho(x)^{1/3}}{80\,k(x)} ,
+\]
+because $L_\kappa''(V)=9(\lambda\rho/c)^{1/3}/(10\kappa)$ and
+$\max_\sigma b_\sigma\tau_\sigma^2=\beta/(4m_0^2)$. Let $P_*$ be any nonnegative upper bound, uniform in $y\ne y'$, on
+\begin{equation}\label{eq:pair}
+ \frac{9\lambda^{1/3}}{80}\int
+ \frac{\rho(x)^{1/3}S_{xy}S_{xy'}}{k(x)}\dd x-S_{yy'} .
+\end{equation}
+The subtraction uses the equal-spin part of \eqref{eq:ons}. There are
+$s_n=\binom{m}{2}+\binom{b}{2}=\lfloor n/2\rfloor\lfloor(n-1)/2\rfloor$ such pairs. We have proved
+\begin{align}
+ T+W_{ee}\ \ge\ &\mathcal R(u)+\D(\rho)+\int\theta K_\ell h^{10/3} f_\lambda\rho^{5/3}
+ -n\left(\frac3{5a}-Y\right)-s_n P_*\notag\\
+ &-\half\iint \rho(y)Q_{k(x)}(\rho(x),S_{xy})\dd x\dd y .\label{eq:combined}
+\end{align}
+All these inequalities can first be applied to bounded truncations in the pressure terms. The single interactions are dominated by Coulomb integrals. The overlap bound below also controls the singular products for almost every configuration.
+
+\section{Two costs of localization}\label{sec:prices}
+Write $k_\infty=\theta K_g$, $k_{\min}=k_\infty h(0)^{10/3}$. For $\alpha\in\{5/4,5/2\}$ define
+\[
+ C_\alpha(t)=\int_{\R^3}S_1(|x|)^\alpha S_1(|x-te_1|)^\alpha\dd x,\qquad
+ E=p_*\int_0^\infty4\pi r^2\left(k(r)^{-5/4}-k_\infty^{-5/4}\right)^2\dd r .
+\]
+The radial integrand in $E$ without $4\pi r^2$ is nonincreasing and vanishes past $1$. The integral over space of the square in this expression is at most $E$, by using all proton balls without restricting to the cells. H\"older with \eqref{eq:M} bounds the integral in \eqref{eq:pair} by $M^{1/5}I^{4/5}$, where
+\[
+ I=\int (S_{xy}S_{xy'}/k(x))^{5/4}\dd x
+ \ \le\ a^{1/2}k_\infty^{-5/4}C_{5/4}(t)+a^{-1}\sqrt{E C_{5/2}(t)},
+ \qquad t=|y-y'|/a .
+\]
+This is Cauchy--Schwarz on the difference from $k_\infty^{-5/4}$. For very small $t$, use instead $I\le k_{\min}^{-5/4}\int S_a^{5/2}\le k_{\min}^{-5/4}8\pi\sqrt{2a}$. The convolutions are nonincreasing by radial monotonicity and vanish for $t\ge4$. The verifier bounds $P_*$ using the left endpoint for $I$ and the right endpoint for the subtracted repulsion on each distance interval.
+
+\paragraph{Freezing the coefficient.}
+Take a constant $0<k_0\le k_\infty$. We claim that replacing $k(x)$ by $k_0$ in the cost of \eqref{eq:combined} costs at most $\int\rho(x)L(r(x))\dd x$, where
+\begin{equation}\label{eq:loss}
+          L(r)=0.1545\,\lambda(aM^3)^{1/5}\log_+\frac{k_0}{k(r)} .
+\end{equation}
+For $z>0$ let $B=k(\lambda z)^{2/3}$, $q_k=Q_k/z$. Direct differentiation gives
+\[
+ -\partial_{\log k}q_k(z,w)=\tfrac23\lambda B\,d(3w/(10B)),\qquad
+ d(x)=1-(1-x)_+^{3/2}(1+3x/2)\ge0 .
+\]
+In particular the gain in \eqref{eq:gain} is nondecreasing. The elementary bound verified in Appendix~\ref{app:prices} is
+\begin{equation}\label{eq:d}
+                  \norm{d(v S_1)}_{5/2}\le 1.545\,v\qquad(v>0).
+\end{equation}
+Thus the $L^{5/2}(\dd y)$ norm of the derivative with $w=S_{xy}$ is bounded by $1.545\,\lambda a^{1/5}/5$. Integrate in $\log k$, use H\"older in $y$ with $\norm{\rho}_{5/3}\le M^{3/5}$, then multiply by $\rho(x)/2$ to get \eqref{eq:loss}.
+
+\section{A finite-mass bound for the nonlocal term}\label{sec:exchange}
+In this section write $Q=Q_{k_0}$, $q=Q/z$, $H=\partial_z Q$ and
+\[
+ F(z)=A z^{4/3}+B z^{5/3},\qquad
+ \mathcal I(\rho)=\half\iint\rho(y)Q(\rho(x),S_{xy})\dd x\dd y,\qquad
+ \calJ(\rho)=\mathcal I(\rho)-\int F(\rho).
+\]
+Here $A,B>0$ are trial parameters. In particular $B$ in $F$ is unrelated to the stability constant. The target of this calculation is
+\begin{equation}\label{eq:xc}
+                 \calJ(\rho)\ \le\ \varepsilon n+n_*\eta
+          \qquad\left(\int\rho=n\le n_*,\quad\int\rho^{5/3}\le M\right).
+\end{equation}
+The program chooses a radial mesh with an explicit averaging cost $n_*\eta$. It then proves an inequality on the whole simplex of decreasing shell densities of mass $n_*$. This last step no longer requires the $5/3$ moment restriction.
+
+\subsection{Kernel facts}
+For $z>0$ put $B_0=k_0(\lambda z)^{2/3}$, $x=3w/(10B_0)$, $v=(1-x)_+^{1/2}$. Then
+\[
+ q=w-\tfrac23\lambda B_0(1-v^5),\qquad
+ H=w-\tfrac{10}{9}\lambda B_0(1-v^3),\qquad
+ q_w=1-\tfrac\lambda2 v^3,\quad H_w=1-\tfrac\lambda2 v .
+\]
+At $z=0$ both $q$ and $H$ are $w$. Both are convex increasing in $w$, between $0$ and $w$, and nonincreasing in $z$ by the formulas for their $w$ derivatives. Thus $Q$ is increasing and concave in $z$. Also
+\begin{equation}\label{eq:elastic}
+                         zH(z,w)\ge (2/3)Q(z,w).
+\end{equation}
+Indeed $3(3H-2q)/B_0=10x-\lambda(6-10v^3+4v^5)$ is smallest at $\lambda=3/2$ for fixed $x$. For $x\ge1$ it is then at least one. Otherwise it is bounded below by $1-10v^2+15v^3-6v^5$. The degree-five Bernstein coefficients on $[0,1/2]$ and $[1/2,1]$ respectively are
+\[
+ (1,1,3/4,7/16,1/4,3/16),\qquad (3/16,1/8,3/16,3/8,1/2,0).
+\]
+
+For $J=q$ or $H$ at fixed $z$, the kernel $C(r)-J(z,S_a(r))$ is the Newton potential of a positive radial probability measure. In fact $G$ in \eqref{eq:S} is convex decreasing, as follows either by differentiation or from the positive ball convolution. The function
+$rJ(z,G(r/a)/r)$ is convex by the perspective inequality for the convex increasing function $J(z,\cdot)$. It tends to $1$ at zero and vanishes for $r\ge2a$. Subtract it from $1$ to obtain a concave function $g$ with $g(0)=0$, equal to $1$ for $r\ge2a$. Then $g(r)/r$ has enclosed mass $g(r)-rg'_+(r)$, nonnegative and nondecreasing to one. This also proves radial monotonicity of the potential. The potential of any positive radial measure is concave increasing as a function of $1/r$, by Newton's formula as a mixture of $\min(1/r,1/s)$.
+
+\subsection{Cutoff and averaging}
+By writing $Q(z,w)=\int_0^z H(l,w)\dd l$ and applying the Riesz rearrangement inequality at every level $l$, symmetric decreasing rearrangement can only increase $\mathcal I$. Indeed $H(l,S_a)$ is nonnegative radial decreasing. The local integrals are preserved. Thus consider a radial decreasing $\rho$.
+
+First cut off beyond $R>2a$ with $n_*(4\pi a^2/5)/\operatorname{vol}(B_{R-2a})\le\varepsilon$. Since $Q\le zw$, all removed interactions together cost at most $\varepsilon$ per unit mass removed. To see this, charge them to the integral of $\rho(S_a*\rho)$ over $|x|>R$. There the other density factor on the support of $S_a$ is at most $n_*/\operatorname{vol}(B_{R-2a})$. Dropping the corresponding $F$ helps an upper bound.
+
+Partition the remaining ball into concentric shells, and write $\bar\rho$ for the mean on each shell. We claim
+\begin{equation}\label{eq:average}
+             \calJ(\rho)-\calJ(\bar\rho)\ \le\ \D(\rho)-\D(\bar\rho)
+\end{equation}
+for the truncated density. Jensen handles $F$. For $\D-\mathcal I$ average the linear factor $\rho(y)$ first. The function multiplying it is decreasing radially, since it is a superposition over $l$ of the convolution of $C-H(l,S_a)$ with the ball indicator $\mathbf1_{\rho>l}$. Averaging on shells therefore decreases the integral. For the other factor, use convexity of $z C-Q(z,S_a)$ and its tangent at the shell average $z$. After integration against $\bar\rho(y)$ the derivative is radial decreasing in $x$ on this shell, by the same kernel fact. Its product with $\rho-\bar\rho$ integrates to a nonnegative number there. This proves \eqref{eq:average}.
+
+Use volume $s=4\pi r^3/3$ as a variable and let $m(s)$ be the mass through radius $r$. Then $m$ is concave and averaging replaces it by its successive chords $\bar m$. By Newton's formula
+\[
+        \D(\rho)=\half\int_0^\infty m(s(r))^2\frac{\dd r}{r^2},
+        \qquad m(s)\le\min(n_*,M^{3/5}s^{2/5}).
+\]
+In the central ball $r\le r_1=2^{-10}$ the whole integral costs at most
+$D_1=(5/14) M^{6/5}(4\pi/3)^{4/5}r_1^{7/5}$. On a subsequent volume interval $[v,w]$ of inner radius $r_v>0$, use that $m(s(r))/r^4$ decreases. The error in the energy is at most
+\[
+ \frac{m(v)}{4\pi r_v^4}\int_v^w(m-\bar m)\dd s
+ \le\frac{m(v)(w-v)^2}{32\pi r_v^4}\,[\rho(v+)-\rho(w-)] .
+\]
+The last inequality follows by integrating the chord gap for a single step of $\rho$ at $\xi$, whose area per unit drop is $(\xi-v)(w-\xi)/2$. For $h_0(s)=\max(s,s^{4/5})$ one has
+\[
+ \int h_0(-\dd\rho)\le n_*+\tfrac45(4M^3)^{1/5}=H_0
+\]
+by integration by parts and H\"older on $(0,1)$. The routine \file{Grid} verifies on each such shell
+\[
+ \frac{\min(n_*,M^{3/5}v^{2/5})(w-v)^2}{32\pi r_v^4}
+       \le e\, n_* h_0(v)/H_0 .
+\]
+Consequently $\eta=e+D_1/n_*$ suffices.
+
+\subsection{Why critical points suffice}\label{sec:critical}
+If a decreasing step profile of mass $m'>0$ after truncation and averaging violates $\calJ\le\varepsilon m'$, multiply its density by $n_*/m'$. By \eqref{eq:elastic}, $\mathcal I(t\rho)\ge t^{5/3}\mathcal I(\rho)$ for $t\ge1$, and $\int F(t\rho)\le t^{5/3}\int F(\rho)$. The violation persists. Thus \eqref{eq:xc} follows once $\calJ\le\varepsilon n_*$ for every decreasing step profile of mass $n_*$.
+
+Denote the shell volumes by $m_i$, the shell densities by $z_i=t_i^3$, and the average of a kernel over shells $i,j$ by a subscript $ij$. For example, $q_{ij}(s)$ is the average of $q(s^3,S_{xy})$ with $x,y$ independently uniform on their respective shells. Define
+\begin{equation}\label{eq:U}
+ U_i(s)=\half\sum_j m_j z_j\{q_{ij}(t_j)+H_{ij}(s)\},\qquad
+ D_i=\sum_j m_j z_j C_{ij},\qquad
+ P(s)=F'(s^3)=\frac{4As+5Bs^2}{3}.
+\end{equation}
+For fixed $s$, both $U_i(s)$ and $D_i-U_i(s)$ decrease with $i$, by the layer and convolution arguments above. Also $U_i(s)$ is nonincreasing in $s$.
+
+A maximum exists on the compact ordered simplex. No maximal block of two or more consecutive equal \emph{positive} densities is possible at a maximum. Indeed, the convolution of $\rho$ with $H(s^3,S_a)$ strictly decreases across the end of such a block. To see strictness, the jump at the outer boundary supplies a positive multiple of that ball indicator in $\rho$. The kernel is strictly decreasing for distances in $(0,2a)$. Among its level balls, a positive interval of small radii has strictly decreasing intersection volume with the density ball as the center passes through the inner neighborhood of its boundary. Equivalently, at distances $d$ from the center, a level radius $l$ gives strict decrease for $|R-l|<d<R+l$, where $R$ is the boundary radius. The last shell of the block therefore has strictly smaller mean than the first. The other term of $U$ is nonincreasing. Transferring mass from the last to the first shell preserves order for small transfers and strictly increases $\calJ$, a contradiction.
+
+The derivative of $\mathcal I$ with respect to shell mass $m_i z_i$ is $U_i(t_i)$. Stationarity on positive shells, an allowed transfer to the first empty shell and monotonicity on all later shells yield one multiplier $\nu$ with
+\begin{equation}\label{eq:EL}
+ P(t_i)=(U_i(t_i)-\nu)_+,\qquad
+ 0\le P(t_i)-P(t_{i+1})\le D_i-D_{i+1}.
+\end{equation}
+The second relation follows by comparing at the common test value $t_{i+1}$. If the maximum exceeds $\varepsilon n_*$, multiply the stationarity equations by $m_i z_i$, sum them and apply \eqref{eq:elastic} to get
+\begin{equation}\label{eq:nu}
+  \nu>\frac{5\varepsilon+A\sum_i m_i t_i^4/n_*}{3}.
+\end{equation}
+Also $U_i(t_i)\le D_i\le\frac32(4\pi/3)^{1/3}n_*^{2/3} t_1$ with $t_1$ the largest level, by filling a ball at density $t_1^3$. This and \eqref{eq:EL} give the initial upper bounds on $t_1,\nu$. Appendix~\ref{app:search} explains the finite exclusion of all such violating maxima.
+
+\section{Electrostatics on rays}\label{sec:rays}
+Let $g(r)$ be continuous piecewise linear with $g(0)=1$ and constant beyond $R_0=4.8$. Set $v(r)=g(r)/r$ and $P_r=-r^2v'(r)=g(r)-rg'(r)$, constant on each linearity interval. Use the same trial potential $\Phi(x)=v(r(x))$ in every cell. Along a direction $\omega$ at proton $j$, let $R_j(\omega)$ be the first exit radius from its Voronoi cell, possibly infinite. Write $\langle\cdot\rangle$ for the normalized spherical mean. Then
+\begin{align}
+ \D(\rho)+\sum_{i<j} C(y_i-y_j)-\sum_j\int\rho(x)C(x-y_j)\dd x
+ &\ge -\int\rho\Phi-\sum_j\langle D(R_j)\rangle, \label{eq:dual}\\
+ D(R)&=\int_0^\infty\frac{(1-P_r)^2}{2r^2}\dd r
+       -\int_R^\infty\frac{P_r^2}{2r^2}\dd r .\notag
+\end{align}
+For a direct proof replace the protons by unit spherical shells of sufficiently small radius $\delta$ and keep $\Phi$ constant inside them. For the sum $\xi$ of the shell charges use
+$\D(\xi-\rho)\ge\int(\xi-\rho)\Phi-\int|\nabla\Phi|^2/(8\pi)$.
+There is no jump in $\Phi$ on cell faces, so its weak gradient is the piecewise gradient. The evaluation at a nucleus minus the shell self-energy and field cost along a ray is
+\[
+ v(\delta)-1/(2\delta)-\int_\delta^R P_r^2/(2r^2)\dd r=-D(R)
+\]
+since $P_r=1$ near zero. Pass to the limit, using local Coulomb integrability. The identity does not require monotonicity or positivity of the trial potential.
+
+\paragraph{A one-dimensional dual.}
+Put $c(r)=\theta K_\ell h(r)^{10/3}f_\lambda-B$ and require $c>0$. Choose $\mu>0$ for the electron count. From \eqref{eq:combined}, \eqref{eq:loss}, \eqref{eq:xc} and \eqref{eq:dual}, the negative energy apart from the explicit electron, averaging and pair charges is bounded by a sum of means of the following ray cost:
+\begin{equation}\label{eq:ray}
+ D(R)+4\pi\int_0^R r^2
+ \left[(v+L-\mu)u^2+Au^{8/3}-cu^{10/3}
+ -\frac{(u')^2-\theta((hu)')^2}{2}\right]\dd r .
+\end{equation}
+Here we have discarded the nonnegative tangential part of \eqref{eq:remainder}, with coefficient $1-\theta h^2$. The profiles $u$ on different rays need not be related for the upper bound.
+
+For each length $R$, choose a continuous piecewise linear function $w$ with $w(R)=0$ (eventually zero for $R=\infty$). Complete the square
+\[
+ (1-\theta h^2)\left(u'+\frac{w-\theta hh'}{1-\theta h^2}u\right)^2
+\]
+and integrate $r^2wuu'$ by parts. The boundary terms vanish at $0$ and $R$. This works first for bounded smooth-state densities, whose square roots are locally Lipschitz as norms of vector-valued functions. Thus \eqref{eq:ray} is at most
+\begin{align}
+        D(R)+4\pi\int_0^R r^2\calP(p_w(r),c(r))\dd r,\qquad&
+ \calP(y,d)=\max_{x\ge0}\{yx^3+Ax^4-dx^5\},\label{eq:pressray}\\
+ p_w(r)=\frac{g-w}{r}-\mu-\frac{w'}2+L+
+ \frac12\left[\theta(h')^2+\frac{(w-\theta hh')^2}{1-\theta h^2}\right].&\notag
+\end{align}
+The maximum is zero if $4dy+A^2\le0$. Otherwise its value is $x^4(2dx-A)/3$ at
+$x=(2A+\sqrt{4A^2+15dy})/(5d)$. It is convex in $(y,d)$, increasing in $y$, and decreasing in $d$.
+
+Let $R_f$ be an upper bound in \eqref{eq:pressray} valid for all finite lengths, with $w$ chosen separately for each length, and $R_\infty$ one for the infinite length. Appendix~\ref{app:rays} proves the interpolation rules used to obtain them. For almost every direction there is exactly one proton with maximal projection in that direction. It alone has an infinite ray. Indeed the cell inequalities on the ray from $y_i$ are $2r\,\omega\cdot(y_j-y_i)\le |y_j-y_i|^2$ for all $j$. The exceptional ties lie on finitely many great circles. It follows that the sum of angular means is bounded by $(p-1)R_f+R_\infty$.
+
+\section{Assembly of the finite bound}\label{sec:sum}
+Combining the preceding estimates gives the following upper bound on the binding cost of a putative rescaled counterexample:
+\begin{equation}\label{eq:final}
+ -\langle H_{n,p}\rangle\le
+ (p-1)R_f+R_\infty
+ +n\left(\mu+\frac3{5a}+\varepsilon-Y\right)+n_*\eta+s_nP_* .
+\end{equation}
+All constants depend only on the trial. For each of the 67 pairs, take the smallest value of \eqref{eq:final} among trials meeting \eqref{eq:caps}. The finite comparisons are made on interval endpoints before printing. They give a value strictly below $0.494(N-1)$ in each case. For example, at $(n,p)=(4,4)$ the trial \file{a4} gives the rounded upper bound
+\[
+ \frac{3(0.613090)+0.598342+4(0.251531)+0.004898+2(0.003988)}{7}
+ <0.49381 .
+\]
+Here $s_4=2$. The largest result using the integer charges in Appendix~\ref{app:run} is for $(6,7)$. Trial \file{b6} gives
+\[
+ \frac{6(433393)+425396+6(477786)+12206+6(3527)}{12\cdot10^6}
+ =\frac{2962919}{6000000}<0.49382 .
+\]
+The bounds contradict the strict failure assumed in \sect{sec:kin}. More generally, if a row gives any positive upper cost $C_*\le(N-1)/2$, use the dilation with $L=C_*$ to conclude $H_{n,p}\ge-C_*$. We use no spectral assertion about more expensive rows. Together with \sect{sec:single}, the elementary cases and \eqref{eq:bulk}, this proves Theorem~\ref{thm:main}. \hfill$\square$
+
+\paragraph{Scope of verification.}
+The numerical part uses the accompanying C++20 source and thirteen trial files. The tests do not assert optimality of the trials. We also supply a Lean check of the final accounting given the inequalities of the paper, with explicit hypotheses described in Appendix~\ref{app:run}. The finite analytic reductions and interval algorithms have not been formalized. Earlier exploratory work with Claude Code helped identify the missing cases. The argument, software and manuscript were developed with OpenAI Codex (GPT-6.3 Astra). Independent expert review is pending.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.97\linewidth]{sectors.pdf}
+\caption{Upper bounds on binding cost divided by $N-1$, in Hartree. Entries are rounded up. The empty positions are handled outside the 67-sector calculation. The unrounded interval comparisons are authoritative.}
+\label{fig:sectors}
+\end{figure}
+
+\begin{corollary}[Chemical potential window]
+At the physical mass ratio let $B=247/500$, $g=e_a-B$ and $0<\delta<g$. For the common chemical potential $\mu=-e_a+\delta$, the hydrogen atom uniquely minimizes $E_{n,p}-\mu(n+p)$ over nonempty species counts, where $E_{n,p}=\inf\operatorname{spec}H_{n,p}$. Every other count lies above it by at least $\delta+(n+p-1)(g-\delta)$.
+\end{corollary}
+\begin{proof}
+Subtract the atom's value $-e_a-2\mu$ from the lower bound $-B(N-1)-\mu N$ and substitute $\mu$. The result is the stated positive difference.
+\end{proof}
+Thus the open interval $(-e_a,-0.494)$, of width more than $0.00572$ Hartree, gives the cluster selection in \cite[\S VII.B]{BM}. This corollary concerns ground-state energies. The passage to a thermodynamic statement additionally uses the low-temperature results discussed there.
+
+\appendix
+\input{verification}
+\clearpage
+\input{references}
+\end{document}

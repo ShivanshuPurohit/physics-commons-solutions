@@ -1,0 +1,8 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+9a921973f2e4605392e55f7b0bc8e0de28e032ec58c4d1357b0d74cd6895bdd7  Assembly.olean
+a91f304b8da4b46da709d2f4d44d05036e41f0428c2cc183a5f379aa9b27fcf6  Bulk.olean
+adc7dc0aa225642948b6148a3fde2b4b6a2989ae8cea5fd1e473db8ecd7f861c  CheckInputs.olean
+d1632dcc9d3bd0d21d48a8469d27257ad54f202a86f6dcc60fcce52da44c9697  Clamp.olean
+c2f36f12372f30e1b619a7c197e5ca7187b786346303025ccd48778049777e0d  HydrogenMatter.olean
+61a61fcd874842d059ddd52a1c2be191e7a2589d15c315a9a8f2afddaa0c93ee  Solution.olean
+Upstream warnings 29

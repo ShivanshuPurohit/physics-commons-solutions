@@ -1,0 +1,125 @@
+Solution.lean:767:10: warning: `ofReal_norm_eq_enorm` has been deprecated: Use `ofReal_norm` instead
+
+Hint: Replace the deprecated name:
+  ofReal_norm_̵e̵q̵_̵e̵n̵o̵r̵m̵
+Solution.lean:779:30: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Solution.lean:779:44: warning: This simp argument is unused:
+  Pi.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_compl_iff, mem_setOf_eq, ENNReal.ofReal_eq_zero, not_le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:779:59: warning: This simp argument is unused:
+  ENNReal.ofReal_eq_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_compl_iff, mem_setOf_eq, Pi.zero_apply, not_le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Solution.lean:9695:37: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Solution.lean:17703:92: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Solution.lean:17705:17: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Solution.lean:30562:4: warning: Unused tactic linter: `intro m Q Q' k hG lam` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:30563:4: warning: Unused tactic linter: `have h1 := h Q Q' k hG lam` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:30564:4: warning: Unused tactic linter: `have hk : ∀ t, 0 ≤ k t := fun t => by
+  simpa using hG.vel t 0 Matrix.isHermitian_zero` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:30565:4: warning: Unused tactic linter: `have hK0 : 0 ≤ (Matrix.trace (matInt Q * matInt Q * matInt Q)).re :=
+  by
+  have h2 := ((matInt_posSemidef hG).pow 3).trace_nonneg
+  rw [pow_succ, pow_two] at h2
+  exact (Complex.le_def.1 h2).1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:30569:4: warning: Unused tactic linter: `have hK : 0 ≤ lam ^ 2 / 12 * (Matrix.trace (matInt Q * matInt Q * matInt Q)).re := by
+  positivity` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:30571:4: warning: Unused tactic linter: `generalize lam ^ 2 / 12 * (Matrix.trace (matInt Q * matInt Q * matInt Q)).re =
+  K at h1 hK ⊢` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:30572:4: warning: Unused tactic linter: `have hint : 0 ≤ ∫ t, k t := integral_nonneg hk` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:30573:4: warning: Unused tactic linter: `by_cases h0 : K = 0` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:30574:4: warning: Unused tactic linter: `·
+  subst h0
+  simpa using h1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:30576:4: warning: Unused tactic linter: `·
+  have hki : Integrable k := by
+    obtain ⟨L, hL, hs⟩ := hG.supp
+    refine
+      hG.cont_k.integrable_of_hasCompactSupport
+        (HasCompactSupport.intro (isCompact_Icc (a := -L) (b := L)) fun t ht => ?_)
+    refine (hs t ?_).2.2
+    by_contra hh
+    exact ht (abs_le.1 (not_le.1 hh).le)
+  have hni : ¬Integrable fun t => k t + K := fun hh =>
+    by
+    have h3 : Integrable fun _ : ℝ => K := (hh.sub hki).congr (Eventually.of_forall fun t => by simp)
+    rcases integrable_const_iff.1 h3 with h4 | h4
+    · exact h0 h4
+    · exact absurd (measure_lt_top (volume : Measure ℝ) Set.univ) (by simp)
+  rw [integral_undef hni] at h1
+  linarith` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:30562:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Solution.lean:30563:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Solution.lean:30564:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Solution.lean:30565:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Solution.lean:30569:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Solution.lean:30571:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Solution.lean:30572:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Solution.lean:30573:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Solution.lean:30574:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Solution.lean:30576:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

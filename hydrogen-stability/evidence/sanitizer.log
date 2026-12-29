@@ -1,0 +1,16 @@
+shells 82 levels 847 radius 20.06 loss <= 0.003017831
+shells 88 levels 847 radius 20.64 loss <= 0.003025053
+shells 102 levels 847 radius 17.87 loss <= 0.002421762
+shells 129 levels 847 radius 19.65 loss <= 0.002568628
+shells 158 levels 847 radius 31.78 loss <= 0.001224462
+shells 146 levels 847 radius 25.89 loss <= 0.001633089
+shells 139 levels 847 radius 24.26 loss <= 0.001826471
+shells 145 levels 847 radius 21.8 loss <= 0.001833594
+shells 139 levels 847 radius 21.33 loss <= 0.002027995
+shells 146 levels 847 radius 23.76 loss <= 0.002034314
+500 nodes depth 17 elapsed 74.0s t0 [0.8496,0.9375]
+shells 146 levels 847 radius 21.9 loss <= 0.002029299
+500 nodes depth 9 elapsed 76.7s t0 [0.7832,0.8066]
+1000 nodes depth 16 elapsed 161.9s t0 [0.6211,0.7559]
+shells 147 levels 847 radius 18.99 loss <= 0.002020588
+shells 123 levels 847 radius 17.86 loss <= 0.003017157

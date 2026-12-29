@@ -1,0 +1,30 @@
+13 matching rows. Maximum for 67 pairs 2962919/6000000 at (6, 7).
+Maximum for the 35 intermediate pairs 345661/700000 at (4, 4).
+5278 distinct distance integrals 951 zero 0 discrepancies
+cumulative score checks 975, potential difference checks 195000
+a2 infinite margin 1.4769741186748675e-06
+a2 mesh 576 min margin 2.624569673814747e-07 interpolated 1535 min margin 2.6261148367012765e-07
+b2 infinite margin 2.2766327859136126e-05
+b2 mesh 576 min margin 2.7382740142023465e-07 interpolated 1535 min margin 2.7528606721949345e-07
+a3 infinite margin 9.896739482373462e-07
+a3 mesh 666 min margin 2.3921150282824044e-07 interpolated 1705 min margin 2.3929128534216915e-07
+b3 infinite margin 2.4328397116468725e-05
+b3 mesh 576 min margin 3.5123789959845553e-07 interpolated 1535 min margin 3.5273603232743866e-07
+a4 infinite margin 2.8018334230495157e-07
+a4 mesh 1014 min margin 1.169291405922479e-07 interpolated 2630 min margin 1.1694821033803038e-07
+b4 infinite margin 4.618672226952558e-06
+b4 mesh 901 min margin 1.3042437957411224e-07 interpolated 2290 min margin 1.3087620026608349e-07
+a5 infinite margin 2.3357931111522845e-07
+a5 mesh 752 min margin 2.3359466660988204e-07 interpolated 1935 min margin 2.3363148460298078e-07
+b5 infinite margin 8.77766899942678e-07
+b5 mesh 841 min margin 1.63458587110199e-07 interpolated 2200 min margin 1.6380368333956952e-07
+a6 infinite margin 2.410026208599092e-07
+a6 mesh 752 min margin 2.4100327644660524e-07 interpolated 1935 min margin 2.410413267872613e-07
+b6 infinite margin 2.545195858516536e-07
+b6 mesh 841 min margin 1.7651204053947822e-07 interpolated 2200 min margin 1.7683956432534842e-07
+a7 infinite margin 1.860218900029409e-07
+a7 mesh 841 min margin 1.8598970730199227e-07 interpolated 2200 min margin 1.860081350057996e-07
+a8 infinite margin 2.567514039153451e-07
+a8 mesh 752 min margin 2.5674913750606265e-07 interpolated 1935 min margin 2.5678568327247575e-07
+a9 infinite margin 5.193470402620193e-07
+a9 mesh 576 min margin 5.193532391922773e-07 interpolated 1535 min margin 5.194231859073639e-07
